@@ -1,0 +1,237 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Download, FileText } from "lucide-react";
+import { prisma } from "@/lib/db";
+import { requireUser } from "@/lib/auth";
+import { getDictionary, getLocale, tr } from "@/lib/i18n";
+import { formatMoney } from "@/lib/money";
+import { fmtDate, fmtDateTime } from "@/lib/utils";
+import { Alert, Badge, PageTitle, StatusBadge } from "@/components/ui";
+import FormShell from "@/components/FormShell";
+import { requestDisbursementAction, signContractAction, submitLoanAction } from "@/app/dashboard/actions";
+import type { ScheduleRow } from "@/lib/finance";
+
+export default async function LoanDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const user = await requireUser();
+  const locale = await getLocale();
+  const d = getDictionary(locale);
+  const { id } = await params;
+
+  const loan = await prisma.loanApplication.findFirst({
+    where: { id, userId: user.id },
+    include: {
+      contract: true,
+      schedule: true,
+      disbursements: { orderBy: { createdAt: "desc" } },
+      documents: { orderBy: { createdAt: "desc" } },
+      fees: true
+    }
+  });
+  if (!loan) notFound();
+
+  const methods = await prisma.paymentMethod.findMany({ where: { userId: user.id, status: "VERIFIED" } });
+  const rows = (loan.schedule?.rows ?? []) as unknown as ScheduleRow[];
+  const quote = loan.monthlyPaymentCents
+    ? {
+        monthly: loan.monthlyPaymentCents,
+        interest: loan.totalInterestCents ?? 0,
+        repayable: loan.totalRepayableCents ?? 0
+      }
+    : null;
+
+  const canSubmit = loan.status === "DRAFT" || loan.status === "DOCUMENTS_REQUESTED";
+  const canSign = (loan.status === "APPROVED" || loan.status === "PENDING_SIGNATURE") && !!loan.contract;
+  const canDisburse = loan.status === "READY_FOR_DISBURSEMENT";
+
+  return (
+    <>
+      <PageTitle
+        title={`${tr(d, "dashboard.loanDetails")} ${loan.reference}`}
+        subtitle={`${formatMoney(loan.amountCents, locale)} · ${loan.months} ${tr(d, "common.month")} · ${(loan.annualRateBps / 100).toFixed(2)} %`}
+        actions={<StatusBadge status={loan.status} dict={d} />}
+      />
+
+      {loan.decisionNote ? (
+        <div className="mb-5">
+          <Alert kind={loan.status === "REJECTED" ? "error" : "info"}>
+            <strong>{tr(d, "admin.decisionNote")} :</strong> {loan.decisionNote}
+          </Alert>
+        </div>
+      ) : null}
+
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="space-y-6">
+          <div className="card p-5">
+            <h2 className="text-sm font-bold">{tr(d, "dashboard.loanDetails")}</h2>
+            <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
+              {[
+                [tr(d, "dashboard.loanReference"), loan.reference],
+                [tr(d, "dashboard.loanAmount"), formatMoney(loan.amountCents, locale)],
+                [tr(d, "dashboard.loanDuration"), `${loan.months} ${tr(d, "common.month")}`],
+                [tr(d, "simulator.rate"), `${(loan.annualRateBps / 100).toFixed(2)} %`],
+                [tr(d, "simulator.monthly"), quote ? formatMoney(quote.monthly, locale) : "—"],
+                [tr(d, "simulator.totalInterest"), quote ? formatMoney(quote.interest, locale) : "—"],
+                [tr(d, "simulator.totalRepayable"), quote ? formatMoney(quote.repayable, locale) : "—"],
+                [tr(d, "common.date"), fmtDate(loan.createdAt, locale)],
+                [tr(d, "dashboard.loanPurpose"), loan.purpose || "—"],
+                [tr(d, "dashboard.nextDueDate"), loan.firstPaymentDate ? fmtDate(loan.firstPaymentDate, locale) : "—"]
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <dt className="text-xs muted">{k}</dt>
+                  <dd className="font-semibold">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {rows.length > 0 ? (
+            <div className="card overflow-hidden">
+              <div className="flex items-center justify-between border-b border-default px-5 py-4">
+                <h2 className="text-sm font-bold">{tr(d, "simulator.schedule")}</h2>
+                <span className="text-xs muted">{rows.length} {tr(d, "common.month")}</span>
+              </div>
+              <div className="table-wrap border-0">
+                <table className="table">
+                  <thead>
+                    <tr>
+                      <th>{tr(d, "simulator.number")}</th>
+                      <th>{tr(d, "simulator.dueDate")}</th>
+                      <th className="text-right">{tr(d, "simulator.payment")}</th>
+                      <th className="text-right">{tr(d, "simulator.interest")}</th>
+                      <th className="text-right">{tr(d, "simulator.principal")}</th>
+                      <th className="text-right">{tr(d, "simulator.balance")}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map((r) => (
+                      <tr key={r.number} className="tabular-nums">
+                        <td className="muted">{r.number}</td>
+                        <td className="whitespace-nowrap">{r.dueDate.split("-").reverse().join("/")}</td>
+                        <td className="text-right font-medium">{formatMoney(r.paymentCents, locale)}</td>
+                        <td className="text-right">{formatMoney(r.interestCents, locale)}</td>
+                        <td className="text-right">{formatMoney(r.principalCents, locale)}</td>
+                        <td className="text-right">{formatMoney(r.balanceCents, locale)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ) : null}
+
+          {loan.documents.length > 0 ? (
+            <div className="card overflow-hidden">
+              <div className="border-b border-default px-5 py-4 text-sm font-bold">{tr(d, "dashboard.documents")}</div>
+              <ul className="divide-y" style={{ borderColor: "var(--border)" }}>
+                {loan.documents.map((doc) => (
+                  <li key={doc.id} className="flex items-center justify-between gap-3 px-5 py-3">
+                    <span className="flex items-center gap-2.5 text-sm">
+                      <FileText size={15} className="text-electric" />
+                      <span>
+                        <span className="block font-medium">{doc.title}</span>
+                        <span className="block text-xs muted">{fmtDateTime(doc.createdAt, locale)} · {doc.language.toUpperCase()}</span>
+                      </span>
+                    </span>
+                    <span className="flex items-center gap-2">
+                      <StatusBadge status={doc.status} dict={d} />
+                      <a href={`/api/documents/${doc.id}`} target="_blank" rel="noreferrer" className="btn-secondary btn-sm">
+                        <Download size={13} />
+                      </a>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+
+        {/* Panneau d'actions */}
+        <aside className="space-y-4">
+          {canSubmit ? (
+            <div className="card p-5">
+              <h2 className="text-sm font-bold">{tr(d, "dashboard.loanSubmit")}</h2>
+              <p className="mt-1 text-xs muted">{tr(d, "landing.step2Desc")}</p>
+              <div className="mt-3">
+                <FormShell action={submitLoanAction} submitLabel={tr(d, "dashboard.loanSubmit")}>
+                  <input type="hidden" name="loanId" value={loan.id} />
+                </FormShell>
+              </div>
+              <Link href="/dashboard/simulator" className="btn-ghost btn-sm mt-2 w-full">{tr(d, "simulator.title")}</Link>
+            </div>
+          ) : null}
+
+          {canSign ? (
+            <div className="card p-5">
+              <h2 className="text-sm font-bold">{tr(d, "dashboard.signContract")}</h2>
+              <p className="mt-1 text-xs muted">{loan.contract!.contractNumber}</p>
+              <div className="mt-3">
+                <FormShell action={signContractAction} submitLabel={tr(d, "dashboard.signContract")}>
+                  <input type="hidden" name="loanId" value={loan.id} />
+                  <div>
+                    <label className="label" htmlFor="typedName">{tr(d, "dashboard.signTypedName")}</label>
+                    <input id="typedName" name="typedName" required placeholder={`${user.firstName} ${user.lastName}`} className="input" />
+                  </div>
+                  <label className="flex items-start gap-2 text-xs muted">
+                    <input type="checkbox" required className="mt-0.5 h-4 w-4 accent-[#3563F5]" />
+                    {tr(d, "dashboard.signConfirm")}
+                  </label>
+                </FormShell>
+              </div>
+            </div>
+          ) : null}
+
+          {canDisburse ? (
+            <div className="card p-5">
+              <h2 className="text-sm font-bold">{tr(d, "dashboard.chooseDisbursement")}</h2>
+              {methods.length === 0 ? (
+                <div className="mt-3 space-y-3">
+                  <p className="text-xs muted">{tr(d, "errors.methodNotVerified")}</p>
+                  <Link href="/dashboard/accounts" className="btn-secondary btn-sm w-full">{tr(d, "dashboard.addMethod")}</Link>
+                </div>
+              ) : (
+                <div className="mt-3">
+                  <FormShell action={requestDisbursementAction} submitLabel={tr(d, "dashboard.requestDisbursement")}>
+                    <input type="hidden" name="loanId" value={loan.id} />
+                    <div>
+                      <label className="label" htmlFor="methodId">{tr(d, "dashboard.chooseDisbursement")}</label>
+                      <select id="methodId" name="methodId" required className="select">
+                        {methods.map((m) => (
+                          <option key={m.id} value={m.id}>
+                            {m.label} · {m.type} · •••• {m.last4}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </FormShell>
+                </div>
+              )}
+            </div>
+          ) : null}
+
+          {loan.disbursements.length > 0 ? (
+            <div className="card p-5">
+              <h2 className="text-sm font-bold">{tr(d, "dashboard.disbursementStatus")}</h2>
+              <ul className="mt-3 space-y-3">
+                {loan.disbursements.map((ds) => (
+                  <li key={ds.id} className="card-soft p-3 text-sm">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold">{ds.reference}</span>
+                      <StatusBadge status={ds.status} dict={d} />
+                    </div>
+                    <div className="mt-1 text-xs muted">{formatMoney(ds.amountCents, locale)} · {ds.destination}</div>
+                    {ds.failureReason ? <div className="mt-1 text-xs text-rose-600">{ds.failureReason}</div> : null}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
+          <div className="card p-5 text-xs muted leading-relaxed">
+            <Badge tone="blue">{tr(d, "common.envTest")}</Badge>
+            <p className="mt-2">{tr(d, "common.testDisclaimer")}</p>
+          </div>
+        </aside>
+      </div>
+    </>
+  );
+}
