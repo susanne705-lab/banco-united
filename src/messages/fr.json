@@ -373,7 +373,9 @@
     "insuranceDone": "Formulaire complété — attestation d'assurance générée par l'IA.",
     "insuranceSubmit": "Compléter le formulaire",
     "insuranceView": "Voir l'assurance",
-    "insuranceSubmitted": "Formulaire envoyé — votre attestation d'assurance est prête."
+    "insuranceSubmitted": "Formulaire envoyé — votre attestation d'assurance est prête.",
+    "insuranceAwaitingConfirm": "Confirmez dans le pop-up pour recevoir le formulaire d'assurance.",
+    "insuranceConfirm": "Confirmer"
   },
   "admin": {
     "console": "Console d'administration",
@@ -488,7 +490,8 @@
     "WAIVED": "Annulée",
     "SUSPENDED": "Suspendu",
     "COMPLETED": "Terminée",
-    "NEW": "Nouveau"
+    "NEW": "Nouveau",
+    "CONFIRMED": "Confirmé"
   },
   "emails": {
     "welcomeSubject": "Bienvenue chez BANCO UNITED",
@@ -554,7 +557,8 @@
     "nameMismatch": "Le nom saisi ne correspond pas au titulaire du compte.",
     "methodNotVerified": "Ajoutez et vérifiez un moyen de paiement avant de continuer.",
     "fileTooLarge": "Fichier trop volumineux (8 Mo maximum).",
-    "aiMissingInfo": "Informations insuffisantes : précisez le montant et la durée."
+    "aiMissingInfo": "Informations insuffisantes : précisez le montant et la durée.",
+    "insuranceNotConfirmed": "Confirmez d'abord le pop-up pour recevoir le formulaire d'assurance."
   },
   "insurance": {
     "title": "Assurance de prêt",
@@ -605,7 +609,11 @@
     "aiStep1": "L'IA génère votre tableau d'amortissement dès l'envoi de la demande.",
     "aiStep2": "Vous complétez le formulaire d'assurance emprunteur.",
     "aiStep3": "L'IA rédige votre attestation d'assurance de prêt en PDF.",
-    "disclaimer": "Environnement de test : l'attestation est générée automatiquement et n'a pas de valeur d'assurance réelle."
+    "disclaimer": "Environnement de test : l'attestation est générée automatiquement et n'a pas de valeur d'assurance réelle.",
+    "confirmTitle": "Formulaire d'assurance de prêt",
+    "confirmBody": "L'IA a généré votre tableau d'amortissement. Souhaitez-vous recevoir le formulaire d'assurance emprunteur à compléter ? Après votre confirmation, l'IA utilisera vos réponses pour rédiger votre attestation d'assurance de prêt.",
+    "confirmYes": "Oui, recevoir le formulaire",
+    "confirmLater": "Plus tard"
   },
   "docTypes": {
     "IDENTITY": "Pièce d'identité",

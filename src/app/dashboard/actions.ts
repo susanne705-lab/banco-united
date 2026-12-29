@@ -8,7 +8,7 @@ import { audit } from "@/lib/audit";
 import { notify } from "@/lib/notify";
 import { issueVirtualCard } from "@/lib/providers";
 import { createLoanApplication, signContract, requestDisbursement, payInstalment, submitLoanApplication, submitKycDocument } from "@/lib/loans";
-import { submitInsuranceForm } from "@/lib/insurance";
+import { confirmInsuranceForm, submitInsuranceForm } from "@/lib/insurance";
 import { reference, last4Of } from "@/lib/utils";
 import { writeDocumentFile } from "@/lib/storage";
 
@@ -54,6 +54,20 @@ export async function submitLoanAction(_prev: State, formData: FormData): Promis
     revalidatePath("/dashboard/loans");
     return { ok: true, message: "dashboard.loanSubmitted" };
   } catch (e) {
+    return err(e);
+  }
+}
+
+export async function confirmInsuranceFormAction(_prev: State, formData: FormData): Promise<State> {
+  const user = await getCurrentUser();
+  if (!user) return { error: "errors.forbidden" };
+  try {
+    const loanId = String(formData.get("loanId") ?? "");
+    await confirmInsuranceForm(user, loanId);
+    revalidatePath(`/dashboard/loans/${loanId}`);
+    redirect(`/dashboard/loans/${loanId}/assurance`);
+  } catch (e) {
+    if (e instanceof Error && e.message.startsWith("NEXT_REDIRECT")) throw e;
     return err(e);
   }
 }

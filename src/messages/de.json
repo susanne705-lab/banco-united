@@ -373,7 +373,9 @@
     "insuranceDone": "Formular ausgefüllt — Versicherungsnachweis von der KI erstellt.",
     "insuranceSubmit": "Formular ausfüllen",
     "insuranceView": "Versicherung ansehen",
-    "insuranceSubmitted": "Formular gesendet — Ihr Versicherungsnachweis ist bereit."
+    "insuranceSubmitted": "Formular gesendet — Ihr Versicherungsnachweis ist bereit.",
+    "insuranceAwaitingConfirm": "Bestätigen Sie im Pop-up, um das Versicherungsformular zu erhalten.",
+    "insuranceConfirm": "Bestätigen"
   },
   "admin": {
     "console": "Verwaltungskonsole",
@@ -488,7 +490,8 @@
     "WAIVED": "Erlassen",
     "SUSPENDED": "Gesperrt",
     "COMPLETED": "Abgeschlossen",
-    "NEW": "Neu"
+    "NEW": "Neu",
+    "CONFIRMED": "Bestätigt"
   },
   "emails": {
     "welcomeSubject": "Willkommen bei BANCO UNITED",
@@ -554,7 +557,8 @@
     "nameMismatch": "Der eingegebene Name stimmt nicht mit dem Kontoinhaber überein.",
     "methodNotVerified": "Fügen Sie vor dem Fortfahren ein Zahlungsmittel hinzu und verifizieren Sie es.",
     "fileTooLarge": "Datei zu groß (maximal 8 MB).",
-    "aiMissingInfo": "Unzureichende Angaben: Bitte Betrag und Laufzeit angeben."
+    "aiMissingInfo": "Unzureichende Angaben: Bitte Betrag und Laufzeit angeben.",
+    "insuranceNotConfirmed": "Bitte bestätigen Sie zuerst das Pop-up, um das Versicherungsformular zu erhalten."
   },
   "insurance": {
     "title": "Darlehensversicherung",
@@ -605,7 +609,11 @@
     "aiStep1": "Die KI erstellt Ihren Tilgungsplan bei Einreichung des Antrags.",
     "aiStep2": "Sie füllen das Formular zur Restschuldversicherung aus.",
     "aiStep3": "Die KI erstellt Ihren Versicherungsnachweis als PDF.",
-    "disclaimer": "Testumgebung: Der Nachweis wird automatisch erstellt und hat keinen echten Versicherungswert."
+    "disclaimer": "Testumgebung: Der Nachweis wird automatisch erstellt und hat keinen echten Versicherungswert.",
+    "confirmTitle": "Formular zur Darlehensversicherung",
+    "confirmBody": "Die KI hat Ihren Tilgungsplan erstellt. Möchten Sie das Formular zur Restschuldversicherung erhalten? Nach Ihrer Bestätigung nutzt die KI Ihre Angaben, um Ihren Versicherungsnachweis zu erstellen.",
+    "confirmYes": "Ja, Formular erhalten",
+    "confirmLater": "Später"
   },
   "docTypes": {
     "IDENTITY": "Ausweisdokument",

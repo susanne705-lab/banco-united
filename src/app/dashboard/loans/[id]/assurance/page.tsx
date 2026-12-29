@@ -8,7 +8,7 @@ import { formatMoney } from "@/lib/money";
 import { fmtDateTime } from "@/lib/utils";
 import { Alert, Badge, PageTitle, StatusBadge } from "@/components/ui";
 import FormShell from "@/components/FormShell";
-import { submitInsuranceFormAction } from "@/app/dashboard/actions";
+import { confirmInsuranceFormAction, submitInsuranceFormAction } from "@/app/dashboard/actions";
 import type { InsuranceAnswers } from "@/lib/insurance-pdf";
 
 export default async function LoanInsurancePage({ params }: { params: Promise<{ id: string }> }) {
@@ -30,6 +30,7 @@ export default async function LoanInsurancePage({ params }: { params: Promise<{ 
 
   const saved = (loan.insurance?.answers ?? null) as InsuranceAnswers | null;
   const submitted = loan.insurance?.status === "SUBMITTED";
+  const confirmed = submitted || loan.insurance?.status === "CONFIRMED";
   const certificate = loan.insurance?.documentId
     ? await prisma.document.findUnique({ where: { id: loan.insurance.documentId } })
     : null;
@@ -116,6 +117,24 @@ export default async function LoanInsurancePage({ params }: { params: Promise<{ 
                 </dl>
               </div>
             </>
+          ) : !confirmed ? (
+            <div className="card p-6">
+              <div className="flex items-start gap-3">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-electric to-violet text-white">
+                  <ShieldCheck size={18} />
+                </span>
+                <div>
+                  <h2 className="text-sm font-bold">{tr(d, "insurance.confirmTitle")}</h2>
+                  <p className="mt-1 text-xs muted">{tr(d, "insurance.confirmBody")}</p>
+                </div>
+              </div>
+              <div className="mt-4">
+                <FormShell action={confirmInsuranceFormAction} submitLabel={tr(d, "insurance.confirmYes")}>
+                  <input type="hidden" name="loanId" value={loan.id} />
+                </FormShell>
+              </div>
+              <Link href={`/dashboard/loans/${loan.id}`} className="btn-ghost btn-sm mt-2">{tr(d, "insurance.confirmLater")}</Link>
+            </div>
           ) : (
             <div className="card p-6">
               <div className="flex items-start gap-3">

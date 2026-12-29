@@ -141,12 +141,50 @@ export async function startInsuranceFlow(params: { loan: LoanApplication; user: 
   await notify({
     userId: user.id,
     type: "LOAN",
-    title: "Échéancier généré — formulaire d'assurance à compléter",
-    body: `Votre tableau d'amortissement ${loan.reference} est prêt. Complétez le formulaire d'assurance pour recevoir votre attestation d'assurance de prêt.`,
-    link: `/dashboard/loans/${loan.id}/assurance`
+    title: "Votre échéancier est prêt",
+    body: `Le tableau d'amortissement ${loan.reference} a été généré. Confirmez pour recevoir le formulaire d'assurance de prêt.`,
+    link: `/dashboard/loans/${loan.id}`
   });
 
   return { form, quote };
+}
+
+/** Le client confirme depuis le pop-up qu'il souhaite remplir le formulaire d'assurance. */
+export async function confirmInsuranceForm(user: User, loanId: string) {
+  const loan = await prisma.loanApplication.findFirst({ where: { id: loanId, userId: user.id } });
+  if (!loan) throw new Error("errors.notFound");
+  if (loan.status === "REJECTED") throw new Error("errors.forbidden");
+
+  const existing = await prisma.loanInsuranceForm.findUnique({ where: { loanId: loan.id } });
+  if (!existing) throw new Error("errors.notFound");
+
+  if (existing.status === "SUBMITTED") return existing;
+  if (existing.status === "CONFIRMED") return existing;
+
+  const form = await prisma.loanInsuranceForm.update({
+    where: { loanId: loan.id },
+    data: { status: "CONFIRMED", confirmedAt: new Date() }
+  });
+
+  await audit({
+    actorType: "USER",
+    userId: user.id,
+    actorId: user.id,
+    action: "insurance.form_confirmed",
+    entityType: "LoanInsuranceForm",
+    entityId: form.reference
+  });
+
+  // Le message contenant le formulaire n'est envoyé qu'après confirmation.
+  await notify({
+    userId: user.id,
+    type: "DOCUMENT",
+    title: "Formulaire d'assurance disponible",
+    body: `Confirmation reçue. Complétez le formulaire d'assurance de votre prêt ${loan.reference} : l'IA rédigera ensuite votre attestation.`,
+    link: `/dashboard/loans/${loan.id}/assurance`
+  });
+
+  return form;
 }
 
 export type InsuranceFieldKey = keyof InsuranceAnswers;
@@ -203,6 +241,10 @@ export async function submitInsuranceForm(user: User, loanId: string, input: Par
   const loan = await prisma.loanApplication.findFirst({ where: { id: loanId, userId: user.id } });
   if (!loan) throw new Error("errors.notFound");
   if (loan.status === "REJECTED") throw new Error("errors.forbidden");
+
+  const existingForm = await prisma.loanInsuranceForm.findUnique({ where: { loanId: loan.id } });
+  if (!existingForm) throw new Error("errors.notFound");
+  if (existingForm.status === "PENDING" || !existingForm.confirmedAt) throw new Error("errors.insuranceNotConfirmed");
 
   const answers = parseInsuranceAnswers(input);
   for (const key of REQUIRED_FIELDS) {

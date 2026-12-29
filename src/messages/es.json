@@ -373,7 +373,9 @@
     "insuranceDone": "Formulario completado — certificado de seguro generado por la IA.",
     "insuranceSubmit": "Completar el formulario",
     "insuranceView": "Ver el seguro",
-    "insuranceSubmitted": "Formulario enviado — su certificado de seguro está listo."
+    "insuranceSubmitted": "Formulario enviado — su certificado de seguro está listo.",
+    "insuranceAwaitingConfirm": "Confirme en la ventana para recibir el formulario de seguro.",
+    "insuranceConfirm": "Confirmar"
   },
   "admin": {
     "console": "Consola de administración",
@@ -488,7 +490,8 @@
     "WAIVED": "Anulada",
     "SUSPENDED": "Suspendido",
     "COMPLETED": "Completado",
-    "NEW": "Nuevo"
+    "NEW": "Nuevo",
+    "CONFIRMED": "Confirmado"
   },
   "emails": {
     "welcomeSubject": "Bienvenido a BANCO UNITED",
@@ -554,7 +557,8 @@
     "nameMismatch": "El nombre introducido no coincide con el titular de la cuenta.",
     "methodNotVerified": "Añada y verifique un medio de pago antes de continuar.",
     "fileTooLarge": "Archivo demasiado grande (8 MB máximo).",
-    "aiMissingInfo": "Información insuficiente: indique el importe y la duración."
+    "aiMissingInfo": "Información insuficiente: indique el importe y la duración.",
+    "insuranceNotConfirmed": "Confirme primero la ventana para recibir el formulario de seguro."
   },
   "insurance": {
     "title": "Seguro de préstamo",
@@ -605,7 +609,11 @@
     "aiStep1": "La IA genera su cuadro de amortización al enviar la solicitud.",
     "aiStep2": "Usted completa el formulario de seguro del prestatario.",
     "aiStep3": "La IA redacta su certificado de seguro de préstamo en PDF.",
-    "disclaimer": "Entorno de prueba: el certificado se genera automáticamente y no tiene valor de seguro real."
+    "disclaimer": "Entorno de prueba: el certificado se genera automáticamente y no tiene valor de seguro real.",
+    "confirmTitle": "Formulario de seguro de préstamo",
+    "confirmBody": "La IA ha generado su cuadro de amortización. ¿Desea recibir el formulario de seguro del prestatario para completarlo? Tras su confirmación, la IA utilizará sus respuestas para redactar su certificado de seguro de préstamo.",
+    "confirmYes": "Sí, recibir el formulario",
+    "confirmLater": "Más tarde"
   },
   "docTypes": {
     "IDENTITY": "Documento de identidad",

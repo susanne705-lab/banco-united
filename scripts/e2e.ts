@@ -23,7 +23,7 @@ import {
   rejectLoan
 } from "../src/lib/loans";
 import { analyzePrompt, saveAnalysis, generateAiDocument } from "../src/lib/ai";
-import { submitInsuranceForm } from "../src/lib/insurance";
+import { confirmInsuranceForm, submitInsuranceForm } from "../src/lib/insurance";
 import { readDocumentFile } from "../src/lib/storage";
 
 const prisma = new PrismaClient();
@@ -84,7 +84,20 @@ async function main() {
   });
   assert(afterSubmit!.schedule && (afterSubmit!.schedule.rows as unknown[]).length === 24, "IA : tableau d'amortissement généré à la soumission");
   assert(afterSubmit!.documents.some((d) => d.type === "AMORTIZATION_SCHEDULE" && d.uploadedBy === "AI"), "IA : PDF d'échéancier rattaché au dossier");
-  assert(afterSubmit!.insurance?.status === "PENDING", "IA : formulaire d'assurance émis (en attente de réponse)");
+  assert(afterSubmit!.insurance?.status === "PENDING", "IA : formulaire d'assurance émis (en attente de confirmation)");
+
+  // Sans confirmation du pop-up, le formulaire ne peut pas être rempli
+  let refusedBeforeConfirm = false;
+  try {
+    await submitInsuranceForm(user, loan.id, { birthDate: "1990-05-12", birthPlace: "Lyon", beneficiaryName: "X", beneficiaryRelation: "Sœur", smoker: "no", riskySport: "no", consent: "yes" });
+  } catch (e) {
+    refusedBeforeConfirm = e instanceof Error && e.message === "errors.insuranceNotConfirmed";
+  }
+  assert(refusedBeforeConfirm, "formulaire refusé tant que le pop-up n'est pas confirmé");
+
+  // Le client confirme dans le pop-up → le formulaire est envoyé
+  const confirmedForm = await confirmInsuranceForm(user, loan.id);
+  assert(confirmedForm.status === "CONFIRMED" && !!confirmedForm.confirmedAt, "pop-up confirmé → formulaire transmis au client");
 
   // Le client répond au formulaire → l'IA produit l'attestation d'assurance
   const insuranceDoc = await submitInsuranceForm(user, loan.id, {

@@ -8,6 +8,7 @@ import { formatMoney } from "@/lib/money";
 import { fmtDate, fmtDateTime } from "@/lib/utils";
 import { Alert, Badge, PageTitle, StatusBadge } from "@/components/ui";
 import FormShell from "@/components/FormShell";
+import InsuranceConfirmModal from "@/components/InsuranceConfirmModal";
 import { requestDisbursementAction, signContractAction, submitLoanAction } from "@/app/dashboard/actions";
 import type { ScheduleRow } from "@/lib/finance";
 
@@ -52,6 +53,10 @@ export default async function LoanDetailPage({ params }: { params: Promise<{ id:
         actions={<StatusBadge status={loan.status} dict={d} />}
       />
 
+      {loan.insurance && loan.insurance.status === "PENDING" ? (
+        <InsuranceConfirmModal loanId={loan.id} reference={loan.insurance.reference} />
+      ) : null}
+
       {loan.decisionNote ? (
         <div className="mb-5">
           <Alert kind={loan.status === "REJECTED" ? "error" : "info"}>
@@ -91,13 +96,21 @@ export default async function LoanDetailPage({ params }: { params: Promise<{ id:
                 <div>
                   <h2 className="text-sm font-bold">{tr(d, "dashboard.insuranceTitle")}</h2>
                   <p className="mt-1 text-xs muted">
-                    {loan.insurance.status === "SUBMITTED" ? tr(d, "dashboard.insuranceDone") : tr(d, "dashboard.insurancePending")}
+                    {loan.insurance.status === "SUBMITTED"
+                      ? tr(d, "dashboard.insuranceDone")
+                      : loan.insurance.status === "CONFIRMED"
+                        ? tr(d, "dashboard.insurancePending")
+                        : tr(d, "dashboard.insuranceAwaitingConfirm")}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
                   <StatusBadge status={loan.insurance.status} dict={d} />
                   <Link href={`/dashboard/loans/${loan.id}/assurance`} className="btn-primary btn-sm">
-                    {loan.insurance.status === "SUBMITTED" ? tr(d, "dashboard.insuranceView") : tr(d, "dashboard.insuranceSubmit")}
+                    {loan.insurance.status === "SUBMITTED"
+                      ? tr(d, "dashboard.insuranceView")
+                      : loan.insurance.status === "CONFIRMED"
+                        ? tr(d, "dashboard.insuranceSubmit")
+                        : tr(d, "dashboard.insuranceConfirm")}
                   </Link>
                 </div>
               </div>
