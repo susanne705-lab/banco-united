@@ -54,7 +54,7 @@ export default async function AdminDocuments() {
                       <a href={`/api/documents/${doc.id}`} target="_blank" rel="noreferrer" className="btn-secondary btn-sm">{tr(d, "common.view")}</a>
                       {canManage ? (
                         <div className="inline-block">
-                          <FormShell action={documentStatusAction} submitLabel={tr(d, "admin.send")} submitClassName="btn-primary btn-sm">
+                          <FormShell action={documentStatusAction} submitLabel={tr(d, "admin.send")} submitClassName="btn-primary btn-sm" confirm={{ title: tr(d, "confirm.sendDoc.title"), body: tr(d, "confirm.sendDoc.body"), danger: false }}>
                             <input type="hidden" name="documentId" value={doc.id} />
                             <input type="hidden" name="status" value="SENT" />
                           </FormShell>

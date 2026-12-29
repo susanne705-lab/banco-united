@@ -148,7 +148,7 @@ export default async function LoanInsurancePage({ params }: { params: Promise<{ 
               </div>
 
               <div className="mt-5">
-                <FormShell action={submitInsuranceFormAction} submitLabel={tr(d, "insurance.submit")}>
+                <FormShell action={submitInsuranceFormAction} submitLabel={tr(d, "insurance.submit")} confirm={{ title: tr(d, "confirm.submitInsurance.title"), body: tr(d, "confirm.submitInsurance.body"), danger: false }}>
                   <input type="hidden" name="loanId" value={loan.id} />
 
                   <h3 className="text-xs font-bold uppercase tracking-wide muted">{tr(d, "insurance.identity")}</h3>

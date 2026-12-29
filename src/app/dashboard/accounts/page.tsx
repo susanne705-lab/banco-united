@@ -122,7 +122,7 @@ export default async function AccountsPage() {
                   ) : (
                     <span className="badge bg-electric-50 text-electric-700 dark:bg-electric/15 dark:text-electric-100">{tr(d, "dashboard.methodPrimary")}</span>
                   )}
-                  <FormShell action={deleteMethodAction} submitLabel={tr(d, "dashboard.methodDelete")} submitClassName="btn-ghost btn-sm">
+                  <FormShell action={deleteMethodAction} submitLabel={tr(d, "dashboard.methodDelete")} submitClassName="btn-ghost btn-sm" confirm={{ title: tr(d, "confirm.deleteMethod.title"), body: tr(d, "confirm.deleteMethod.body"), danger: true }}>
                     <input type="hidden" name="methodId" value={m.id} />
                   </FormShell>
                 </div>

@@ -189,7 +189,7 @@ export default async function AdminAi({ searchParams }: { searchParams: Promise<
                           ) : null}
                           {doc.status === "VALIDATED" ? (
                             <div className="inline-block">
-                              <FormShell action={aiDocStatusAction} submitLabel={tr(d, "admin.send")} submitClassName="btn-primary btn-sm">
+                              <FormShell action={aiDocStatusAction} submitLabel={tr(d, "admin.send")} submitClassName="btn-primary btn-sm" confirm={{ title: tr(d, "confirm.sendDoc.title"), body: tr(d, "confirm.sendDoc.body"), danger: false }}>
                                 <input type="hidden" name="docId" value={doc.id} />
                                 <input type="hidden" name="status" value="SENT" />
                               </FormShell>
@@ -197,7 +197,7 @@ export default async function AdminAi({ searchParams }: { searchParams: Promise<
                           ) : null}
                           {doc.status === "SENT" ? (
                             <div className="inline-block">
-                              <FormShell action={aiDocStatusAction} submitLabel={tr(d, "admin.archive")} submitClassName="btn-secondary btn-sm">
+                              <FormShell action={aiDocStatusAction} submitLabel={tr(d, "admin.archive")} submitClassName="btn-secondary btn-sm" confirm={{ title: tr(d, "confirm.archiveDoc.title"), body: tr(d, "confirm.archiveDoc.body"), danger: true }}>
                                 <input type="hidden" name="docId" value={doc.id} />
                                 <input type="hidden" name="status" value="ARCHIVED" />
                               </FormShell>

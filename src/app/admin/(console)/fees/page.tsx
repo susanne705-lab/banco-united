@@ -50,7 +50,7 @@ export default async function AdminFees() {
                   <td className="text-right">
                     {canManage && inv.status !== "PAID" ? (
                       <div className="inline-block">
-                        <FormShell action={markInvoicePaidAction} submitLabel={tr(d, "status.PAID")} submitClassName="btn-secondary btn-sm">
+                        <FormShell action={markInvoicePaidAction} submitLabel={tr(d, "status.PAID")} submitClassName="btn-secondary btn-sm" confirm={{ title: tr(d, "confirm.markInvoicePaid.title"), body: tr(d, "confirm.markInvoicePaid.body"), danger: false }}>
                           <input type="hidden" name="invoiceId" value={inv.id} />
                         </FormShell>
                       </div>

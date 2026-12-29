@@ -92,7 +92,7 @@ export default async function RepaymentsPage() {
                             <Link href="/dashboard/accounts" className="btn-secondary btn-sm">{tr(d, "dashboard.addMethod")}</Link>
                           ) : (
                             <div className="inline-block w-36">
-                              <FormShell action={payInstalmentAction} submitLabel={tr(d, "dashboard.payNow")} submitClassName="btn-primary btn-sm w-full">
+                              <FormShell action={payInstalmentAction} submitLabel={tr(d, "dashboard.payNow")} submitClassName="btn-primary btn-sm w-full" confirm={{ title: tr(d, "confirm.payInstalment.title"), body: tr(d, "confirm.payInstalment.body"), danger: false }}>
                                 <input type="hidden" name="paymentId" value={p.id} />
                               </FormShell>
                             </div>

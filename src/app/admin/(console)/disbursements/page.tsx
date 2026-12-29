@@ -55,13 +55,13 @@ export default async function AdminDisbursements() {
                   <td className="text-right">
                     <div className="flex justify-end gap-2">
                       {ds.status === "PENDING" && canAuthorize ? (
-                        <FormShell action={disbursementAction} submitLabel={tr(d, "admin.authorizeDisbursement")} submitClassName="btn-primary btn-sm">
+                        <FormShell action={disbursementAction} submitLabel={tr(d, "admin.authorizeDisbursement")} submitClassName="btn-primary btn-sm" confirm={{ title: tr(d, "confirm.authorizeDisbursement.title"), body: tr(d, "confirm.authorizeDisbursement.body"), danger: false }}>
                           <input type="hidden" name="disbursementId" value={ds.id} />
                           <input type="hidden" name="action" value="authorize" />
                         </FormShell>
                       ) : null}
                       {ds.status === "AUTHORIZED" && canExecute ? (
-                        <FormShell action={disbursementAction} submitLabel={tr(d, "admin.executeDisbursement")} submitClassName="btn-primary btn-sm">
+                        <FormShell action={disbursementAction} submitLabel={tr(d, "admin.executeDisbursement")} submitClassName="btn-primary btn-sm" confirm={{ title: tr(d, "confirm.executeDisbursement.title"), body: tr(d, "confirm.executeDisbursement.body"), danger: false }}>
                           <input type="hidden" name="disbursementId" value={ds.id} />
                           <input type="hidden" name="action" value="execute" />
                         </FormShell>

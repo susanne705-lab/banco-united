@@ -629,5 +629,87 @@
     "REQUIREMENT_LIST": "Liste des justificatifs",
     "APPLICATION_SUMMARY": "Récapitulatif de demande",
     "LOAN_INSURANCE": "Attestation d'assurance de prêt"
+  },
+  "confirm": {
+    "deleteMethod": {
+      "title": "Supprimer ce moyen de paiement ?",
+      "body": "Ce moyen de paiement sera retiré définitivement de votre compte. Les prélèvements en cours qui l'utilisent risquent d'échouer."
+    },
+    "blockCard": {
+      "title": "Bloquer cette carte ?",
+      "body": "La carte ne pourra plus servir à aucun paiement ni retrait tant que vous ne l'aurez pas débloquée."
+    },
+    "signContract": {
+      "title": "Signer le contrat de prêt ?",
+      "body": "En signant, vous acceptez les conditions du contrat, le taux fixe de 2 % par an et l'échéancier associé. La signature est définitive."
+    },
+    "requestDisbursement": {
+      "title": "Demander le décaissement ?",
+      "body": "Votre demande sera transmise à nos équipes pour vérification, puis les fonds seront versés sur le compte indiqué."
+    },
+    "payInstalment": {
+      "title": "Payer cette échéance ?",
+      "body": "Le montant sera débité de votre moyen de paiement et l'échéance sera marquée comme réglée."
+    },
+    "deleteAccount": {
+      "title": "Supprimer votre compte ?",
+      "body": "Cette action est irréversible : votre espace client, vos documents et vos données personnelles seront supprimés."
+    },
+    "revokeSession": {
+      "title": "Révoquer cette session ?",
+      "body": "Cet appareil sera immédiatement déconnecté de votre espace client."
+    },
+    "disable2fa": {
+      "title": "Désactiver la double authentification ?",
+      "body": "Votre compte sera moins protégé : la connexion ne demandera plus de code de vérification."
+    },
+    "submitLoan": {
+      "title": "Envoyer votre demande de prêt ?",
+      "body": "Après l'envoi, votre dossier est transmis à nos analystes et ne peut plus être modifié."
+    },
+    "submitInsurance": {
+      "title": "Envoyer le formulaire d'assurance ?",
+      "body": "Après l'envoi, l'IA rédige votre attestation d'assurance à partir de vos réponses. Le formulaire ne sera plus modifiable."
+    },
+    "approveLoan": {
+      "title": "Approuver ce prêt ?",
+      "body": "Le client sera informé, pourra signer son contrat puis demander le décaissement."
+    },
+    "rejectLoan": {
+      "title": "Refuser ce prêt ?",
+      "body": "Le client recevra une notification de refus et le dossier sera clôturé."
+    },
+    "authorizeDisbursement": {
+      "title": "Autoriser le décaissement ?",
+      "body": "Le décaissement pourra ensuite être exécuté vers le compte du client."
+    },
+    "executeDisbursement": {
+      "title": "Exécuter le décaissement ?",
+      "body": "Les fonds seront envoyés au compte destinataire. L'opération est enregistrée et difficilement réversible."
+    },
+    "failDisbursement": {
+      "title": "Marquer le décaissement comme échoué ?",
+      "body": "Le virement sera considéré comme impossible et devra être relancé."
+    },
+    "approveKyc": {
+      "title": "Valider ce dossier KYC ?",
+      "body": "L'identité du client sera considérée comme vérifiée et son compte pleinement activé."
+    },
+    "rejectKyc": {
+      "title": "Refuser ce dossier KYC ?",
+      "body": "Le client devra soumettre de nouveaux justificatifs d'identité."
+    },
+    "markInvoicePaid": {
+      "title": "Marquer cette facture comme payée ?",
+      "body": "La facture sera clôturée et comptabilisée comme réglée."
+    },
+    "sendDoc": {
+      "title": "Envoyer ce document au client ?",
+      "body": "Le document sera transmis au client dans son espace."
+    },
+    "archiveDoc": {
+      "title": "Archiver ce document ?",
+      "body": "Le document ne sera plus actif ni proposé au client."
+    }
   }
 }

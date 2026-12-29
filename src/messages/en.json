@@ -629,5 +629,87 @@
     "REQUIREMENT_LIST": "Document checklist",
     "APPLICATION_SUMMARY": "Application summary",
     "LOAN_INSURANCE": "Loan insurance certificate"
+  },
+  "confirm": {
+    "deleteMethod": {
+      "title": "Delete this payment method?",
+      "body": "This payment method will be permanently removed from your account. Ongoing direct debits using it may fail."
+    },
+    "blockCard": {
+      "title": "Block this card?",
+      "body": "The card can no longer be used for payments or withdrawals until you unblock it."
+    },
+    "signContract": {
+      "title": "Sign the loan agreement?",
+      "body": "By signing you accept the agreement terms, the fixed 2% annual rate and the repayment schedule. The signature is final."
+    },
+    "requestDisbursement": {
+      "title": "Request the disbursement?",
+      "body": "Your request will be sent to our team for verification, then the funds will be paid to the stated account."
+    },
+    "payInstalment": {
+      "title": "Pay this instalment?",
+      "body": "The amount will be charged to your payment method and the instalment will be marked as paid."
+    },
+    "deleteAccount": {
+      "title": "Delete your account?",
+      "body": "This action is irreversible: your account area, documents and personal data will be deleted."
+    },
+    "revokeSession": {
+      "title": "Revoke this session?",
+      "body": "This device will be immediately signed out of your account."
+    },
+    "disable2fa": {
+      "title": "Disable two-factor authentication?",
+      "body": "Your account will be less protected: sign-in will no longer ask for a verification code."
+    },
+    "submitLoan": {
+      "title": "Submit your loan application?",
+      "body": "Once submitted, your file goes to our analysts and can no longer be changed."
+    },
+    "submitInsurance": {
+      "title": "Submit the insurance form?",
+      "body": "Once submitted, the AI drafts your insurance certificate from your answers. The form can no longer be edited."
+    },
+    "approveLoan": {
+      "title": "Approve this loan?",
+      "body": "The customer will be notified, can sign the agreement and then request disbursement."
+    },
+    "rejectLoan": {
+      "title": "Reject this loan?",
+      "body": "The customer will be notified of the rejection and the file will be closed."
+    },
+    "authorizeDisbursement": {
+      "title": "Authorise the disbursement?",
+      "body": "The disbursement can then be executed to the customer's account."
+    },
+    "executeDisbursement": {
+      "title": "Execute the disbursement?",
+      "body": "Funds will be sent to the destination account. The operation is recorded and hard to reverse."
+    },
+    "failDisbursement": {
+      "title": "Mark the disbursement as failed?",
+      "body": "The transfer will be considered impossible and will have to be retried."
+    },
+    "approveKyc": {
+      "title": "Approve this KYC file?",
+      "body": "The customer's identity will be considered verified and the account fully active."
+    },
+    "rejectKyc": {
+      "title": "Reject this KYC file?",
+      "body": "The customer will have to submit new proof of identity."
+    },
+    "markInvoicePaid": {
+      "title": "Mark this invoice as paid?",
+      "body": "The invoice will be closed and recorded as settled."
+    },
+    "sendDoc": {
+      "title": "Send this document to the customer?",
+      "body": "The document will be delivered to the customer's area."
+    },
+    "archiveDoc": {
+      "title": "Archive this document?",
+      "body": "The document will no longer be active or shown to the customer."
+    }
   }
 }

@@ -53,7 +53,7 @@ export default async function AdminCards() {
                     {canManage ? (
                       <div className="flex justify-end gap-2">
                         {c.status === "ACTIVE" ? (
-                          <FormShell action={adminCardAction} submitLabel={tr(d, "dashboard.cardBlock")} submitClassName="btn-danger btn-sm">
+                          <FormShell action={adminCardAction} submitLabel={tr(d, "dashboard.cardBlock")} submitClassName="btn-danger btn-sm" confirm={{ title: tr(d, "confirm.blockCard.title"), body: tr(d, "confirm.blockCard.body"), danger: true }}>
                             <input type="hidden" name="cardId" value={c.id} />
                             <input type="hidden" name="action" value="block" />
                           </FormShell>

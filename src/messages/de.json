@@ -629,5 +629,87 @@
     "REQUIREMENT_LIST": "Unterlagenliste",
     "APPLICATION_SUMMARY": "Antragsübersicht",
     "LOAN_INSURANCE": "Darlehensversicherungsnachweis"
+  },
+  "confirm": {
+    "deleteMethod": {
+      "title": "Dieses Zahlungsmittel löschen?",
+      "body": "Dieses Zahlungsmittel wird dauerhaft von Ihrem Konto entfernt. Laufende Lastschriften damit können fehlschlagen."
+    },
+    "blockCard": {
+      "title": "Diese Karte sperren?",
+      "body": "Die Karte kann bis zur Entsperrung für keine Zahlung oder Abhebung mehr genutzt werden."
+    },
+    "signContract": {
+      "title": "Darlehensvertrag unterschreiben?",
+      "body": "Mit der Unterschrift akzeptieren Sie die Vertragsbedingungen, den festen Jahreszins von 2 % und den Tilgungsplan. Die Unterschrift ist endgültig."
+    },
+    "requestDisbursement": {
+      "title": "Auszahlung beantragen?",
+      "body": "Ihr Antrag wird zur Prüfung an unser Team weitergeleitet, danach wird das Geld auf das angegebene Konto überwiesen."
+    },
+    "payInstalment": {
+      "title": "Diese Rate bezahlen?",
+      "body": "Der Betrag wird von Ihrem Zahlungsmittel eingezogen und die Rate als bezahlt markiert."
+    },
+    "deleteAccount": {
+      "title": "Ihr Konto löschen?",
+      "body": "Diese Aktion ist unwiderruflich: Ihr Kundenbereich, Ihre Dokumente und Ihre persönlichen Daten werden gelöscht."
+    },
+    "revokeSession": {
+      "title": "Diese Sitzung widerrufen?",
+      "body": "Dieses Gerät wird sofort von Ihrem Konto abgemeldet."
+    },
+    "disable2fa": {
+      "title": "Zwei-Faktor-Authentifizierung deaktivieren?",
+      "body": "Ihr Konto ist weniger geschützt: Bei der Anmeldung wird kein Bestätigungscode mehr verlangt."
+    },
+    "submitLoan": {
+      "title": "Darlehensantrag senden?",
+      "body": "Nach dem Senden wird Ihr Antrag von unseren Analysten geprüft und kann nicht mehr geändert werden."
+    },
+    "submitInsurance": {
+      "title": "Versicherungsformular senden?",
+      "body": "Nach dem Senden erstellt die KI Ihre Versicherungsbestätigung aus Ihren Angaben. Das Formular kann nicht mehr geändert werden."
+    },
+    "approveLoan": {
+      "title": "Dieses Darlehen genehmigen?",
+      "body": "Der Kunde wird informiert, kann den Vertrag unterschreiben und die Auszahlung beantragen."
+    },
+    "rejectLoan": {
+      "title": "Dieses Darlehen ablehnen?",
+      "body": "Der Kunde erhält eine Ablehnungsnachricht und der Antrag wird geschlossen."
+    },
+    "authorizeDisbursement": {
+      "title": "Auszahlung autorisieren?",
+      "body": "Die Auszahlung kann danach auf das Kundenkonto ausgeführt werden."
+    },
+    "executeDisbursement": {
+      "title": "Auszahlung ausführen?",
+      "body": "Das Geld wird auf das Zielkonto überwiesen. Der Vorgang wird protokolliert und ist schwer rückgängig zu machen."
+    },
+    "failDisbursement": {
+      "title": "Auszahlung als fehlgeschlagen markieren?",
+      "body": "Die Überweisung gilt als unmöglich und muss erneut angestoßen werden."
+    },
+    "approveKyc": {
+      "title": "Diese KYC-Datei freigeben?",
+      "body": "Die Identität des Kunden gilt als geprüft und das Konto ist voll aktiv."
+    },
+    "rejectKyc": {
+      "title": "Diese KYC-Datei ablehnen?",
+      "body": "Der Kunde muss neue Identitätsnachweise einreichen."
+    },
+    "markInvoicePaid": {
+      "title": "Diese Rechnung als bezahlt markieren?",
+      "body": "Die Rechnung wird geschlossen und als beglichen erfasst."
+    },
+    "sendDoc": {
+      "title": "Dieses Dokument an den Kunden senden?",
+      "body": "Das Dokument wird dem Kunden in seinem Bereich übermittelt."
+    },
+    "archiveDoc": {
+      "title": "Dieses Dokument archivieren?",
+      "body": "Das Dokument ist nicht mehr aktiv und wird dem Kunden nicht mehr angezeigt."
+    }
   }
 }

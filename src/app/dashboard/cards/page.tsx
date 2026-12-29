@@ -84,7 +84,7 @@ export default async function CardsPage() {
                     </FormShell>
                   ) : null}
                   {card.status === "ACTIVE" ? (
-                    <FormShell action={cardStatusAction} submitLabel={tr(d, "dashboard.cardBlock")} submitClassName="btn-danger btn-sm">
+                    <FormShell action={cardStatusAction} submitLabel={tr(d, "dashboard.cardBlock")} submitClassName="btn-danger btn-sm" confirm={{ title: tr(d, "confirm.blockCard.title"), body: tr(d, "confirm.blockCard.body"), danger: true }}>
                       <input type="hidden" name="cardId" value={card.id} />
                       <input type="hidden" name="action" value="block" />
                     </FormShell>

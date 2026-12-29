@@ -55,7 +55,7 @@ export default async function SecurityPage() {
 
           {user.twoFactorEnabled ? (
             <div className="mt-4">
-              <FormShell action={disableTwoFactorAction} submitLabel={tr(d, "auth.twoFactorDisable")} submitClassName="btn-danger btn-sm">
+              <FormShell action={disableTwoFactorAction} submitLabel={tr(d, "auth.twoFactorDisable")} submitClassName="btn-danger btn-sm" confirm={{ title: tr(d, "confirm.disable2fa.title"), body: tr(d, "confirm.disable2fa.body"), danger: true }}>
                 <div>
                   <label className="label" htmlFor="password">{tr(d, "auth.password")}</label>
                   <input id="password" name="password" type="password" required className="input" />
@@ -106,7 +106,7 @@ export default async function SecurityPage() {
                       <Badge tone="blue">{tr(d, "status.ACTIVE")}</Badge>
                     ) : (
                       <div className="inline-block">
-                        <FormShell action={revokeSessionAction} submitLabel={tr(d, "dashboard.revoke")} submitClassName="btn-secondary btn-sm">
+                        <FormShell action={revokeSessionAction} submitLabel={tr(d, "dashboard.revoke")} submitClassName="btn-secondary btn-sm" confirm={{ title: tr(d, "confirm.revokeSession.title"), body: tr(d, "confirm.revokeSession.body"), danger: true }}>
                           <input type="hidden" name="sessionId" value={s.id} />
                         </FormShell>
                       </div>

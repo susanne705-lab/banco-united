@@ -153,12 +153,12 @@ export default async function AdminLoanDetail({ params }: { params: Promise<{ id
                 ) : null}
                 {canDecide ? (
                   <>
-                    <FormShell action={loanDecisionAction} submitLabel={tr(d, "admin.approve")} submitClassName="btn-primary btn-sm w-full">
+                    <FormShell action={loanDecisionAction} submitLabel={tr(d, "admin.approve")} submitClassName="btn-primary btn-sm w-full" confirm={{ title: tr(d, "confirm.approveLoan.title"), body: tr(d, "confirm.approveLoan.body"), danger: false }}>
                       <input type="hidden" name="loanId" value={loan.id} />
                       <input type="hidden" name="action" value="approve" />
                       <textarea name="note" rows={2} placeholder={tr(d, "admin.decisionNote")} className="textarea" />
                     </FormShell>
-                    <FormShell action={loanDecisionAction} submitLabel={tr(d, "admin.reject")} submitClassName="btn-danger btn-sm w-full">
+                    <FormShell action={loanDecisionAction} submitLabel={tr(d, "admin.reject")} submitClassName="btn-danger btn-sm w-full" confirm={{ title: tr(d, "confirm.rejectLoan.title"), body: tr(d, "confirm.rejectLoan.body"), danger: true }}>
                       <input type="hidden" name="loanId" value={loan.id} />
                       <input type="hidden" name="action" value="reject" />
                       <textarea name="note" rows={2} required placeholder={tr(d, "admin.reviewNote")} className="textarea" />
@@ -183,18 +183,18 @@ export default async function AdminLoanDetail({ params }: { params: Promise<{ id
                     <div className="mt-1 text-xs muted">{formatMoney(ds.amountCents, locale)} · {ds.destination}</div>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {ds.status === "PENDING" && canAuthorize ? (
-                        <FormShell action={disbursementAction} submitLabel={tr(d, "admin.authorizeDisbursement")} submitClassName="btn-primary btn-sm">
+                        <FormShell action={disbursementAction} submitLabel={tr(d, "admin.authorizeDisbursement")} submitClassName="btn-primary btn-sm" confirm={{ title: tr(d, "confirm.authorizeDisbursement.title"), body: tr(d, "confirm.authorizeDisbursement.body"), danger: false }}>
                           <input type="hidden" name="disbursementId" value={ds.id} />
                           <input type="hidden" name="action" value="authorize" />
                         </FormShell>
                       ) : null}
                       {ds.status === "AUTHORIZED" && canExecute ? (
                         <>
-                          <FormShell action={disbursementAction} submitLabel={tr(d, "admin.executeDisbursement")} submitClassName="btn-primary btn-sm">
+                          <FormShell action={disbursementAction} submitLabel={tr(d, "admin.executeDisbursement")} submitClassName="btn-primary btn-sm" confirm={{ title: tr(d, "confirm.executeDisbursement.title"), body: tr(d, "confirm.executeDisbursement.body"), danger: false }}>
                             <input type="hidden" name="disbursementId" value={ds.id} />
                             <input type="hidden" name="action" value="execute" />
                           </FormShell>
-                          <FormShell action={disbursementAction} submitLabel={tr(d, "admin.markFailed")} submitClassName="btn-danger btn-sm">
+                          <FormShell action={disbursementAction} submitLabel={tr(d, "admin.markFailed")} submitClassName="btn-danger btn-sm" confirm={{ title: tr(d, "confirm.failDisbursement.title"), body: tr(d, "confirm.failDisbursement.body"), danger: true }}>
                             <input type="hidden" name="disbursementId" value={ds.id} />
                             <input type="hidden" name="action" value="mark_failed" />
                           </FormShell>

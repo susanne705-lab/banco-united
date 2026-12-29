@@ -185,7 +185,7 @@ export default async function LoanDetailPage({ params }: { params: Promise<{ id:
               <h2 className="text-sm font-bold">{tr(d, "dashboard.loanSubmit")}</h2>
               <p className="mt-1 text-xs muted">{tr(d, "landing.step2Desc")}</p>
               <div className="mt-3">
-                <FormShell action={submitLoanAction} submitLabel={tr(d, "dashboard.loanSubmit")}>
+                <FormShell action={submitLoanAction} submitLabel={tr(d, "dashboard.loanSubmit")} confirm={{ title: tr(d, "confirm.submitLoan.title"), body: tr(d, "confirm.submitLoan.body"), danger: false }}>
                   <input type="hidden" name="loanId" value={loan.id} />
                 </FormShell>
               </div>
@@ -198,7 +198,7 @@ export default async function LoanDetailPage({ params }: { params: Promise<{ id:
               <h2 className="text-sm font-bold">{tr(d, "dashboard.signContract")}</h2>
               <p className="mt-1 text-xs muted">{loan.contract!.contractNumber}</p>
               <div className="mt-3">
-                <FormShell action={signContractAction} submitLabel={tr(d, "dashboard.signContract")}>
+                <FormShell action={signContractAction} submitLabel={tr(d, "dashboard.signContract")} confirm={{ title: tr(d, "confirm.signContract.title"), body: tr(d, "confirm.signContract.body"), danger: false }}>
                   <input type="hidden" name="loanId" value={loan.id} />
                   <div>
                     <label className="label" htmlFor="typedName">{tr(d, "dashboard.signTypedName")}</label>
@@ -223,7 +223,7 @@ export default async function LoanDetailPage({ params }: { params: Promise<{ id:
                 </div>
               ) : (
                 <div className="mt-3">
-                  <FormShell action={requestDisbursementAction} submitLabel={tr(d, "dashboard.requestDisbursement")}>
+                  <FormShell action={requestDisbursementAction} submitLabel={tr(d, "dashboard.requestDisbursement")} confirm={{ title: tr(d, "confirm.requestDisbursement.title"), body: tr(d, "confirm.requestDisbursement.body"), danger: false }}>
                     <input type="hidden" name="loanId" value={loan.id} />
                     <div>
                       <label className="label" htmlFor="methodId">{tr(d, "dashboard.chooseDisbursement")}</label>

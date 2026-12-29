@@ -629,5 +629,87 @@
     "REQUIREMENT_LIST": "Lista de justificantes",
     "APPLICATION_SUMMARY": "Resumen de la solicitud",
     "LOAN_INSURANCE": "Certificado de seguro de préstamo"
+  },
+  "confirm": {
+    "deleteMethod": {
+      "title": "¿Eliminar este método de pago?",
+      "body": "Este método de pago se eliminará definitivamente de su cuenta. Los cargos en curso que lo utilicen podrían fallar."
+    },
+    "blockCard": {
+      "title": "¿Bloquear esta tarjeta?",
+      "body": "La tarjeta no podrá usarse para pagos ni retiradas hasta que la desbloquee."
+    },
+    "signContract": {
+      "title": "¿Firmar el contrato de préstamo?",
+      "body": "Al firmar acepta las condiciones del contrato, el tipo fijo del 2 % anual y el calendario de pagos. La firma es definitiva."
+    },
+    "requestDisbursement": {
+      "title": "¿Solicitar el desembolso?",
+      "body": "Su solicitud se enviará a nuestro equipo para verificación y los fondos se abonarán en la cuenta indicada."
+    },
+    "payInstalment": {
+      "title": "¿Pagar esta cuota?",
+      "body": "El importe se cargará en su método de pago y la cuota se marcará como pagada."
+    },
+    "deleteAccount": {
+      "title": "¿Eliminar su cuenta?",
+      "body": "Esta acción es irreversible: se eliminarán su área de cliente, sus documentos y sus datos personales."
+    },
+    "revokeSession": {
+      "title": "¿Revocar esta sesión?",
+      "body": "Este dispositivo se desconectará inmediatamente de su cuenta."
+    },
+    "disable2fa": {
+      "title": "¿Desactivar la doble autenticación?",
+      "body": "Su cuenta estará menos protegida: el inicio de sesión ya no pedirá un código de verificación."
+    },
+    "submitLoan": {
+      "title": "¿Enviar su solicitud de préstamo?",
+      "body": "Una vez enviada, su expediente pasa a nuestros analistas y ya no se podrá modificar."
+    },
+    "submitInsurance": {
+      "title": "¿Enviar el formulario de seguro?",
+      "body": "Una vez enviado, la IA redactará su certificado de seguro a partir de sus respuestas. El formulario ya no se podrá editar."
+    },
+    "approveLoan": {
+      "title": "¿Aprobar este préstamo?",
+      "body": "Se informará al cliente, que podrá firmar el contrato y solicitar el desembolso."
+    },
+    "rejectLoan": {
+      "title": "¿Rechazar este préstamo?",
+      "body": "El cliente recibirá una notificación de rechazo y el expediente se cerrará."
+    },
+    "authorizeDisbursement": {
+      "title": "¿Autorizar el desembolso?",
+      "body": "A continuación se podrá ejecutar el desembolso a la cuenta del cliente."
+    },
+    "executeDisbursement": {
+      "title": "¿Ejecutar el desembolso?",
+      "body": "Los fondos se enviarán a la cuenta de destino. La operación queda registrada y es difícil de revertir."
+    },
+    "failDisbursement": {
+      "title": "¿Marcar el desembolso como fallido?",
+      "body": "La transferencia se considerará imposible y habrá que reintentarla."
+    },
+    "approveKyc": {
+      "title": "¿Validar este expediente KYC?",
+      "body": "La identidad del cliente se considerará verificada y su cuenta quedará activa."
+    },
+    "rejectKyc": {
+      "title": "¿Rechazar este expediente KYC?",
+      "body": "El cliente deberá presentar nuevos justificantes de identidad."
+    },
+    "markInvoicePaid": {
+      "title": "¿Marcar esta factura como pagada?",
+      "body": "La factura se cerrará y se registrará como liquidada."
+    },
+    "sendDoc": {
+      "title": "¿Enviar este documento al cliente?",
+      "body": "El documento se entregará al cliente en su área."
+    },
+    "archiveDoc": {
+      "title": "¿Archivar este documento?",
+      "body": "El documento dejará de estar activo y no se mostrará al cliente."
+    }
   }
 }

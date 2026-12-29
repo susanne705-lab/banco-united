@@ -40,12 +40,12 @@ export default async function AdminKyc() {
               </div>
               {canReview && k.status !== "APPROVED" ? (
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  <FormShell action={kycDecisionAction} submitLabel={tr(d, "admin.approveKyc")} submitClassName="btn-primary btn-sm w-full">
+                  <FormShell action={kycDecisionAction} submitLabel={tr(d, "admin.approveKyc")} submitClassName="btn-primary btn-sm w-full" confirm={{ title: tr(d, "confirm.approveKyc.title"), body: tr(d, "confirm.approveKyc.body"), danger: false }}>
                     <input type="hidden" name="kycId" value={k.id} />
                     <input type="hidden" name="decision" value="APPROVED" />
                     <input name="note" placeholder={tr(d, "admin.reviewNote")} className="input" />
                   </FormShell>
-                  <FormShell action={kycDecisionAction} submitLabel={tr(d, "admin.rejectKyc")} submitClassName="btn-danger btn-sm w-full">
+                  <FormShell action={kycDecisionAction} submitLabel={tr(d, "admin.rejectKyc")} submitClassName="btn-danger btn-sm w-full" confirm={{ title: tr(d, "confirm.rejectKyc.title"), body: tr(d, "confirm.rejectKyc.body"), danger: true }}>
                     <input type="hidden" name="kycId" value={k.id} />
                     <input type="hidden" name="decision" value="REJECTED" />
                     <input name="note" placeholder={tr(d, "admin.reviewNote")} className="input" />

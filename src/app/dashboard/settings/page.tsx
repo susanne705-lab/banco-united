@@ -57,7 +57,7 @@ export default async function SettingsPage() {
           </div>
           <p className="mt-4 text-xs muted">{tr(d, "dashboard.privacyKept")}</p>
           <div className="mt-5 border-t border-slate-200 pt-4 dark:border-white/10">
-            <FormShell action={requestAccountDeletionAction} submitLabel={tr(d, "dashboard.privacyDelete")} submitClassName="btn-danger btn-sm">
+            <FormShell action={requestAccountDeletionAction} submitLabel={tr(d, "dashboard.privacyDelete")} submitClassName="btn-danger btn-sm" confirm={{ title: tr(d, "confirm.deleteAccount.title"), body: tr(d, "confirm.deleteAccount.body"), danger: true }}>
               <p className="text-xs text-rose-600">{tr(d, "dashboard.privacyDeleteConfirm")}</p>
             </FormShell>
           </div>
