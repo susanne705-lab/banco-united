@@ -47,10 +47,10 @@ export default function Simulator({
   initialMonths = 24,
   isLoggedIn = false,
   compact = false,
-  applicationFeeBps = 200
+  applicationFeeCents = 26500
 }: {
   defaultRateBps: number;
-  applicationFeeBps?: number;
+  applicationFeeCents?: number;
   minAmount?: number;
   maxAmount?: number;
   minMonths?: number;
@@ -69,13 +69,13 @@ export default function Simulator({
   // Taux fixe de la plateforme (2 %) : non modifiable par le client.
   const rate = defaultRateBps / 100;
   const [insurance, setInsurance] = useState(0);
-  const [fees, setFees] = useState(() => Number(((initialAmount * applicationFeeBps) / 10000).toFixed(2)));
+  const [fees, setFees] = useState(() => applicationFeeCents / 100);
   const [startDate, setStartDate] = useState(() => new Date().toISOString().slice(0, 10));
 
-  // Frais de dossier fixés par la plateforme : pourcentage du montant financé.
+  // Frais de dossier fixés par la plateforme : montant fixe, non modifiable.
   useEffect(() => {
-    setFees(Number(((amount * applicationFeeBps) / 10000).toFixed(2)));
-  }, [amount, applicationFeeBps]);
+    setFees(applicationFeeCents / 100);
+  }, [applicationFeeCents]);
 
   const [quote, setQuote] = useState<Quote | null>(null);
   const [rows, setRows] = useState<Row[]>([]);
@@ -261,7 +261,7 @@ export default function Simulator({
                   <Lock size={12} aria-hidden="true" /> €
                 </span>
               </div>
-              <p className="mt-1 text-[11px] muted">{t("simulator.feesFixed").replace("{pct}", String(applicationFeeBps / 100))}</p>
+              <p className="mt-1 text-[11px] muted">{t("simulator.feesFixed").replace("{amount}", (applicationFeeCents / 100).toFixed(0))}</p>
             </div>
           </div>
         </div>

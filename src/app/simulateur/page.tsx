@@ -26,7 +26,7 @@ export default async function SimulatorPage() {
       <main id="main" className="container-page py-16">
         <SectionTitle eyebrow={tr(d, "simulator.title")} title={tr(d, "landing.simulatorTitle")} subtitle={tr(d, "landing.simulatorDesc")} />
         <div className="mt-10">
-          <Simulator defaultRateBps={settings.annualRateBps} applicationFeeBps={feeDef?.percentageBps || 200} isLoggedIn={!!user} />
+          <Simulator defaultRateBps={settings.annualRateBps} applicationFeeCents={feeDef?.amountCents ?? 26500} isLoggedIn={!!user} />
         </div>
 
         {user && history.length > 0 ? (

@@ -8,7 +8,7 @@ import { formatMoney } from "@/lib/money";
 import { fmtDate, fmtDateTime } from "@/lib/utils";
 import { Alert, PageTitle, StatusBadge } from "@/components/ui";
 import FormShell from "@/components/FormShell";
-import { disbursementAction, loanDecisionAction } from "@/app/admin/actions";
+import { disbursementAction, loanDecisionAction, loanFeeAction } from "@/app/admin/actions";
 import type { ScheduleRow } from "@/lib/finance";
 
 export default async function AdminLoanDetail({ params }: { params: Promise<{ id: string }> }) {
@@ -36,6 +36,8 @@ export default async function AdminLoanDetail({ params }: { params: Promise<{ id
   const canDecide = can(admin, "loans.decide");
   const canAuthorize = can(admin, "disbursements.authorize");
   const canExecute = can(admin, "disbursements.execute");
+  const canManageFees = can(admin, "fees.manage");
+  const feesDue = loan.fees.filter((f) => f.status === "DUE");
 
   const decidable = ["SUBMITTED", "UNDER_REVIEW", "DOCUMENTS_REQUESTED"].includes(loan.status);
 
@@ -173,6 +175,64 @@ export default async function AdminLoanDetail({ params }: { params: Promise<{ id
                 ) : null}
               </div>
               <p className="mt-3 text-[11px] muted">{tr(d, "admin.aiDisclaimer")}</p>
+            </div>
+          ) : null}
+
+          {canManageFees ? (
+            <div className="card p-5">
+              <h2 className="text-sm font-bold">{tr(d, "admin.loanFeesTitle")}</h2>
+              {loan.fees.length === 0 ? (
+                <p className="mt-2 text-xs muted">{tr(d, "admin.feesNone")}</p>
+              ) : (
+                <ul className="mt-3 space-y-2">
+                  {loan.fees.map((f) => (
+                    <li key={f.id} className="card-soft p-3 text-sm">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-semibold">{f.label}</span>
+                        <StatusBadge status={f.status} dict={d} />
+                      </div>
+                      <div className="mt-1 text-xs muted">
+                        {formatMoney(f.amountCents, locale)} · {f.reference}
+                        {f.paidAt ? ` · ${tr(d, "dashboard.feePaidOn")} ${fmtDate(f.paidAt, locale)}` : ""}
+                      </div>
+                      {f.status === "DUE" ? (
+                        <div className="mt-2">
+                          <FormShell action={loanFeeAction} submitLabel={tr(d, "admin.feeWaive")} submitClassName="btn-ghost btn-sm" confirm={{ title: tr(d, "confirm.waiveFee.title"), body: tr(d, "confirm.waiveFee.body"), danger: true }}>
+                            <input type="hidden" name="loanId" value={loan.id} />
+                            <input type="hidden" name="feeId" value={f.id} />
+                            <input type="hidden" name="action" value="waive" />
+                          </FormShell>
+                        </div>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className="mt-4 border-t border-default pt-4">
+                <h3 className="text-xs font-bold">{tr(d, "admin.feeAddTitle")}</h3>
+                <p className="mt-1 text-[11px] muted">{tr(d, "admin.feeAddBody")}</p>
+                <div className="mt-2">
+                  <FormShell action={loanFeeAction} submitLabel={tr(d, "admin.feeAdd")} submitClassName="btn-primary btn-sm w-full" confirm={{ title: tr(d, "confirm.addFee.title"), body: tr(d, "confirm.addFee.body"), danger: false }}>
+                    <input type="hidden" name="loanId" value={loan.id} />
+                    <input type="hidden" name="action" value="add" />
+                    <div>
+                      <label className="label" htmlFor="feeLabel">{tr(d, "admin.feeLabel")}</label>
+                      <input id="feeLabel" name="label" required maxLength={120} placeholder={tr(d, "admin.feeLabelPlaceholder")} className="input" />
+                    </div>
+                    <div>
+                      <label className="label" htmlFor="feeAmount">{tr(d, "admin.feeAmount")}</label>
+                      <input id="feeAmount" name="amount" type="number" min={1} step={1} required className="input" />
+                    </div>
+                    <div>
+                      <label className="label" htmlFor="feeExplanation">{tr(d, "admin.feeExplanation")}</label>
+                      <textarea id="feeExplanation" name="explanation" rows={2} maxLength={500} className="textarea" />
+                    </div>
+                  </FormShell>
+                </div>
+                {feesDue.length > 0 ? (
+                  <p className="mt-3 text-[11px] text-amber-600">{tr(d, "admin.feesBlocking")}</p>
+                ) : null}
+              </div>
             </div>
           ) : null}
 

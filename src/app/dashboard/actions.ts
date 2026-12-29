@@ -7,7 +7,7 @@ import { destroySession, getCurrentUser, hashPassword, verifyPassword } from "@/
 import { audit } from "@/lib/audit";
 import { notify } from "@/lib/notify";
 import { issueVirtualCard } from "@/lib/providers";
-import { createLoanApplication, signContract, requestDisbursement, payInstalment, submitLoanApplication, submitKycDocument, uploadSignedContract, payLoanFee } from "@/lib/loans";
+import { createLoanApplication, signContract, requestDisbursement, payInstalment, submitLoanApplication, submitKycDocument, uploadSignedContract, payLoanFee, depositToAccount } from "@/lib/loans";
 import { confirmInsuranceForm, submitInsuranceForm } from "@/lib/insurance";
 import { reference, last4Of } from "@/lib/utils";
 import { writeDocumentFile } from "@/lib/storage";
@@ -135,14 +135,31 @@ export async function payLoanFeeAction(_prev: State, formData: FormData): Promis
   const user = await getCurrentUser();
   if (!user) return { error: "errors.forbidden" };
   const loanId = String(formData.get("loanId") ?? "");
-  const methodId = String(formData.get("methodId") ?? "") || undefined;
+  const feeId = String(formData.get("feeId") ?? "") || undefined;
   try {
-    const result = await payLoanFee(user, loanId, methodId);
+    const result = await payLoanFee(user, loanId, feeId);
     revalidatePath(`/dashboard/loans/${loanId}`);
     revalidatePath("/dashboard/loans");
-    revalidatePath("/dashboard/repayments");
+    revalidatePath("/dashboard/accounts");
     if (!result.ok) return { error: "dashboard.paymentFailed" };
     return { ok: true, message: "dashboard.feePaid" };
+  } catch (e) {
+    return err(e);
+  }
+}
+
+export async function depositAction(_prev: State, formData: FormData): Promise<State> {
+  const user = await getCurrentUser();
+  if (!user) return { error: "errors.forbidden" };
+  try {
+    const amount = Number(String(formData.get("amount") ?? "").replace(",", "."));
+    if (!Number.isFinite(amount) || amount <= 0) return { error: "errors.invalidAmount" };
+    const methodId = String(formData.get("methodId") ?? "");
+    const result = await depositToAccount(user, Math.round(amount * 100), methodId);
+    revalidatePath("/dashboard/accounts");
+    revalidatePath("/dashboard");
+    if (!result.ok) return { error: "dashboard.paymentFailed" };
+    return { ok: true, message: "dashboard.depositDone" };
   } catch (e) {
     return err(e);
   }

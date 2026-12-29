@@ -8,6 +8,7 @@ import { can } from "@/lib/rbac";
 import { audit } from "@/lib/audit";
 import { notify } from "@/lib/notify";
 import {
+  addLoanFee,
   approveLoan,
   authorizeDisbursement,
   executeDisbursement,
@@ -16,7 +17,8 @@ import {
   reviewKyc,
   saveLoanSettings,
   startReview,
-  refreshOverdueLoans
+  refreshOverdueLoans,
+  waiveLoanFee
 } from "@/lib/loans";
 import { analyzePrompt, saveAnalysis, generateAiDocument, type AiDocType } from "@/lib/ai";
 
@@ -130,14 +132,7 @@ export async function settingsAction(_prev: AdminState, formData: FormData): Pro
       if (raw === null) continue;
       const cents = Math.round(Number(raw) * 100);
       if (!Number.isFinite(cents) || cents < 0) continue;
-      await prisma.feeDefinition.updateMany({ where: { key }, data: { amountCents: cents } });
-      const pctRaw = formData.get(`feePct_${key}`);
-      if (pctRaw !== null && pctRaw !== "") {
-        const pct = Number(String(pctRaw).replace(",", "."));
-        if (Number.isFinite(pct) && pct >= 0 && pct <= 50) {
-          await prisma.feeDefinition.updateMany({ where: { key }, data: { percentageBps: Math.round(pct * 100) } });
-        }
-      }
+      await prisma.feeDefinition.updateMany({ where: { key }, data: { amountCents: cents, percentageBps: 0 } });
     }
     await audit({ actorType: "ADMIN", adminId: admin.id, actorId: admin.id, action: "settings.updated", entityType: "SystemSetting", entityId: "loan.settings", metadata: { annualRateBps: settings.annualRateBps } });
     revalidatePath("/admin/settings");
@@ -289,4 +284,33 @@ export async function documentStatusAction(_prev: AdminState, formData: FormData
   }
   revalidatePath("/admin/documents");
   return { ok: true, message: "common.saved" };
+}
+
+// ------------------------------------------------------------------ frais du dossier
+
+export async function loanFeeAction(_prev: AdminState, formData: FormData): Promise<AdminState> {
+  const admin = await requireAdmin();
+  if (!can(admin, "fees.manage")) return denied();
+  const loanId = String(formData.get("loanId") ?? "");
+  const action = String(formData.get("action") ?? "add");
+  try {
+    if (action === "waive") {
+      const feeId = String(formData.get("feeId") ?? "");
+      await waiveLoanFee(admin.id, feeId);
+      revalidatePath(`/admin/loans/${loanId}`);
+      revalidatePath("/admin/fees");
+      return { ok: true, message: "admin.feeWaived" };
+    }
+    const label = String(formData.get("label") ?? "").trim();
+    const amount = Number(String(formData.get("amount") ?? "").replace(",", "."));
+    if (!label) return { error: "errors.required" };
+    if (!Number.isFinite(amount) || amount <= 0) return { error: "errors.invalidAmount" };
+    const explanation = String(formData.get("explanation") ?? "").trim();
+    await addLoanFee(admin.id, loanId, { label, amountCents: Math.round(amount * 100), explanation });
+    revalidatePath(`/admin/loans/${loanId}`);
+    revalidatePath("/admin/fees");
+    return { ok: true, message: "admin.feeAdded" };
+  } catch (e) {
+    return err(e);
+  }
 }

@@ -106,15 +106,22 @@ scripts/                    PostgreSQL local, E2E, sessions de test
 2. **Simulateur** : calcul instantané, tableau d'amortissement, export PDF, impression,
    enregistrement de l'historique (client connecté).
 3. **Compte** : inscription complète, vérification email/téléphone par code, 2FA, sessions.
-4. **Prêt** : brouillon → soumission → analyse → demande de documents → approbation/refus
-   (décideur humain) → contrat → signature → choix du moyen de réception → décaissement
-   (autorisation puis exécution par un agent financier) → échéancier → remboursements.
-5. **Cartes** : Free (0 €) / Premium (50 €, facture + frais), activation, blocage, limites.
-6. **Moyens de paiement** : ajout, vérification, moyen principal, suppression.
-7. **Messagerie et support** : conversations client/administration, tickets, notifications.
-8. **Administration** : statistiques, clients, KYC, prêts, décaissements, remboursements,
+4. **Prêt** : brouillon → soumission → assurance (formulaire + attestation) → analyse →
+   approbation/refus (décideur humain) → contrat → signature → contrat signé renvoyé →
+   frais → choix du moyen de réception → décaissement (autorisation puis exécution par un
+   agent financier) → échéancier → remboursements.
+5. **Frais** : frais de dossier fixes de **265 €**, jamais déduits du prêt. Le client
+   dépose le montant sur son compte (dépôt immédiat depuis un moyen de paiement vérifié)
+   puis règle les frais depuis ce solde. L'administration peut ajouter des frais
+   complémentaires pour un document (mentionnés dans la discussion du dossier) ;
+   tant qu'un frais est dû, le décaissement reste bloqué. L'administration peut annuler
+   un frais. Le montant du prêt est versé en totalité.
+6. **Cartes** : Free (0 €) / Premium (50 €, facture + frais), activation, blocage, limites.
+7. **Moyens de paiement** : ajout, vérification, moyen principal, suppression, dépôt.
+8. **Messagerie et support** : conversations client/administration, tickets, notifications.
+9. **Administration** : statistiques, clients, KYC, prêts, décaissements, remboursements,
    cartes, frais/factures, documents, messagerie, IA, paramètres (taux + frais), audit, équipe.
-9. **BANCO UNITED AI** : analyse d'une demande, paramètres identifiés, informations
+10. **BANCO UNITED AI** : analyse d'une demande, paramètres identifiés, informations
    manquantes, résultat du moteur, génération de documents (proposition, échéancier,
    détail des frais, liste des justificatifs, récapitulatif, projet de contrat) avec
    cycle de statuts (brouillon → validé → envoyé → archivé). L'IA n'approuve jamais,

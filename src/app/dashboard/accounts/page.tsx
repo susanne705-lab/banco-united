@@ -8,6 +8,7 @@ import FormShell from "@/components/FormShell";
 import {
   addPaymentMethodAction,
   deleteMethodAction,
+  depositAction,
   setPrimaryMethodAction,
   verifyPaymentMethodAction
 } from "@/app/dashboard/actions";
@@ -61,6 +62,42 @@ export default async function AccountsPage() {
           </div>
         </div>
       ) : null}
+
+      <div className="mt-6 card p-6">
+        <h2 className="text-sm font-bold">{tr(d, "dashboard.depositTitle")}</h2>
+        <p className="mt-1 text-xs muted">{tr(d, "dashboard.depositBody")}</p>
+        <div className="mt-4">
+          {methods.filter((m) => m.status === "VERIFIED").length === 0 ? (
+            <p className="text-xs muted">{tr(d, "errors.methodNotVerified")}</p>
+          ) : (
+            <FormShell
+              action={depositAction}
+              submitLabel={tr(d, "dashboard.depositSubmit")}
+              submitClassName="btn-primary"
+              confirm={{ title: tr(d, "confirm.deposit.title"), body: tr(d, "confirm.deposit.body"), danger: false }}
+            >
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="label" htmlFor="depositAmount">{tr(d, "dashboard.depositAmount")}</label>
+                  <input id="depositAmount" name="amount" type="number" min={10} step={1} required className="input" placeholder="265" />
+                </div>
+                <div>
+                  <label className="label" htmlFor="depositMethodId">{tr(d, "dashboard.methodLabel")}</label>
+                  <select id="depositMethodId" name="methodId" required className="select">
+                    {methods
+                      .filter((m) => m.status === "VERIFIED")
+                      .map((m) => (
+                        <option key={m.id} value={m.id}>
+                          {m.label} · {m.type} · •••• {m.last4}
+                        </option>
+                      ))}
+                  </select>
+                </div>
+              </div>
+            </FormShell>
+          )}
+        </div>
+      </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="card p-6">

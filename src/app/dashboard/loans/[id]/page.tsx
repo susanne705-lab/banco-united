@@ -37,7 +37,10 @@ export default async function LoanDetailPage({ params }: { params: Promise<{ id:
     orderBy: { createdAt: "asc" },
     include: { messages: { orderBy: { createdAt: "asc" }, take: 50 } }
   });
-  const fee = loan.fees.find((f) => f.definitionKey === "APPLICATION_FEE");
+  const dueFees = loan.fees.filter((f) => f.status === "DUE");
+  const paidFees = loan.fees.filter((f) => f.status === "PAID");
+  const account = await prisma.account.findFirst({ where: { userId: user.id, kind: "RECEIVING" }, orderBy: { createdAt: "asc" } });
+  const balanceCents = account?.balanceCents ?? 0;
   const rows = (loan.schedule?.rows ?? []) as unknown as ScheduleRow[];
   const quote = loan.monthlyPaymentCents
     ? {
@@ -276,62 +279,82 @@ export default async function LoanDetailPage({ params }: { params: Promise<{ id:
             </div>
           ) : null}
 
-          {loan.status === "FEE_PENDING" && fee ? (
+          {dueFees.length > 0 ? (
             <div className="card p-5">
               <h2 className="text-sm font-bold">{tr(d, "dashboard.feeTitle")}</h2>
               <p className="mt-1 text-xs muted">{tr(d, "dashboard.feeBody")}</p>
-              <div className="mt-3 text-2xl font-extrabold tracking-tight tabular-nums">{formatMoney(fee.amountCents, locale)}</div>
-              <p className="text-[11px] muted">
-                {fee.label} · {fee.reference}
-              </p>
-              {methods.length === 0 ? (
-                <div className="mt-3 space-y-3">
-                  <p className="text-xs muted">{tr(d, "errors.methodNotVerified")}</p>
-                  <Link href="/dashboard/accounts" className="btn-secondary btn-sm w-full">
-                    {tr(d, "dashboard.addMethod")}
-                  </Link>
+              <div className="mt-4 rounded-xl card-soft p-3 text-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="muted">{tr(d, "dashboard.feeBalance")}</span>
+                  <span className="font-bold tabular-nums">{formatMoney(balanceCents, locale)}</span>
                 </div>
-              ) : (
-                <div className="mt-3">
-                  <FormShell
-                    action={payLoanFeeAction}
-                    submitLabel={`${tr(d, "dashboard.feePay")} · ${formatMoney(fee.amountCents, locale)}`}
-                    confirm={{ title: tr(d, "confirm.payFee.title"), body: tr(d, "confirm.payFee.body"), danger: false }}
-                  >
-                    <input type="hidden" name="loanId" value={loan.id} />
-                    <div>
-                      <label className="label" htmlFor="feeMethodId">
-                        {tr(d, "dashboard.methodLabel")}
-                      </label>
-                      <select id="feeMethodId" name="methodId" required className="select">
-                        {methods.map((m) => (
-                          <option key={m.id} value={m.id}>
-                            {m.label} · {m.type} · •••• {m.last4}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </FormShell>
+                <div className="mt-2 flex items-center justify-between gap-2">
+                  <span className="muted">{tr(d, "dashboard.feeDepositQuestion")}</span>
+                  <Link href="/dashboard/accounts" className="link font-semibold">{tr(d, "dashboard.feeDeposit")}</Link>
                 </div>
-              )}
+              </div>
+              <ul className="mt-3 space-y-3">
+                {dueFees.map((f) => {
+                  const enough = balanceCents >= f.amountCents;
+                  return (
+                    <li key={f.id} className="rounded-xl border border-default p-3">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <span className="text-sm font-semibold">{f.label}</span>
+                        <span className="text-lg font-extrabold tabular-nums">{formatMoney(f.amountCents, locale)}</span>
+                      </div>
+                      <p className="mt-0.5 text-[11px] muted">
+                        {f.reference}
+                        {f.dueDate ? ` · ${tr(d, "admin.feeDueDate")} ${fmtDate(f.dueDate, locale)}` : ""}
+                      </p>
+                      {f.explanation ? <p className="mt-1 text-[11px] muted">{f.explanation}</p> : null}
+                      {enough ? (
+                        <div className="mt-2">
+                          <FormShell
+                            action={payLoanFeeAction}
+                            submitLabel={`${tr(d, "dashboard.feePay")} · ${formatMoney(f.amountCents, locale)}`}
+                            submitClassName="btn-primary btn-sm w-full"
+                            confirm={{ title: tr(d, "confirm.payFee.title"), body: tr(d, "confirm.payFee.body"), danger: false }}
+                          >
+                            <input type="hidden" name="loanId" value={loan.id} />
+                            <input type="hidden" name="feeId" value={f.id} />
+                          </FormShell>
+                        </div>
+                      ) : (
+                        <div className="mt-2 space-y-2">
+                          <p className="text-[11px] text-amber-600">{tr(d, "dashboard.feeInsufficient")}</p>
+                          <Link href="/dashboard/accounts" className="btn-secondary btn-sm w-full">
+                            {tr(d, "dashboard.feeDeposit")}
+                          </Link>
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
           ) : null}
 
-          {fee && fee.status === "PAID" ? (
+          {paidFees.length > 0 ? (
             <div className="card p-5">
               <div className="flex items-center gap-2">
                 <CheckCircle2 size={18} className="text-emerald-500" />
                 <h2 className="text-sm font-bold">{tr(d, "dashboard.feePaidLabel")}</h2>
               </div>
-              <p className="mt-2 text-xs muted">{tr(d, "dashboard.feePaid")}</p>
-              <div className="mt-3 flex items-baseline justify-between gap-3 text-sm">
-                <span className="font-semibold tabular-nums">{formatMoney(fee.amountCents, locale)}</span>
-                <StatusBadge status={fee.status} dict={d} />
-              </div>
-              <p className="mt-1 text-[11px] muted">
-                {fee.label} · {fee.reference}
-                {fee.paidAt ? ` · ${tr(d, "dashboard.feePaidOn")} ${fmtDate(fee.paidAt, locale)}` : ""}
-              </p>
+              <p className="mt-2 text-xs muted">{tr(d, dueFees.length > 0 ? "dashboard.feePaidRemaining" : "dashboard.feePaid")}</p>
+              <ul className="mt-3 space-y-2">
+                {paidFees.map((f) => (
+                  <li key={f.id} className="flex items-baseline justify-between gap-3 text-sm">
+                    <span>
+                      <span className="block font-semibold">{f.label}</span>
+                      <span className="block text-[11px] muted">
+                        {f.reference}
+                        {f.paidAt ? ` · ${tr(d, "dashboard.feePaidOn")} ${fmtDate(f.paidAt, locale)}` : ""}
+                      </span>
+                    </span>
+                    <span className="font-semibold tabular-nums">{formatMoney(f.amountCents, locale)}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           ) : null}
 

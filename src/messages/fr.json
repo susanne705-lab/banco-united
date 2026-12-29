@@ -68,7 +68,7 @@
     "sol3Title": "Espace client",
     "sol3Desc": "Suivi des échéances, documents, remboursements et échanges avec nos équipes au même endroit.",
     "loansTitle": "Présentation des prêts",
-    "loansDesc": "Un taux annuel nominal de référence de 2 %, sans frais cachés. Les frais applicables — dossier, administratifs — sont configurés par nos équipes, affichés avant l'engagement et ne conditionnent jamais la libération d'un prêt approuvé.",
+    "loansDesc": "Un taux annuel nominal de référence de 2 %, sans frais cachés. Les frais applicables — dossier, documents — sont affichés avant l'engagement et se règlent depuis votre compte (dépôt préalable) avant le décaissement ; ils ne sont jamais déduits du prêt.",
     "loansPoint1": "Montant de 1 000 € à 100 000 €",
     "loansPoint2": "Durée de 6 à 84 mois",
     "loansPoint3": "Mensualités constantes, dernière échéance ajustée pour solder exactement le capital",
@@ -121,7 +121,7 @@
     "faqQ2": "Combien puis-je emprunter ?",
     "faqA2": "De 1 000 € à 100 000 €, sur une durée de 6 à 84 mois, selon l'étude de votre dossier.",
     "faqQ3": "Quels frais sont applicables ?",
-    "faqA3": "Les frais de dossier (2 % du montant financé) sont affichés dans votre simulation et votre offre. Ils sont réglés une seule fois, après signature du contrat, pour déclencher le décaissement. Aucun autre frais n'est demandé.",
+    "faqA3": "Les frais de dossier sont de 265 € (montant fixe), affichés dans votre simulation et votre offre. Ils ne sont pas déduits du prêt : vous déposez le montant sur votre compte puis le réglez depuis votre solde après signature du contrat. Si l'administration demande des frais pour un autre document, ils apparaissent dans votre dossier et dans la discussion, et se règlent de la même façon avant le décaissement.",
     "faqQ4": "Comment mes fonds sont-ils versés ?",
     "faqA4": "Après signature du contrat, vous choisissez un compte bancaire, une carte compatible ou un portefeuille pris en charge. Un administrateur valide ensuite le décaissement.",
     "faqQ5": "Mes données sont-elles protégées ?",
@@ -196,7 +196,7 @@
     "applyNow": "Déposer une demande",
     "indicative": "Simulation indicative, hors frais éventuels non mentionnés.",
     "rateFixed": "Taux de référence BANCO UNITED — fixe, non modifiable.",
-    "feesFixed": "Frais de dossier : {pct} % du montant financé, fixés par la plateforme."
+    "feesFixed": "Frais de dossier : {amount} € (montant fixe), payables depuis votre compte."
   },
   "auth": {
     "loginTitle": "Connexion",
@@ -383,15 +383,25 @@
     "signedContractSubmit": "Envoyer le contrat signé",
     "signedContractReceived": "Contrat signé reçu. Merci !",
     "signedContractDone": "Contrat signé reçu",
-    "feeTitle": "Frais de dossier à régler",
-    "feeBody": "Des frais uniques de traitement du dossier sont à régler pour recevoir votre prêt. Dès réception du paiement, vous pourrez demander le décaissement.",
-    "feePay": "Payer les frais de dossier",
-    "feePaid": "Frais de dossier réglés. Vous pouvez demander le décaissement.",
-    "feePaidLabel": "Frais de dossier réglés",
+    "feeTitle": "Frais à régler",
+    "feeBody": "Ces frais ne sont pas déduits de votre prêt : déposez le montant sur votre compte, puis réglez-les depuis votre solde. Le décaissement est débloqué dès que tous les frais du dossier sont payés.",
+    "feePay": "Payer depuis mon compte",
+    "feePaid": "Tous les frais sont réglés. Vous pouvez demander le décaissement.",
+    "feePaidLabel": "Frais réglés",
     "loanChat": "Suivi du dossier",
     "loanChatOpen": "Ouvrir la conversation",
     "loanChatEmpty": "Le suivi de votre dossier démarre à la signature du contrat.",
-    "feePaidOn": "Réglés le"
+    "feePaidOn": "Réglés le",
+    "feeBalance": "Solde de votre compte",
+    "feeDepositQuestion": "Pas assez de solde ?",
+    "feeDeposit": "Faire un dépôt",
+    "feeInsufficient": "Solde insuffisant : faites un dépôt sur votre compte pour régler ce frais.",
+    "depositTitle": "Faire un dépôt sur mon compte",
+    "depositBody": "Le dépôt est débité de votre moyen de paiement et crédité immédiatement sur votre compte. Ce solde sert à régler les frais de votre dossier ; les frais ne sont jamais déduits du prêt.",
+    "depositAmount": "Montant du dépôt (€)",
+    "depositSubmit": "Déposer sur mon compte",
+    "depositDone": "Dépôt crédité sur votre compte.",
+    "feePaidRemaining": "Frais déjà réglés. Il reste des frais à régler avant le décaissement."
   },
   "admin": {
     "console": "Console d'administration",
@@ -470,7 +480,19 @@
     "feeFile": "Dossier",
     "feePaidAt": "Payé le",
     "feeDueDate": "Échéance",
-    "feesPaidCount": "frais payés"
+    "feesPaidCount": "frais payés",
+    "loanFeesTitle": "Frais du dossier",
+    "feesNone": "Aucun frais sur ce dossier.",
+    "feeAddTitle": "Demander des frais (document)",
+    "feeAddBody": "Ajoute des frais à régler par le client pour un document ou une pièce du dossier. Le client est prévenu dans la discussion et le décaissement est bloqué jusqu'au paiement.",
+    "feeAdd": "Ajouter les frais",
+    "feeLabel": "Libellé (document concerné)",
+    "feeLabelPlaceholder": "Frais de document — certificat d'assurance",
+    "feeExplanation": "Précision pour le client (facultatif)",
+    "feeWaive": "Annuler ce frais",
+    "feesBlocking": "Frais en attente : le décaissement est bloqué.",
+    "feeAdded": "Frais ajoutés.",
+    "feeWaived": "Frais annulés."
   },
   "status": {
     "DRAFT": "Brouillon",
@@ -586,7 +608,8 @@
     "aiMissingInfo": "Informations insuffisantes : précisez le montant et la durée.",
     "insuranceNotConfirmed": "Confirmez d'abord le pop-up pour recevoir le formulaire d'assurance.",
     "fileType": "Format de fichier non accepté (PDF, JPG, PNG ou WEBP).",
-    "feeDue": "Les frais de dossier doivent être réglés avant de demander le décaissement."
+    "feeDue": "Tous les frais du dossier doivent être réglés avant le décaissement.",
+    "insufficientBalance": "Solde insuffisant. Faites un dépôt sur votre compte avant de payer ces frais."
   },
   "insurance": {
     "title": "Assurance de prêt",
@@ -741,12 +764,24 @@
       "body": "Le document ne sera plus actif ni proposé au client."
     },
     "payFee": {
-      "title": "Payer les frais de dossier ?",
-      "body": "Le montant sera débité du moyen de paiement choisi. Dès confirmation, votre prêt passe en phase de décaissement."
+      "title": "Payer ces frais ?",
+      "body": "Le montant sera débité du solde de votre compte. Les frais ne sont pas déduits de votre prêt."
+    },
+    "deposit": {
+      "title": "Confirmer le dépôt ?",
+      "body": "Le montant sera débité de votre moyen de paiement et crédité sur votre compte."
+    },
+    "addFee": {
+      "title": "Ajouter ces frais au dossier ?",
+      "body": "Le client sera prévenu dans la discussion et devra régler ces frais depuis son compte avant le décaissement."
+    },
+    "waiveFee": {
+      "title": "Annuler ce frais ?",
+      "body": "Le client n'aura plus à payer ce frais."
     }
   },
   "fees": {
     "applicationLabel": "Frais de dossier",
-    "applicationExplain": "Frais uniques de traitement du dossier, à régler après signature du contrat pour déclencher le décaissement."
+    "applicationExplain": "Frais uniques de traitement du dossier (265 €), à régler depuis votre compte après signature du contrat. Ils ne sont pas déduits du prêt : un dépôt préalable sur votre compte est nécessaire."
   }
 }

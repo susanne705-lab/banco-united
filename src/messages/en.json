@@ -68,7 +68,7 @@
     "sol3Title": "Client area",
     "sol3Desc": "Instalments, documents, repayments and conversations with our teams in one place.",
     "loansTitle": "Loans at a glance",
-    "loansDesc": "A reference nominal annual rate of 2%, with no hidden fees. Any applicable fees — file, administrative — are configured by our teams, shown before commitment and never condition the release of an approved loan.",
+    "loansDesc": "A reference nominal annual rate of 2%, with no hidden fees. Any applicable fees — file, documents — are shown before commitment and are paid from your account (after a deposit) before disbursement; they are never deducted from the loan.",
     "loansPoint1": "Amounts from €1,000 to €100,000",
     "loansPoint2": "Terms from 6 to 84 months",
     "loansPoint3": "Level monthly payments, last instalment adjusted to settle the principal exactly",
@@ -121,7 +121,7 @@
     "faqQ2": "How much can I borrow?",
     "faqA2": "From €1,000 to €100,000, over 6 to 84 months, subject to review of your application.",
     "faqQ3": "Which fees apply?",
-    "faqA3": "The arrangement fee (2% of the financed amount) is shown in your simulation and your offer. It is paid once, after signing the agreement, to trigger the disbursement. No other fee is charged.",
+    "faqA3": "The arrangement fee is a fixed €265, shown in your simulation and your offer. It is not deducted from the loan: you deposit the amount into your account, then pay it from your balance after signing the agreement. If the administration requests a fee for another document, it appears on your file and in the discussion, and is paid the same way before disbursement.",
     "faqQ4": "How are my funds paid out?",
     "faqA4": "After signing the contract, you choose a bank account, a compatible card or a supported wallet. An administrator then validates the disbursement.",
     "faqQ5": "Is my data protected?",
@@ -196,7 +196,7 @@
     "applyNow": "Submit an application",
     "indicative": "Indicative simulation, excluding any unlisted fees.",
     "rateFixed": "BANCO UNITED reference rate — fixed, not editable.",
-    "feesFixed": "Arrangement fee: {pct}% of the financed amount, set by the platform."
+    "feesFixed": "Arrangement fee: €{amount} (fixed amount), payable from your account."
   },
   "auth": {
     "loginTitle": "Sign in",
@@ -383,15 +383,25 @@
     "signedContractSubmit": "Send the signed contract",
     "signedContractReceived": "Signed contract received. Thank you!",
     "signedContractDone": "Signed contract received",
-    "feeTitle": "Arrangement fee due",
-    "feeBody": "A one-off processing fee is due to receive your loan. As soon as payment is received, you can request the disbursement.",
-    "feePay": "Pay the arrangement fee",
-    "feePaid": "Arrangement fee paid. You can now request the disbursement.",
-    "feePaidLabel": "Arrangement fee paid",
+    "feeTitle": "Fees to pay",
+    "feeBody": "These fees are not deducted from your loan: deposit the amount into your account, then pay them from your balance. Disbursement is unlocked once all fees on the file are paid.",
+    "feePay": "Pay from my account",
+    "feePaid": "All fees are paid. You can now request disbursement.",
+    "feePaidLabel": "Fees paid",
     "loanChat": "File tracking",
     "loanChatOpen": "Open the conversation",
     "loanChatEmpty": "Tracking of your file starts when the contract is signed.",
-    "feePaidOn": "Paid on"
+    "feePaidOn": "Paid on",
+    "feeBalance": "Your account balance",
+    "feeDepositQuestion": "Not enough balance?",
+    "feeDeposit": "Make a deposit",
+    "feeInsufficient": "Insufficient balance: make a deposit into your account to pay this fee.",
+    "depositTitle": "Deposit into my account",
+    "depositBody": "The deposit is charged to your payment method and credited to your account immediately. This balance is used to pay your file fees; fees are never deducted from the loan.",
+    "depositAmount": "Deposit amount (€)",
+    "depositSubmit": "Deposit into my account",
+    "depositDone": "Deposit credited to your account.",
+    "feePaidRemaining": "Fees already paid. More fees must be paid before disbursement."
   },
   "admin": {
     "console": "Administration console",
@@ -470,7 +480,19 @@
     "feeFile": "File",
     "feePaidAt": "Paid on",
     "feeDueDate": "Due date",
-    "feesPaidCount": "fees paid"
+    "feesPaidCount": "fees paid",
+    "loanFeesTitle": "File fees",
+    "feesNone": "No fee on this file.",
+    "feeAddTitle": "Request a fee (document)",
+    "feeAddBody": "Adds a fee the client must pay for a document or an item on the file. The client is notified in the discussion and disbursement is blocked until payment.",
+    "feeAdd": "Add the fee",
+    "feeLabel": "Label (document concerned)",
+    "feeLabelPlaceholder": "Document fee — insurance certificate",
+    "feeExplanation": "Note for the client (optional)",
+    "feeWaive": "Cancel this fee",
+    "feesBlocking": "Fees outstanding: disbursement is blocked.",
+    "feeAdded": "Fee added.",
+    "feeWaived": "Fee cancelled."
   },
   "status": {
     "DRAFT": "Draft",
@@ -586,7 +608,8 @@
     "aiMissingInfo": "Insufficient information: specify the amount and term.",
     "insuranceNotConfirmed": "First confirm the pop-up to receive the insurance form.",
     "fileType": "Unsupported file type (PDF, JPG, PNG or WEBP).",
-    "feeDue": "The arrangement fee must be paid before requesting the disbursement."
+    "feeDue": "All fees on the file must be paid before disbursement.",
+    "insufficientBalance": "Insufficient balance. Make a deposit into your account before paying these fees."
   },
   "insurance": {
     "title": "Loan insurance",
@@ -741,12 +764,24 @@
       "body": "The document will no longer be active or shown to the customer."
     },
     "payFee": {
-      "title": "Pay the arrangement fee?",
-      "body": "The amount will be charged to the selected payment method. Once confirmed, your loan moves to the disbursement stage."
+      "title": "Pay these fees?",
+      "body": "The amount will be debited from your account balance. Fees are not deducted from your loan."
+    },
+    "deposit": {
+      "title": "Confirm the deposit?",
+      "body": "The amount will be charged to your payment method and credited to your account."
+    },
+    "addFee": {
+      "title": "Add these fees to the file?",
+      "body": "The client will be notified in the discussion and must pay these fees from their account before disbursement."
+    },
+    "waiveFee": {
+      "title": "Cancel this fee?",
+      "body": "The client will no longer have to pay this fee."
     }
   },
   "fees": {
     "applicationLabel": "Arrangement fee",
-    "applicationExplain": "One-off processing fee, payable after signing the agreement to trigger the disbursement."
+    "applicationExplain": "One-off processing fee (€265), payable from your account after signing the agreement. It is not deducted from the loan: a prior deposit into your account is required."
   }
 }

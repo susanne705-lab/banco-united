@@ -398,7 +398,7 @@ export default async function HomePage() {
         <section id="simulateur" className="container-page py-20">
           <SectionTitle eyebrow="Simulateur" title={tr(d, "landing.simulatorTitle")} subtitle={tr(d, "landing.simulatorDesc")} />
           <div className="mt-10">
-            <Simulator defaultRateBps={settings.annualRateBps} applicationFeeBps={feeDef?.percentageBps || 200} />
+            <Simulator defaultRateBps={settings.annualRateBps} applicationFeeCents={feeDef?.amountCents ?? 26500} />
           </div>
         </section>
 

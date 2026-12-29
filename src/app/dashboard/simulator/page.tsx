@@ -18,7 +18,7 @@ export default async function SimulatorPage() {
   return (
     <>
       <PageTitle title={tr(d, "simulator.title")} subtitle={tr(d, "landing.simulatorDesc")} />
-      <Simulator defaultRateBps={settings.annualRateBps} applicationFeeBps={feeDef?.percentageBps || 200} isLoggedIn />
+      <Simulator defaultRateBps={settings.annualRateBps} applicationFeeCents={feeDef?.amountCents ?? 26500} isLoggedIn />
 
       <div className="card mt-8 overflow-hidden">
         <div className="border-b border-default px-5 py-4 text-sm font-bold">{tr(d, "simulator.history")}</div>

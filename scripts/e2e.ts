@@ -19,6 +19,8 @@ import {
   signContract,
   uploadSignedContract,
   payLoanFee,
+  addLoanFee,
+  depositToAccount,
   startReview,
   submitKycDocument,
   submitLoanApplication,
@@ -144,7 +146,7 @@ async function main() {
   assert(signed!.contract!.status === "SIGNED", "contrat marqué SIGNED");
   assert(signed!.schedule && (signed!.schedule.rows as unknown[]).length === 24, "échéancier de 24 lignes généré");
   const feeRow = signed!.fees.find((f) => f.definitionKey === "APPLICATION_FEE");
-  assert(feeRow && feeRow.status === "DUE" && feeRow.amountCents === 100_000, "frais de dossier 2 % générés (1 000 € à régler)");
+  assert(feeRow && feeRow.status === "DUE" && feeRow.amountCents === 26_500, "frais de dossier fixes générés (265 € à régler, non déduits du prêt)");
 
   const method = await prisma.paymentMethod.create({
     data: {
@@ -182,10 +184,29 @@ async function main() {
     .catch(() => true);
   assert(blocked, "décaissement refusé avant paiement des frais de dossier");
 
-  const feePayment = await payLoanFee(user, loan.id, method.id);
-  assert(feePayment.ok && feePayment.loan.status === "READY_FOR_DISBURSEMENT", "frais de dossier réglés → prêt à décaisser");
+  // Les frais ne sont pas déduits du prêt : il faut un dépôt sur le compte.
+  const noBalance = await payLoanFee(user, loan.id)
+    .then(() => false)
+    .catch((e) => e instanceof Error && e.message === "errors.insufficientBalance");
+  assert(noBalance, "paiement des frais refusé sans dépôt préalable (solde insuffisant)");
+
+  const deposit = await depositToAccount(user, 30_000, method.id);
+  assert(deposit.ok && deposit.balanceCents === 30_000, "dépôt de 300 € crédité sur le compte");
+
+  await addLoanFee(financeOfficer!.id, loan.id, { label: "Frais de document — certificat", amountCents: 1_500, explanation: "Pièce demandée dans la discussion" });
+  const afterExtraFee = await prisma.loanApplication.findUnique({ where: { id: loan.id } });
+  assert(afterExtraFee!.status === "FEE_PENDING", "frais de document ajoutés par l'admin → dossier bloqué en attente de frais");
+
+  const feePayment = await payLoanFee(user, loan.id);
+  assert(feePayment.ok && feePayment.loan.status === "FEE_PENDING", "frais de dossier payés depuis le solde, autre frais encore dû");
+  const feePayment2 = await payLoanFee(user, loan.id);
+  assert(feePayment2.ok && feePayment2.loan.status === "READY_FOR_DISBURSEMENT", "tous les frais réglés → prêt à décaisser");
   const feePaid = await prisma.fee.findFirst({ where: { loanId: loan.id, definitionKey: "APPLICATION_FEE" } });
   assert(feePaid!.status === "PAID" && !!feePaid!.paidAt, "frais marqués PAID");
+  const depositAccount = await prisma.account.findFirst({ where: { userId: user.id, kind: "RECEIVING" } });
+  assert(depositAccount!.balanceCents === 2_000, "solde du compte après paiement des frais (300 − 265 − 15 €)");
+  const afterFeesLoan = await prisma.loanApplication.findUnique({ where: { id: loan.id } });
+  assert(afterFeesLoan!.amountCents === 5_000_000, "montant du prêt intact : les frais n'en sont pas déduits");
   const chatAfterFee = await prisma.conversation.findFirst({ where: { loanId: loan.id }, include: { messages: true } });
   assert(chatAfterFee!.messages.length > loanChat!.messages.length, "conversation mise à jour après paiement des frais");
 
@@ -201,7 +222,7 @@ async function main() {
   assert(afterDisbursement!.schedule!.payments.length === 24, "24 échéances créées");
 
   const account = await prisma.account.findFirst({ where: { userId: user.id } });
-  assert(account && account.balanceCents === 5_000_000, "compte crédité de 50 000 €");
+  assert(account && account.balanceCents === 5_002_000, "compte crédité du montant total du prêt (50 000 €) + solde restant");
 
   // ---------------------------------------------------------- 6. remboursement
   const firstPayment = afterDisbursement!.schedule!.payments.find((p) => p.number === 1)!;

@@ -68,7 +68,7 @@
     "sol3Title": "Kundenbereich",
     "sol3Desc": "Raten, Dokumente, Rückzahlungen und Austausch mit unseren Teams an einem Ort.",
     "loansTitle": "Kredite im Überblick",
-    "loansDesc": "Ein Referenz-Solljahreszins von 2 %, ohne versteckte Gebühren. Anfallende Gebühren — Bearbeitung, Verwaltung — werden von unseren Teams konfiguriert, vor der Bindung angezeigt und sind niemals Voraussetzung für die Auszahlung eines genehmigten Kredits.",
+    "loansDesc": "Ein Referenz-Solljahreszins von 2 %, ohne versteckte Gebühren. Anfallende Gebühren — Bearbeitung, Dokumente — werden vor der Bindung angezeigt und vor der Auszahlung vom Konto (nach einer Einzahlung) bezahlt; sie werden nie vom Darlehen abgezogen.",
     "loansPoint1": "Beträge von 1.000 € bis 100.000 €",
     "loansPoint2": "Laufzeiten von 6 bis 84 Monaten",
     "loansPoint3": "Gleichbleibende Raten, letzte Rate exakt zum Kapitalausgleich",
@@ -121,7 +121,7 @@
     "faqQ2": "Wie viel kann ich leihen?",
     "faqA2": "Von 1.000 € bis 100.000 €, über 6 bis 84 Monate, abhängig von der Prüfung Ihres Antrags.",
     "faqQ3": "Welche Gebühren fallen an?",
-    "faqA3": "Die Bearbeitungsgebühr (2 % des finanzierten Betrags) ist in Ihrer Simulation und Ihrem Angebot ausgewiesen. Sie wird einmalig nach Vertragsunterzeichnung bezahlt, um die Auszahlung auszulösen. Weitere Gebühren fallen nicht an.",
+    "faqA3": "Die Bearbeitungsgebühr beträgt pauschal 265 € und ist in Ihrer Simulation und Ihrem Angebot ausgewiesen. Sie wird nicht vom Darlehen abgezogen: Sie zahlen den Betrag auf Ihr Konto ein und begleichen sie nach Vertragsunterzeichnung von Ihrem Guthaben. Verlangt die Verwaltung Gebühren für ein weiteres Dokument, erscheinen diese in Ihrer Akte und im Gespräch und werden vor der Auszahlung auf dieselbe Weise beglichen.",
     "faqQ4": "Wie werden meine Mittel ausgezahlt?",
     "faqA4": "Nach Unterzeichnung des Vertrags wählen Sie ein Bankkonto, eine geeignete Karte oder eine unterstützte Wallet. Ein Administrator bestätigt anschließend die Auszahlung.",
     "faqQ5": "Sind meine Daten geschützt?",
@@ -196,7 +196,7 @@
     "applyNow": "Antrag stellen",
     "indicative": "Indikative Simulation, ohne nicht genannte Gebühren.",
     "rateFixed": "BANCO UNITED Referenzzins — fest, nicht änderbar.",
-    "feesFixed": "Bearbeitungsgebühr: {pct} % des finanzierten Betrags, von der Plattform festgelegt."
+    "feesFixed": "Bearbeitungsgebühr: {amount} € (Festbetrag), zahlbar von Ihrem Konto."
   },
   "auth": {
     "loginTitle": "Anmelden",
@@ -383,15 +383,25 @@
     "signedContractSubmit": "Unterschriebenen Vertrag senden",
     "signedContractReceived": "Unterschriebener Vertrag erhalten. Vielen Dank!",
     "signedContractDone": "Unterschriebener Vertrag erhalten",
-    "feeTitle": "Bearbeitungsgebühr fällig",
-    "feeBody": "Für die Auszahlung Ihres Darlehens ist eine einmalige Bearbeitungsgebühr fällig. Sobald die Zahlung eingegangen ist, können Sie die Auszahlung beantragen.",
-    "feePay": "Bearbeitungsgebühr bezahlen",
-    "feePaid": "Bearbeitungsgebühr bezahlt. Sie können nun die Auszahlung beantragen.",
-    "feePaidLabel": "Bearbeitungsgebühr bezahlt",
+    "feeTitle": "Fällige Gebühren",
+    "feeBody": "Diese Gebühren werden nicht von Ihrem Darlehen abgezogen: zahlen Sie den Betrag auf Ihr Konto ein und begleichen Sie sie dann von Ihrem Guthaben. Die Auszahlung wird freigegeben, sobald alle Gebühren der Akte bezahlt sind.",
+    "feePay": "Von meinem Konto bezahlen",
+    "feePaid": "Alle Gebühren sind bezahlt. Sie können nun die Auszahlung beantragen.",
+    "feePaidLabel": "Gebühren bezahlt",
     "loanChat": "Vorgangsbetreuung",
     "loanChatOpen": "Gespräch öffnen",
     "loanChatEmpty": "Die Betreuung Ihres Vorgangs beginnt mit der Vertragsunterzeichnung.",
-    "feePaidOn": "Bezahlt am"
+    "feePaidOn": "Bezahlt am",
+    "feeBalance": "Kontostand",
+    "feeDepositQuestion": "Guthaben zu niedrig?",
+    "feeDeposit": "Einzahlung vornehmen",
+    "feeInsufficient": "Guthaben nicht ausreichend: zahlen Sie Geld auf Ihr Konto ein, um diese Gebühr zu begleichen.",
+    "depositTitle": "Einzahlung auf mein Konto",
+    "depositBody": "Die Einzahlung wird von Ihrem Zahlungsmittel eingezogen und sofort Ihrem Konto gutgeschrieben. Von diesem Guthaben werden die Gebühren Ihrer Akte bezahlt; Gebühren werden nie vom Darlehen abgezogen.",
+    "depositAmount": "Einzahlungsbetrag (€)",
+    "depositSubmit": "Auf mein Konto einzahlen",
+    "depositDone": "Einzahlung Ihrem Konto gutgeschrieben.",
+    "feePaidRemaining": "Bereits bezahlte Gebühren. Vor der Auszahlung sind noch weitere Gebühren zu zahlen."
   },
   "admin": {
     "console": "Verwaltungskonsole",
@@ -470,7 +480,19 @@
     "feeFile": "Vorgang",
     "feePaidAt": "Bezahlt am",
     "feeDueDate": "Fällig am",
-    "feesPaidCount": "bezahlte Gebühren"
+    "feesPaidCount": "bezahlte Gebühren",
+    "loanFeesTitle": "Gebühren der Akte",
+    "feesNone": "Keine Gebühren in dieser Akte.",
+    "feeAddTitle": "Gebühren anfordern (Dokument)",
+    "feeAddBody": "Fügt Gebühren hinzu, die der Kunde für ein Dokument oder eine Unterlage zahlen muss. Der Kunde wird im Gespräch benachrichtigt; die Auszahlung bleibt bis zur Zahlung gesperrt.",
+    "feeAdd": "Gebühren hinzufügen",
+    "feeLabel": "Bezeichnung (betroffenes Dokument)",
+    "feeLabelPlaceholder": "Dokumentgebühr — Versicherungsnachweis",
+    "feeExplanation": "Hinweis für den Kunden (optional)",
+    "feeWaive": "Gebühr stornieren",
+    "feesBlocking": "Offene Gebühren: die Auszahlung ist gesperrt.",
+    "feeAdded": "Gebühren hinzugefügt.",
+    "feeWaived": "Gebühren storniert."
   },
   "status": {
     "DRAFT": "Entwurf",
@@ -586,7 +608,8 @@
     "aiMissingInfo": "Unzureichende Angaben: Bitte Betrag und Laufzeit angeben.",
     "insuranceNotConfirmed": "Bitte bestätigen Sie zuerst das Pop-up, um das Versicherungsformular zu erhalten.",
     "fileType": "Nicht unterstütztes Dateiformat (PDF, JPG, PNG oder WEBP).",
-    "feeDue": "Die Bearbeitungsgebühr muss vor dem Auszahlungsantrag bezahlt werden."
+    "feeDue": "Alle Gebühren der Akte müssen vor der Auszahlung bezahlt werden.",
+    "insufficientBalance": "Guthaben nicht ausreichend. Zahlen Sie vor der Zahlung dieser Gebühren Geld auf Ihr Konto ein."
   },
   "insurance": {
     "title": "Darlehensversicherung",
@@ -741,12 +764,24 @@
       "body": "Das Dokument ist nicht mehr aktiv und wird dem Kunden nicht mehr angezeigt."
     },
     "payFee": {
-      "title": "Bearbeitungsgebühr bezahlen?",
-      "body": "Der Betrag wird vom gewählten Zahlungsmittel eingezogen. Nach Bestätigung geht Ihr Darlehen in die Auszahlungsphase über."
+      "title": "Diese Gebühren bezahlen?",
+      "body": "Der Betrag wird von Ihrem Kontoguthaben abgebucht. Gebühren werden nicht vom Darlehen abgezogen."
+    },
+    "deposit": {
+      "title": "Einzahlung bestätigen?",
+      "body": "Der Betrag wird von Ihrem Zahlungsmittel eingezogen und Ihrem Konto gutgeschrieben."
+    },
+    "addFee": {
+      "title": "Diese Gebühren zur Akte hinzufügen?",
+      "body": "Der Kunde wird im Gespräch benachrichtigt und muss diese Gebühren vor der Auszahlung von seinem Konto zahlen."
+    },
+    "waiveFee": {
+      "title": "Diese Gebühr stornieren?",
+      "body": "Der Kunde muss diese Gebühr nicht mehr zahlen."
     }
   },
   "fees": {
     "applicationLabel": "Bearbeitungsgebühr",
-    "applicationExplain": "Einmalige Bearbeitungsgebühr, nach Vertragsunterzeichnung zur Auslösung der Auszahlung fällig."
+    "applicationExplain": "Einmalige Bearbeitungsgebühr (265 €), nach Vertragsunterzeichnung von Ihrem Konto zu zahlen. Sie wird nicht vom Darlehen abgezogen: eine vorherige Einzahlung auf Ihr Konto ist erforderlich."
   }
 }

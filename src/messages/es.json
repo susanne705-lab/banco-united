@@ -68,7 +68,7 @@
     "sol3Title": "Área de cliente",
     "sol3Desc": "Cuotas, documentos, reembolsos y conversaciones con nuestros equipos en un solo lugar.",
     "loansTitle": "Presentación de los préstamos",
-    "loansDesc": "Un tipo anual nominal de referencia del 2 %, sin comisiones ocultas. Las comisiones aplicables — de expediente, administrativas — las configura nuestros equipos, se muestran antes del compromiso y nunca condicionan la liberación de un préstamo aprobado.",
+    "loansDesc": "Un tipo anual nominal de referencia del 2 %, sin comisiones ocultas. Las comisiones aplicables — de expediente, de documentos — se muestran antes del compromiso y se pagan desde su cuenta (con un depósito previo) antes del desembolso; nunca se deducen del préstamo.",
     "loansPoint1": "Importes de 1.000 € a 100.000 €",
     "loansPoint2": "Duración de 6 a 84 meses",
     "loansPoint3": "Cuotas constantes, última cuota ajustada para liquidar exactamente el capital",
@@ -121,7 +121,7 @@
     "faqQ2": "¿Cuánto puedo pedir prestado?",
     "faqA2": "De 1.000 € a 100.000 €, a un plazo de 6 a 84 meses, según el estudio de su solicitud.",
     "faqQ3": "¿Qué comisiones se aplican?",
-    "faqA3": "Los gastos de tramitación (2 % del importe financiado) figuran en su simulación y en su oferta. Se pagan una sola vez, tras firmar el contrato, para activar el desembolso. No se cobra ningún otro gasto.",
+    "faqA3": "Los gastos de tramitación son de 265 € (importe fijo), indicados en su simulación y en su oferta. No se deducen del préstamo: usted deposita el importe en su cuenta y luego lo paga con su saldo tras firmar el contrato. Si la administración solicita gastos por otro documento, aparecen en su expediente y en la conversación, y se pagan del mismo modo antes del desembolso.",
     "faqQ4": "¿Cómo se abonan mis fondos?",
     "faqA4": "Tras firmar el contrato, usted elige una cuenta bancaria, una tarjeta compatible o una cartera admitida. Un administrador valida después el desembolso.",
     "faqQ5": "¿Están protegidos mis datos?",
@@ -196,7 +196,7 @@
     "applyNow": "Presentar una solicitud",
     "indicative": "Simulación indicativa, sin comisiones no mencionadas.",
     "rateFixed": "Tipo de referencia de BANCO UNITED — fijo, no modificable.",
-    "feesFixed": "Gastos de tramitación: {pct} % del importe financiado, fijados por la plataforma."
+    "feesFixed": "Gastos de tramitación: {amount} € (importe fijo), pagaderos desde su cuenta."
   },
   "auth": {
     "loginTitle": "Iniciar sesión",
@@ -383,15 +383,25 @@
     "signedContractSubmit": "Enviar el contrato firmado",
     "signedContractReceived": "Contrato firmado recibido. ¡Gracias!",
     "signedContractDone": "Contrato firmado recibido",
-    "feeTitle": "Gastos de tramitación pendientes",
-    "feeBody": "Debe abonar unos gastos únicos de tramitación para recibir su préstamo. En cuanto se reciba el pago, podrá solicitar el desembolso.",
-    "feePay": "Pagar los gastos de tramitación",
-    "feePaid": "Gastos de tramitación pagados. Ya puede solicitar el desembolso.",
-    "feePaidLabel": "Gastos de tramitación pagados",
+    "feeTitle": "Gastos a pagar",
+    "feeBody": "Estos gastos no se deducen de su préstamo: deposite el importe en su cuenta y páguelos con su saldo. El desembolso se desbloquea cuando se pagan todos los gastos del expediente.",
+    "feePay": "Pagar desde mi cuenta",
+    "feePaid": "Todos los gastos están pagados. Ya puede solicitar el desembolso.",
+    "feePaidLabel": "Gastos pagados",
     "loanChat": "Seguimiento del expediente",
     "loanChatOpen": "Abrir la conversación",
     "loanChatEmpty": "El seguimiento de su expediente comienza al firmar el contrato.",
-    "feePaidOn": "Pagados el"
+    "feePaidOn": "Pagados el",
+    "feeBalance": "Saldo de su cuenta",
+    "feeDepositQuestion": "¿Saldo insuficiente?",
+    "feeDeposit": "Hacer un depósito",
+    "feeInsufficient": "Saldo insuficiente: haga un depósito en su cuenta para pagar este gasto.",
+    "depositTitle": "Hacer un depósito en mi cuenta",
+    "depositBody": "El depósito se carga en su método de pago y se abona inmediatamente en su cuenta. Este saldo sirve para pagar los gastos de su expediente; los gastos nunca se deducen del préstamo.",
+    "depositAmount": "Importe del depósito (€)",
+    "depositSubmit": "Depositar en mi cuenta",
+    "depositDone": "Depósito abonado en su cuenta.",
+    "feePaidRemaining": "Gastos ya pagados. Quedan gastos por pagar antes del desembolso."
   },
   "admin": {
     "console": "Consola de administración",
@@ -470,7 +480,19 @@
     "feeFile": "Expediente",
     "feePaidAt": "Pagado el",
     "feeDueDate": "Vencimiento",
-    "feesPaidCount": "gastos pagados"
+    "feesPaidCount": "gastos pagados",
+    "loanFeesTitle": "Gastos del expediente",
+    "feesNone": "Sin gastos en este expediente.",
+    "feeAddTitle": "Solicitar gastos (documento)",
+    "feeAddBody": "Añade gastos que el cliente debe pagar por un documento o una pieza del expediente. El cliente recibe aviso en la conversación y el desembolso queda bloqueado hasta el pago.",
+    "feeAdd": "Añadir los gastos",
+    "feeLabel": "Concepto (documento afectado)",
+    "feeLabelPlaceholder": "Gastos de documento — certificado de seguro",
+    "feeExplanation": "Aclaración para el cliente (opcional)",
+    "feeWaive": "Anular este gasto",
+    "feesBlocking": "Gastos pendientes: el desembolso está bloqueado.",
+    "feeAdded": "Gastos añadidos.",
+    "feeWaived": "Gastos anulados."
   },
   "status": {
     "DRAFT": "Borrador",
@@ -586,7 +608,8 @@
     "aiMissingInfo": "Información insuficiente: indique el importe y la duración.",
     "insuranceNotConfirmed": "Confirme primero la ventana para recibir el formulario de seguro.",
     "fileType": "Formato de archivo no admitido (PDF, JPG, PNG o WEBP).",
-    "feeDue": "Los gastos de tramitación deben pagarse antes de solicitar el desembolso."
+    "feeDue": "Todos los gastos del expediente deben pagarse antes del desembolso.",
+    "insufficientBalance": "Saldo insuficiente. Haga un depósito en su cuenta antes de pagar estos gastos."
   },
   "insurance": {
     "title": "Seguro de préstamo",
@@ -741,12 +764,24 @@
       "body": "El documento dejará de estar activo y no se mostrará al cliente."
     },
     "payFee": {
-      "title": "¿Pagar los gastos de tramitación?",
-      "body": "El importe se cargará en el método de pago elegido. Al confirmar, su préstamo pasa a la fase de desembolso."
+      "title": "¿Pagar estos gastos?",
+      "body": "El importe se debitará del saldo de su cuenta. Los gastos no se deducen de su préstamo."
+    },
+    "deposit": {
+      "title": "¿Confirmar el depósito?",
+      "body": "El importe se cargará en su método de pago y se abonará en su cuenta."
+    },
+    "addFee": {
+      "title": "¿Añadir estos gastos al expediente?",
+      "body": "El cliente recibirá aviso en la conversación y deberá pagar estos gastos desde su cuenta antes del desembolso."
+    },
+    "waiveFee": {
+      "title": "¿Anular este gasto?",
+      "body": "El cliente ya no tendrá que pagar este gasto."
     }
   },
   "fees": {
     "applicationLabel": "Gastos de tramitación",
-    "applicationExplain": "Gastos únicos de tramitación, a abonar tras firmar el contrato para activar el desembolso."
+    "applicationExplain": "Gastos únicos de tramitación (265 €), a pagar desde su cuenta tras firmar el contrato. No se deducen del préstamo: es necesario un depósito previo en su cuenta."
   }
 }
