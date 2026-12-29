@@ -151,6 +151,10 @@ export async function submitLoanApplication(user: User, loanId: string) {
     entityType: "LoanApplication",
     entityId: loan.id
   });
+
+  // L'IA génère le tableau d'amortissement et le formulaire d'assurance à compléter.
+  const { startInsuranceFlow } = await import("@/lib/insurance");
+  await startInsuranceFlow({ loan: updated, user });
   await notify({
     userId: user.id,
     type: "LOAN",
@@ -276,15 +280,20 @@ export async function approveLoan(adminId: string, loanId: string, note: string)
     title: "Proposition indicative " + loan.reference,
     buffer: await amortizationPdf({ locale, reference: loan.reference, clientLines, result: quote, proposalMode: true })
   });
-  await storeLoanDocument({
-    loan,
-    user: loan.user,
-    type: "AMORTIZATION_SCHEDULE",
-    status: "SENT",
-    locale,
-    title: "Tableau d'amortissement " + loan.reference,
-    buffer: await amortizationPdf({ locale, reference: loan.reference, clientLines, result: quote })
+  const existingSchedule = await prisma.document.findFirst({
+    where: { loanId, type: "AMORTIZATION_SCHEDULE" }
   });
+  if (!existingSchedule) {
+    await storeLoanDocument({
+      loan,
+      user: loan.user,
+      type: "AMORTIZATION_SCHEDULE",
+      status: "SENT",
+      locale,
+      title: "Tableau d'amortissement " + loan.reference,
+      buffer: await amortizationPdf({ locale, reference: loan.reference, clientLines, result: quote })
+    });
+  }
 
   // Contrat en attente de signature
   await prisma.loanContract.upsert({

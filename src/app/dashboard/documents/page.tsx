@@ -59,7 +59,7 @@ export default async function DocumentsPage() {
                       <span>
                         <span className="block font-medium">{doc.title}</span>
                         <span className="block text-xs muted">
-                          {doc.type} · {fmtDateTime(doc.createdAt, locale)} · {(doc.sizeBytes / 1024).toFixed(0)} Ko
+                          {tr(d, `docTypes.${doc.type}`)} · {fmtDateTime(doc.createdAt, locale)} · {(doc.sizeBytes / 1024).toFixed(0)} Ko
                         </span>
                       </span>
                     </span>

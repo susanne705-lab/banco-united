@@ -8,6 +8,7 @@ import { audit } from "@/lib/audit";
 import { notify } from "@/lib/notify";
 import { issueVirtualCard } from "@/lib/providers";
 import { createLoanApplication, signContract, requestDisbursement, payInstalment, submitLoanApplication, submitKycDocument } from "@/lib/loans";
+import { submitInsuranceForm } from "@/lib/insurance";
 import { reference, last4Of } from "@/lib/utils";
 import { writeDocumentFile } from "@/lib/storage";
 
@@ -53,6 +54,28 @@ export async function submitLoanAction(_prev: State, formData: FormData): Promis
     revalidatePath("/dashboard/loans");
     return { ok: true, message: "dashboard.loanSubmitted" };
   } catch (e) {
+    return err(e);
+  }
+}
+
+export async function submitInsuranceFormAction(_prev: State, formData: FormData): Promise<State> {
+  const user = await getCurrentUser();
+  if (!user) return { error: "errors.forbidden" };
+  try {
+    const loanId = String(formData.get("loanId") ?? "");
+    const keys = [
+      "birthDate", "birthPlace", "nationality", "phone", "email", "address", "city", "postalCode", "country",
+      "occupation", "employer", "annualIncome", "maritalStatus", "beneficiaryName", "beneficiaryRelation",
+      "smoker", "riskySport", "healthConditions", "existingInsurance", "consent"
+    ] as const;
+    const input: Record<string, string> = {};
+    for (const k of keys) input[k] = String(formData.get(k) ?? "");
+    await submitInsuranceForm(user, loanId, input);
+    revalidatePath(`/dashboard/loans/${loanId}`);
+    revalidatePath("/dashboard/documents");
+    redirect(`/dashboard/loans/${loanId}/assurance?submitted=1`);
+  } catch (e) {
+    if (e instanceof Error && e.message.startsWith("NEXT_REDIRECT")) throw e;
     return err(e);
   }
 }

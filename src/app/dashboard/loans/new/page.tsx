@@ -64,6 +64,9 @@ export default async function NewLoanPage({ searchParams }: { searchParams: Prom
               <label className="label" htmlFor="purpose">{tr(d, "dashboard.loanPurpose")}</label>
               <input id="purpose" name="purpose" maxLength={160} className="input" />
             </div>
+            <p className="rounded-lg border border-line bg-surface-2 p-3 text-xs muted" role="note">
+              {tr(d, "dashboard.loanAssessmentNotice")}
+            </p>
             <p className="text-xs muted">
               {tr(d, "simulator.rate")} : {(settings.annualRateBps / 100).toFixed(2)} % — {tr(d, "landing.faqA1")}
             </p>

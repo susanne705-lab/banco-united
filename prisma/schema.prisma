@@ -112,6 +112,7 @@ enum DocumentType {
   FEE_DETAIL
   REQUIREMENT_LIST
   APPLICATION_SUMMARY
+  LOAN_INSURANCE
 }
 
 enum ConversationStatus {
@@ -423,6 +424,7 @@ model LoanApplication {
 
   contract      LoanContract?
   schedule      LoanSchedule?
+  insurance     LoanInsuranceForm?
   disbursements Disbursement[]
   documents     Document[]
   fees          Fee[]
@@ -444,6 +446,23 @@ model LoanContract {
   documentId        String?
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
+}
+
+/// Questionnaire d'assurance de prêt : généré par l'IA après la demande de prêt,
+/// complété par le client, puis utilisé par l'IA pour produire l'attestation d'assurance.
+model LoanInsuranceForm {
+  id          String   @id @default(cuid())
+  reference   String   @unique
+  loanId      String   @unique
+  loan        LoanApplication @relation(fields: [loanId], references: [id], onDelete: Cascade)
+  status      String   @default("PENDING") // PENDING | SUBMITTED
+  answers     Json?
+  documentId  String?
+  submittedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([status])
 }
 
 model LoanSchedule {
@@ -833,4 +852,13 @@ model Simulation {
   createdAt      DateTime @default(now())
 
   @@index([userId])
+}
+
+// ------------------------------------------------------------------ stockage objet (PDF, documents)
+// Utilisé lorsque le système de fichiers de l hébergeur est éphémère (production).
+model StorageObject {
+  path      String   @id
+  content   Bytes
+  sizeBytes Int      @default(0)
+  createdAt DateTime @default(now())
 }

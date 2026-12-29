@@ -23,6 +23,7 @@ import {
   rejectLoan
 } from "../src/lib/loans";
 import { analyzePrompt, saveAnalysis, generateAiDocument } from "../src/lib/ai";
+import { submitInsuranceForm } from "../src/lib/insurance";
 import { readDocumentFile } from "../src/lib/storage";
 
 const prisma = new PrismaClient();
@@ -75,6 +76,44 @@ async function main() {
 
   await submitLoanApplication(user, loan.id);
   assert((await prisma.loanApplication.findUnique({ where: { id: loan.id } }))!.status === "SUBMITTED", "demande soumise");
+
+  // IA : tableau d'amortissement + formulaire d'assurance créés dès la soumission
+  const afterSubmit = await prisma.loanApplication.findUnique({
+    where: { id: loan.id },
+    include: { schedule: true, insurance: true, documents: true }
+  });
+  assert(afterSubmit!.schedule && (afterSubmit!.schedule.rows as unknown[]).length === 24, "IA : tableau d'amortissement généré à la soumission");
+  assert(afterSubmit!.documents.some((d) => d.type === "AMORTIZATION_SCHEDULE" && d.uploadedBy === "AI"), "IA : PDF d'échéancier rattaché au dossier");
+  assert(afterSubmit!.insurance?.status === "PENDING", "IA : formulaire d'assurance émis (en attente de réponse)");
+
+  // Le client répond au formulaire → l'IA produit l'attestation d'assurance
+  const insuranceDoc = await submitInsuranceForm(user, loan.id, {
+    birthDate: "1990-05-12",
+    birthPlace: "Lyon",
+    nationality: "FR",
+    phone: "+33600000000",
+    email: user.email,
+    address: "12 rue de la République",
+    city: "Lyon",
+    postalCode: "69002",
+    country: "FR",
+    occupation: "Développeuse",
+    employer: "ACME",
+    annualIncome: "55000",
+    maritalStatus: "single",
+    beneficiaryName: "Marie E2E",
+    beneficiaryRelation: "Sœur",
+    smoker: "no",
+    riskySport: "no",
+    healthConditions: "",
+    existingInsurance: "",
+    consent: "yes"
+  });
+  assert(insuranceDoc.type === "LOAN_INSURANCE" && insuranceDoc.uploadedBy === "AI", "IA : attestation d'assurance générée (Document type LOAN_INSURANCE)");
+  const insuranceForm = await prisma.loanInsuranceForm.findUnique({ where: { loanId: loan.id } });
+  assert(insuranceForm!.status === "SUBMITTED" && insuranceForm!.documentId === insuranceDoc.id, "formulaire d'assurance enregistré et lié à l'attestation");
+  const insurancePdfBuffer = await readDocumentFile(insuranceDoc.storagePath);
+  assert(insurancePdfBuffer && insurancePdfBuffer.subarray(0, 4).toString() === "%PDF", "attestation d'assurance PDF lisible");
 
   await startReview(creditOfficer!.id, loan.id);
   await approveLoan(creditOfficer!.id, loan.id, "Dossier conforme");

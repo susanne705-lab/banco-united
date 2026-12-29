@@ -22,6 +22,7 @@ export default async function LoanDetailPage({ params }: { params: Promise<{ id:
     include: {
       contract: true,
       schedule: true,
+      insurance: true,
       disbursements: { orderBy: { createdAt: "desc" } },
       documents: { orderBy: { createdAt: "desc" } },
       fees: true
@@ -83,6 +84,25 @@ export default async function LoanDetailPage({ params }: { params: Promise<{ id:
               ))}
             </dl>
           </div>
+
+          {loan.insurance ? (
+            <div className="card p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-sm font-bold">{tr(d, "dashboard.insuranceTitle")}</h2>
+                  <p className="mt-1 text-xs muted">
+                    {loan.insurance.status === "SUBMITTED" ? tr(d, "dashboard.insuranceDone") : tr(d, "dashboard.insurancePending")}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <StatusBadge status={loan.insurance.status} dict={d} />
+                  <Link href={`/dashboard/loans/${loan.id}/assurance`} className="btn-primary btn-sm">
+                    {loan.insurance.status === "SUBMITTED" ? tr(d, "dashboard.insuranceView") : tr(d, "dashboard.insuranceSubmit")}
+                  </Link>
+                </div>
+              </div>
+            </div>
+          ) : null}
 
           {rows.length > 0 ? (
             <div className="card overflow-hidden">
