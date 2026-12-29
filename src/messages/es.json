@@ -121,7 +121,7 @@
     "faqQ2": "¿Cuánto puedo pedir prestado?",
     "faqA2": "De 1.000 € a 100.000 €, a un plazo de 6 a 84 meses, según el estudio de su solicitud.",
     "faqQ3": "¿Qué comisiones se aplican?",
-    "faqA3": "Las comisiones eventuales (expediente, administrativas) se muestran en su simulación y en su oferta. Nunca se pide ninguna comisión para liberar un préstamo aprobado.",
+    "faqA3": "Los gastos de tramitación (2 % del importe financiado) figuran en su simulación y en su oferta. Se pagan una sola vez, tras firmar el contrato, para activar el desembolso. No se cobra ningún otro gasto.",
     "faqQ4": "¿Cómo se abonan mis fondos?",
     "faqA4": "Tras firmar el contrato, usted elige una cuenta bancaria, una tarjeta compatible o una cartera admitida. Un administrador valida después el desembolso.",
     "faqQ5": "¿Están protegidos mis datos?",
@@ -195,7 +195,8 @@
     "history": "Historial de simulaciones",
     "applyNow": "Presentar una solicitud",
     "indicative": "Simulación indicativa, sin comisiones no mencionadas.",
-    "rateFixed": "Tipo de referencia de BANCO UNITED — fijo, no modificable."
+    "rateFixed": "Tipo de referencia de BANCO UNITED — fijo, no modificable.",
+    "feesFixed": "Gastos de tramitación: {pct} % del importe financiado, fijados por la plataforma."
   },
   "auth": {
     "loginTitle": "Iniciar sesión",
@@ -375,7 +376,21 @@
     "insuranceView": "Ver el seguro",
     "insuranceSubmitted": "Formulario enviado — su certificado de seguro está listo.",
     "insuranceAwaitingConfirm": "Confirme en la ventana para recibir el formulario de seguro.",
-    "insuranceConfirm": "Confirmar"
+    "insuranceConfirm": "Confirmar",
+    "loanFees": "Gastos de tramitación",
+    "signedContractTitle": "Devolver el contrato firmado",
+    "signedContractBody": "Suba el contrato firmado y rubricado (PDF o foto legible). Al recibirlo, su expediente pasa a la siguiente etapa en la conversación de seguimiento.",
+    "signedContractSubmit": "Enviar el contrato firmado",
+    "signedContractReceived": "Contrato firmado recibido. ¡Gracias!",
+    "signedContractDone": "Contrato firmado recibido",
+    "feeTitle": "Gastos de tramitación pendientes",
+    "feeBody": "Debe abonar unos gastos únicos de tramitación para recibir su préstamo. En cuanto se reciba el pago, podrá solicitar el desembolso.",
+    "feePay": "Pagar los gastos de tramitación",
+    "feePaid": "Gastos de tramitación pagados. Ya puede solicitar el desembolso.",
+    "feePaidLabel": "Gastos de tramitación pagados",
+    "loanChat": "Seguimiento del expediente",
+    "loanChatOpen": "Abrir la conversación",
+    "loanChatEmpty": "El seguimiento de su expediente comienza al firmar el contrato."
   },
   "admin": {
     "console": "Consola de administración",
@@ -446,7 +461,9 @@
     "amountDisbursed": "Importe desembolsado",
     "client": "Cliente",
     "noPermission": "Permiso requerido",
-    "rateFixed": "Tipo fijado por la plataforma: 2,00 %. No modificable."
+    "rateFixed": "Tipo fijado por la plataforma: 2,00 %. No modificable.",
+    "feeAmount": "Importe (€)",
+    "feePercent": "Tipo (% del importe)"
   },
   "status": {
     "DRAFT": "Borrador",
@@ -491,7 +508,9 @@
     "SUSPENDED": "Suspendido",
     "COMPLETED": "Completado",
     "NEW": "Nuevo",
-    "CONFIRMED": "Confirmado"
+    "CONFIRMED": "Confirmado",
+    "SIGNED_CONTRACT_PENDING": "Contrato firmado a devolver",
+    "FEE_PENDING": "Gastos de tramitación pendientes"
   },
   "emails": {
     "welcomeSubject": "Bienvenido a BANCO UNITED",
@@ -558,7 +577,9 @@
     "methodNotVerified": "Añada y verifique un medio de pago antes de continuar.",
     "fileTooLarge": "Archivo demasiado grande (8 MB máximo).",
     "aiMissingInfo": "Información insuficiente: indique el importe y la duración.",
-    "insuranceNotConfirmed": "Confirme primero la ventana para recibir el formulario de seguro."
+    "insuranceNotConfirmed": "Confirme primero la ventana para recibir el formulario de seguro.",
+    "fileType": "Formato de archivo no admitido (PDF, JPG, PNG o WEBP).",
+    "feeDue": "Los gastos de tramitación deben pagarse antes de solicitar el desembolso."
   },
   "insurance": {
     "title": "Seguro de préstamo",
@@ -628,7 +649,8 @@
     "FEE_DETAIL": "Detalle de comisiones",
     "REQUIREMENT_LIST": "Lista de justificantes",
     "APPLICATION_SUMMARY": "Resumen de la solicitud",
-    "LOAN_INSURANCE": "Certificado de seguro de préstamo"
+    "LOAN_INSURANCE": "Certificado de seguro de préstamo",
+    "SIGNED_CONTRACT": "Contrato firmado (copia del cliente)"
   },
   "confirm": {
     "deleteMethod": {
@@ -710,6 +732,14 @@
     "archiveDoc": {
       "title": "¿Archivar este documento?",
       "body": "El documento dejará de estar activo y no se mostrará al cliente."
+    },
+    "payFee": {
+      "title": "¿Pagar los gastos de tramitación?",
+      "body": "El importe se cargará en el método de pago elegido. Al confirmar, su préstamo pasa a la fase de desembolso."
     }
+  },
+  "fees": {
+    "applicationLabel": "Gastos de tramitación",
+    "applicationExplain": "Gastos únicos de tramitación, a abonar tras firmar el contrato para activar el desembolso."
   }
 }

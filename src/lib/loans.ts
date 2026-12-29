@@ -91,6 +91,38 @@ export function validateLoanInput(amountCents: number, months: number, settings:
   return null;
 }
 
+/** Frais de dossier (APPLICATION_FEE) : pourcentage du montant financé, sinon montant fixe. */
+export async function getApplicationFeeCents(amountCents: number): Promise<number> {
+  const def = await prisma.feeDefinition.findUnique({ where: { key: "APPLICATION_FEE" } });
+  if (!def) return 0;
+  if (def.percentageBps > 0) return Math.round((amountCents * def.percentageBps) / 10000);
+  return def.amountCents;
+}
+
+type LoanRef = { id: string; userId: string; reference: string };
+
+/** Conversation de suivi liée au dossier de prêt (créée à la première étape du parcours). */
+export async function ensureLoanConversation(loan: LoanRef) {
+  const existing = await prisma.conversation.findFirst({ where: { loanId: loan.id, userId: loan.userId }, orderBy: { createdAt: "asc" } });
+  if (existing) return existing;
+  return prisma.conversation.create({
+    data: {
+      reference: reference("CV"),
+      userId: loan.userId,
+      loanId: loan.id,
+      subject: `Suivi du dossier ${loan.reference}`,
+      status: "OPEN"
+    }
+  });
+}
+
+export async function postLoanSystemMessage(loan: LoanRef, body: string) {
+  const conv = await ensureLoanConversation(loan);
+  await prisma.message.create({ data: { conversationId: conv.id, senderType: "SYSTEM", body } });
+  await prisma.conversation.update({ where: { id: conv.id }, data: { updatedAt: new Date() } });
+  return conv;
+}
+
 export async function createLoanApplication(
   user: User,
   input: { amountCents: number; months: number; purpose?: string | null; insuranceMonthlyCents?: number }
@@ -106,6 +138,7 @@ export async function createLoanApplication(
     insuranceMonthlyCents: input.insuranceMonthlyCents ?? 0
   });
 
+  const applicationFeeCents = await getApplicationFeeCents(input.amountCents);
   const loan = await prisma.loanApplication.create({
     data: {
       reference: reference("LN"),
@@ -114,6 +147,7 @@ export async function createLoanApplication(
       months: input.months,
       annualRateBps: settings.annualRateBps,
       insuranceMonthlyCents: input.insuranceMonthlyCents ?? 0,
+      applicationFeeCents,
       purpose: input.purpose ?? null,
       status: "DRAFT",
       monthlyPaymentCents: quote.totalMonthlyPaymentCents,
@@ -296,7 +330,7 @@ export async function approveLoan(adminId: string, loanId: string, note: string)
   }
 
   // Contrat en attente de signature
-  await prisma.loanContract.upsert({
+  const contract = await prisma.loanContract.upsert({
     where: { loanId },
     create: {
       loanId,
@@ -305,6 +339,11 @@ export async function approveLoan(adminId: string, loanId: string, note: string)
     },
     update: { status: "PENDING_SIGNATURE" }
   });
+
+  await postLoanSystemMessage(
+    loan,
+    `Votre dossier ${loan.reference} est approuvé. Votre contrat ${contract.contractNumber} est prêt : signez-le depuis votre dossier, puis renvoyez le contrat signé pour poursuivre.`
+  );
 
   await notify({
     userId: loan.userId,
@@ -407,6 +446,8 @@ export async function signContract(user: User, loanId: string, typedName: string
   });
 
   const locale = (user.locale as Locale) ?? "fr";
+  const dict = getDictionary(locale);
+  const feeCents = loan.applicationFeeCents > 0 ? loan.applicationFeeCents : await getApplicationFeeCents(loan.amountCents);
   const clientLines = [`${user.firstName} ${user.lastName}`, user.email];
   const contractBuffer = await contractPdf({
     locale,
@@ -414,7 +455,7 @@ export async function signContract(user: User, loanId: string, typedName: string
     contractNumber: loan.contract.contractNumber,
     clientLines,
     result: quote,
-    feesCents: loan.applicationFeeCents,
+    feesCents: feeCents,
     startDate: signedAt,
     issuedAt: signedAt
   });
@@ -429,20 +470,207 @@ export async function signContract(user: User, loanId: string, typedName: string
     uploadedBy: "USER"
   });
 
+  if (feeCents > 0) {
+    const existingFee = await prisma.fee.findFirst({ where: { loanId, definitionKey: "APPLICATION_FEE" } });
+    if (!existingFee) {
+      await prisma.fee.create({
+        data: {
+          reference: reference("FE"),
+          userId: user.id,
+          loanId,
+          definitionKey: "APPLICATION_FEE",
+          label: tr(dict, "fees.applicationLabel"),
+          amountCents: feeCents,
+          status: "DUE",
+          dueDate: signedAt,
+          explanation: tr(dict, "fees.applicationExplain")
+        }
+      });
+    }
+  }
+
   const updated = await prisma.loanApplication.update({
     where: { id: loanId },
-    data: { status: "READY_FOR_DISBURSEMENT" }
+    data: { status: "SIGNED_CONTRACT_PENDING", applicationFeeCents: feeCents }
   });
 
   await audit({ actorType: "USER", userId: user.id, actorId: user.id, action: "loan.contract_signed", entityType: "LoanApplication", entityId: loanId });
+
+  const signedDate = signedAt.toLocaleDateString("fr-FR");
+  const feeAmount = (feeCents / 100).toFixed(2);
+  const conv = await postLoanSystemMessage(
+    loan,
+    `Contrat ${loan.contract.contractNumber} signé électroniquement le ${signedDate}. ` +
+      "Prochaine étape : renvoyez le contrat signé (PDF ou photo) depuis votre dossier pour poursuivre l'étude, " +
+      (feeCents > 0 ? `puis réglez les frais de dossier de ${feeAmount} € pour déclencher le décaissement.` : "le décaissement pourra alors être demandé.")
+  );
+
   await notify({
     userId: user.id,
     type: "LOAN",
-    title: "Contrat signé",
-    body: `Votre contrat ${loan.contract.contractNumber} est signé. Choisissez votre moyen de réception pour être décaissé.`,
+    title: "Contrat signé — renvoyez-le",
+    body: `Votre contrat ${loan.contract.contractNumber} est signé. Renvoyez le contrat signé dans la conversation du dossier pour continuer.`,
     link: `/dashboard/loans/${loanId}`
   });
+  await notify({
+    audience: "ADMIN",
+    type: "LOAN",
+    title: "Contrat signé par le client",
+    body: `${loan.reference} — contrat signé, en attente du contrat signé renvoyé et des frais de dossier.`,
+    link: `/admin/loans/${loanId}`
+  });
+  await audit({ actorType: "SYSTEM", action: "loan.chat_opened", entityType: "Conversation", entityId: conv.id, metadata: { loanId } });
   return updated;
+}
+
+// ------------------------------------------------- contrat signé renvoyé & frais
+
+export async function uploadSignedContract(
+  user: User,
+  loanId: string,
+  file: { name: string; mimeType: string; sizeBytes: number; buffer: Buffer }
+) {
+  const loan = await prisma.loanApplication.findFirst({ where: { id: loanId, userId: user.id }, include: { contract: true } });
+  if (!loan) throw new Error("errors.notFound");
+  if (loan.status !== "SIGNED_CONTRACT_PENDING") throw new Error("errors.forbidden");
+
+  const ref = reference("DOC");
+  const ext = (file.name.split(".").pop() ?? "bin").toLowerCase().slice(0, 5);
+  const storagePath = `uploads/${user.id}/${ref}.${ext}`;
+  const { writeDocumentFile } = await import("@/lib/storage");
+  await writeDocumentFile(storagePath, file.buffer);
+
+  const doc = await prisma.document.create({
+    data: {
+      reference: ref,
+      userId: user.id,
+      loanId: loan.id,
+      type: "SIGNED_CONTRACT",
+      status: "VALIDATED",
+      title: `Contrat signé — ${loan.contract?.contractNumber ?? loan.reference}`,
+      language: user.locale,
+      fileName: `${ref}.${ext}`,
+      storagePath,
+      mimeType: file.mimeType || "application/octet-stream",
+      sizeBytes: file.sizeBytes,
+      uploadedBy: "USER"
+    }
+  });
+
+  const fee = await prisma.fee.findFirst({ where: { loanId: loan.id, definitionKey: "APPLICATION_FEE", status: "DUE" } });
+  const nextStatus = fee && fee.amountCents > 0 ? "FEE_PENDING" : "READY_FOR_DISBURSEMENT";
+  const updated = await prisma.loanApplication.update({
+    where: { id: loan.id },
+    data: { status: nextStatus, contractReturnedAt: new Date() }
+  });
+
+  await audit({ actorType: "USER", userId: user.id, actorId: user.id, action: "loan.signed_contract_returned", entityType: "Document", entityId: doc.id, metadata: { loanId: loan.id } });
+
+  await postLoanSystemMessage(
+    loan,
+    fee && fee.amountCents > 0
+      ? `Contrat signé bien reçu. Dernière étape avant le décaissement : réglez les frais de dossier de ${(fee.amountCents / 100).toFixed(2)} € depuis votre dossier.`
+      : "Contrat signé bien reçu. Vous pouvez maintenant demander le décaissement depuis votre dossier."
+  );
+
+  await notify({
+    userId: user.id,
+    type: "LOAN",
+    title: "Contrat signé reçu",
+    body: `Nous avons bien reçu votre contrat signé pour le dossier ${loan.reference}.`,
+    link: `/dashboard/loans/${loan.id}`
+  });
+  await notify({
+    audience: "ADMIN",
+    type: "LOAN",
+    title: "Contrat signé reçu",
+    body: `${user.firstName} ${user.lastName} a renvoyé son contrat signé pour le dossier ${loan.reference}.`,
+    link: `/admin/loans/${loan.id}`
+  });
+  return updated;
+}
+
+export async function payLoanFee(user: User, loanId: string, methodId?: string) {
+  const loan = await prisma.loanApplication.findFirst({ where: { id: loanId, userId: user.id } });
+  if (!loan) throw new Error("errors.notFound");
+  if (loan.status !== "FEE_PENDING") throw new Error("errors.forbidden");
+
+  const fee = await prisma.fee.findFirst({ where: { loanId: loan.id, definitionKey: "APPLICATION_FEE", status: "DUE" } });
+  if (!fee) throw new Error("errors.notFound");
+
+  const method =
+    (methodId ? await prisma.paymentMethod.findFirst({ where: { id: methodId, userId: user.id, status: "VERIFIED" } }) : null) ??
+    (await prisma.paymentMethod.findFirst({ where: { userId: user.id, status: "VERIFIED", isPrimary: true } })) ??
+    (await prisma.paymentMethod.findFirst({ where: { userId: user.id, status: "VERIFIED" } }));
+  if (!method) throw new Error("errors.methodNotVerified");
+
+  const charge = await chargePayment({ amountCents: fee.amountCents, methodToken: method.providerToken, reference: fee.id });
+  if (!charge.ok || charge.data.status !== "SUCCEEDED") {
+    const reason = charge.ok ? charge.data.failureReason ?? "PAYMENT_FAILED" : charge.error;
+    await notify({
+      userId: user.id,
+      type: "LOAN",
+      title: "Paiement des frais échoué",
+      body: `Le paiement des frais de dossier du dossier ${loan.reference} a échoué (${reason}). Vous pouvez réessayer ou choisir un autre moyen de paiement.`,
+      link: `/dashboard/loans/${loan.id}`
+    });
+    return { ok: false as const, reason };
+  }
+
+  const paidAt = new Date();
+  await prisma.fee.update({ where: { id: fee.id }, data: { status: "PAID", paidAt } });
+
+  const account = await prisma.account.findFirst({ where: { userId: user.id, kind: "RECEIVING" } });
+  if (account) {
+    const newBalance = account.balanceCents - fee.amountCents;
+    await prisma.account.update({ where: { id: account.id }, data: { balanceCents: newBalance } });
+    await prisma.ledgerEntry.create({
+      data: {
+        accountId: account.id,
+        userId: user.id,
+        type: "DEBIT",
+        amountCents: fee.amountCents,
+        label: `Frais de dossier — ${loan.reference}`,
+        reference: charge.data.providerRef,
+        balanceAfterCents: newBalance
+      }
+    });
+  }
+
+  const updated = await prisma.loanApplication.update({
+    where: { id: loan.id },
+    data: { status: "READY_FOR_DISBURSEMENT", feePaidAt: paidAt }
+  });
+
+  await audit({ actorType: "USER", userId: user.id, actorId: user.id, action: "loan.fee_paid", entityType: "Fee", entityId: fee.id, metadata: { loanId: loan.id, amountCents: fee.amountCents } });
+
+  await postLoanSystemMessage(
+    loan,
+    `Frais de dossier de ${(fee.amountCents / 100).toFixed(2)} € réglés (référence ${fee.reference}). Votre dossier est prêt pour le décaissement : choisissez votre moyen de réception dans votre dossier.`
+  );
+
+  await notify({
+    userId: user.id,
+    type: "LOAN",
+    title: "Frais de dossier réglés",
+    body: `Paiement de ${(fee.amountCents / 100).toFixed(2)} € enregistré. Vous pouvez maintenant demander le décaissement de votre prêt ${loan.reference}.`,
+    link: `/dashboard/loans/${loan.id}`
+  });
+  await notify({
+    audience: "ADMIN",
+    type: "LOAN",
+    title: "Frais de dossier réglés",
+    body: `${user.firstName} ${user.lastName} — ${loan.reference} : frais de dossier de ${(fee.amountCents / 100).toFixed(2)} € payés. Dossier prêt pour décaissement.`,
+    link: `/admin/loans/${loan.id}`
+  });
+  await sendTemplatedEmail({
+    to: user.email,
+    locale: (user.locale as Locale) ?? "fr",
+    key: "loanStatus",
+    values: { name: user.firstName, reference: loan.reference, status: "READY_FOR_DISBURSEMENT" },
+    template: "loan_fee_paid"
+  });
+  return { ok: true as const, loan: updated };
 }
 
 // -------------------------------------------------------------- décaissement
@@ -452,6 +680,8 @@ export async function requestDisbursement(user: User, loanId: string, methodId: 
   if (!loan) throw new Error("errors.notFound");
   if (loan.status !== "READY_FOR_DISBURSEMENT") throw new Error("errors.forbidden");
   if (user.kycLevel < 2) throw new Error("errors.kycRequired");
+  const feeDue = await prisma.fee.findFirst({ where: { loanId: loan.id, definitionKey: "APPLICATION_FEE", status: "DUE" } });
+  if (feeDue) throw new Error("errors.feeDue");
 
   const method = await prisma.paymentMethod.findFirst({ where: { id: methodId, userId: user.id } });
   if (!method || method.status !== "VERIFIED") throw new Error("errors.methodNotVerified");

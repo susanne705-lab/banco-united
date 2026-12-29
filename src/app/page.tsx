@@ -29,11 +29,13 @@ import { getDictionary, getLocale, tr } from "@/lib/i18n";
 import { buildAmortization } from "@/lib/finance";
 import { formatMoney } from "@/lib/money";
 import { getLoanSettings } from "@/lib/loans";
+import { prisma } from "@/lib/db";
 
 export default async function HomePage() {
   const locale = await getLocale();
   const d = getDictionary(locale);
   const settings = await getLoanSettings();
+  const feeDef = await prisma.feeDefinition.findUnique({ where: { key: "APPLICATION_FEE" } });
 
   // Aperçu de simulation — calculé par le moteur financier (pas de valeur codée en dur)
   const demo = buildAmortization({
@@ -396,7 +398,7 @@ export default async function HomePage() {
         <section id="simulateur" className="container-page py-20">
           <SectionTitle eyebrow="Simulateur" title={tr(d, "landing.simulatorTitle")} subtitle={tr(d, "landing.simulatorDesc")} />
           <div className="mt-10">
-            <Simulator defaultRateBps={settings.annualRateBps} />
+            <Simulator defaultRateBps={settings.annualRateBps} applicationFeeBps={feeDef?.percentageBps || 200} />
           </div>
         </section>
 

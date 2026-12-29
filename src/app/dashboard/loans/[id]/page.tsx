@@ -9,7 +9,7 @@ import { fmtDate, fmtDateTime } from "@/lib/utils";
 import { Alert, Badge, PageTitle, StatusBadge } from "@/components/ui";
 import FormShell from "@/components/FormShell";
 import InsuranceConfirmModal from "@/components/InsuranceConfirmModal";
-import { requestDisbursementAction, signContractAction, submitLoanAction } from "@/app/dashboard/actions";
+import { payLoanFeeAction, requestDisbursementAction, sendMessageAction, signContractAction, submitLoanAction, uploadSignedContractAction } from "@/app/dashboard/actions";
 import type { ScheduleRow } from "@/lib/finance";
 
 export default async function LoanDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -32,6 +32,12 @@ export default async function LoanDetailPage({ params }: { params: Promise<{ id:
   if (!loan) notFound();
 
   const methods = await prisma.paymentMethod.findMany({ where: { userId: user.id, status: "VERIFIED" } });
+  const conversation = await prisma.conversation.findFirst({
+    where: { loanId: loan.id },
+    orderBy: { createdAt: "asc" },
+    include: { messages: { orderBy: { createdAt: "asc" }, take: 50 } }
+  });
+  const fee = loan.fees.find((f) => f.definitionKey === "APPLICATION_FEE");
   const rows = (loan.schedule?.rows ?? []) as unknown as ScheduleRow[];
   const quote = loan.monthlyPaymentCents
     ? {
@@ -78,6 +84,7 @@ export default async function LoanDetailPage({ params }: { params: Promise<{ id:
                 [tr(d, "simulator.monthly"), quote ? formatMoney(quote.monthly, locale) : "—"],
                 [tr(d, "simulator.totalInterest"), quote ? formatMoney(quote.interest, locale) : "—"],
                 [tr(d, "simulator.totalRepayable"), quote ? formatMoney(quote.repayable, locale) : "—"],
+                [tr(d, "dashboard.loanFees"), loan.applicationFeeCents > 0 ? formatMoney(loan.applicationFeeCents, locale) : "—"],
                 [tr(d, "common.date"), fmtDate(loan.createdAt, locale)],
                 [tr(d, "dashboard.loanPurpose"), loan.purpose || "—"],
                 [tr(d, "dashboard.nextDueDate"), loan.firstPaymentDate ? fmtDate(loan.firstPaymentDate, locale) : "—"]
@@ -113,6 +120,43 @@ export default async function LoanDetailPage({ params }: { params: Promise<{ id:
                         : tr(d, "dashboard.insuranceConfirm")}
                   </Link>
                 </div>
+              </div>
+            </div>
+          ) : null}
+
+          {conversation ? (
+            <div className="card p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-sm font-bold">{tr(d, "dashboard.loanChat")}</h2>
+                  <p className="mt-1 text-xs muted">
+                    {conversation.reference} · {conversation.messages.length} {tr(d, "dashboard.messages")}
+                  </p>
+                </div>
+                <Link href={`/dashboard/messages/${conversation.id}`} className="btn-secondary btn-sm">
+                  {tr(d, "dashboard.loanChatOpen")}
+                </Link>
+              </div>
+              <ul className="mt-4 space-y-2">
+                {conversation.messages.slice(-3).map((m) => (
+                  <li
+                    key={m.id}
+                    className={`rounded-xl px-3 py-2 text-xs leading-relaxed ${
+                      m.senderType === "USER" ? "bg-electric text-white" : "card-soft"
+                    }`}
+                  >
+                    <span className="block whitespace-pre-wrap">{m.body}</span>
+                    <span className={`mt-1 block text-[10px] ${m.senderType === "USER" ? "text-white/70" : "muted"}`}>
+                      {m.senderType === "USER" ? tr(d, "dashboard.profile") : "BANCO UNITED"} · {fmtDateTime(m.createdAt, locale)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-3">
+                <FormShell action={sendMessageAction} submitLabel={tr(d, "dashboard.send")}>
+                  <input type="hidden" name="conversationId" value={conversation.id} />
+                  <textarea name="body" rows={2} required placeholder={tr(d, "dashboard.messagePlaceholder")} className="textarea" />
+                </FormShell>
               </div>
             </div>
           ) : null}
@@ -210,6 +254,66 @@ export default async function LoanDetailPage({ params }: { params: Promise<{ id:
                   </label>
                 </FormShell>
               </div>
+            </div>
+          ) : null}
+
+          {loan.status === "SIGNED_CONTRACT_PENDING" ? (
+            <div className="card p-5">
+              <h2 className="text-sm font-bold">{tr(d, "dashboard.signedContractTitle")}</h2>
+              <p className="mt-1 text-xs muted">{tr(d, "dashboard.signedContractBody")}</p>
+              <div className="mt-3">
+                <FormShell action={uploadSignedContractAction} submitLabel={tr(d, "dashboard.signedContractSubmit")}>
+                  <input type="hidden" name="loanId" value={loan.id} />
+                  <input
+                    type="file"
+                    name="file"
+                    required
+                    accept="application/pdf,image/png,image/jpeg,image/webp"
+                    className="input file:mr-3 file:rounded-lg file:border-0 file:bg-electric/10 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-electric"
+                  />
+                </FormShell>
+              </div>
+            </div>
+          ) : null}
+
+          {loan.status === "FEE_PENDING" && fee ? (
+            <div className="card p-5">
+              <h2 className="text-sm font-bold">{tr(d, "dashboard.feeTitle")}</h2>
+              <p className="mt-1 text-xs muted">{tr(d, "dashboard.feeBody")}</p>
+              <div className="mt-3 text-2xl font-extrabold tracking-tight tabular-nums">{formatMoney(fee.amountCents, locale)}</div>
+              <p className="text-[11px] muted">
+                {fee.label} · {fee.reference}
+              </p>
+              {methods.length === 0 ? (
+                <div className="mt-3 space-y-3">
+                  <p className="text-xs muted">{tr(d, "errors.methodNotVerified")}</p>
+                  <Link href="/dashboard/accounts" className="btn-secondary btn-sm w-full">
+                    {tr(d, "dashboard.addMethod")}
+                  </Link>
+                </div>
+              ) : (
+                <div className="mt-3">
+                  <FormShell
+                    action={payLoanFeeAction}
+                    submitLabel={`${tr(d, "dashboard.feePay")} · ${formatMoney(fee.amountCents, locale)}`}
+                    confirm={{ title: tr(d, "confirm.payFee.title"), body: tr(d, "confirm.payFee.body"), danger: false }}
+                  >
+                    <input type="hidden" name="loanId" value={loan.id} />
+                    <div>
+                      <label className="label" htmlFor="feeMethodId">
+                        {tr(d, "dashboard.methodLabel")}
+                      </label>
+                      <select id="feeMethodId" name="methodId" required className="select">
+                        {methods.map((m) => (
+                          <option key={m.id} value={m.id}>
+                            {m.label} · {m.type} · •••• {m.last4}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </FormShell>
+                </div>
+              )}
             </div>
           ) : null}
 

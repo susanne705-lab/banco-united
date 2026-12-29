@@ -121,7 +121,7 @@
     "faqQ2": "How much can I borrow?",
     "faqA2": "From €1,000 to €100,000, over 6 to 84 months, subject to review of your application.",
     "faqQ3": "Which fees apply?",
-    "faqA3": "Any fees (file, administrative) are shown in your simulation and your offer. No fee is ever requested to release an approved loan.",
+    "faqA3": "The arrangement fee (2% of the financed amount) is shown in your simulation and your offer. It is paid once, after signing the agreement, to trigger the disbursement. No other fee is charged.",
     "faqQ4": "How are my funds paid out?",
     "faqA4": "After signing the contract, you choose a bank account, a compatible card or a supported wallet. An administrator then validates the disbursement.",
     "faqQ5": "Is my data protected?",
@@ -195,7 +195,8 @@
     "history": "Simulation history",
     "applyNow": "Submit an application",
     "indicative": "Indicative simulation, excluding any unlisted fees.",
-    "rateFixed": "BANCO UNITED reference rate — fixed, not editable."
+    "rateFixed": "BANCO UNITED reference rate — fixed, not editable.",
+    "feesFixed": "Arrangement fee: {pct}% of the financed amount, set by the platform."
   },
   "auth": {
     "loginTitle": "Sign in",
@@ -375,7 +376,21 @@
     "insuranceView": "View insurance",
     "insuranceSubmitted": "Form submitted — your insurance certificate is ready.",
     "insuranceAwaitingConfirm": "Confirm in the pop-up to receive the insurance form.",
-    "insuranceConfirm": "Confirm"
+    "insuranceConfirm": "Confirm",
+    "loanFees": "Arrangement fee",
+    "signedContractTitle": "Return the signed contract",
+    "signedContractBody": "Upload the signed and initialled contract (PDF or legible photo). Once received, your file moves to the next step in the tracking conversation.",
+    "signedContractSubmit": "Send the signed contract",
+    "signedContractReceived": "Signed contract received. Thank you!",
+    "signedContractDone": "Signed contract received",
+    "feeTitle": "Arrangement fee due",
+    "feeBody": "A one-off processing fee is due to receive your loan. As soon as payment is received, you can request the disbursement.",
+    "feePay": "Pay the arrangement fee",
+    "feePaid": "Arrangement fee paid. You can now request the disbursement.",
+    "feePaidLabel": "Arrangement fee paid",
+    "loanChat": "File tracking",
+    "loanChatOpen": "Open the conversation",
+    "loanChatEmpty": "Tracking of your file starts when the contract is signed."
   },
   "admin": {
     "console": "Administration console",
@@ -446,7 +461,9 @@
     "amountDisbursed": "Amount disbursed",
     "client": "Client",
     "noPermission": "Permission required",
-    "rateFixed": "Rate set by the platform: 2.00%. Not editable."
+    "rateFixed": "Rate set by the platform: 2.00%. Not editable.",
+    "feeAmount": "Amount (€)",
+    "feePercent": "Rate (% of amount)"
   },
   "status": {
     "DRAFT": "Draft",
@@ -491,7 +508,9 @@
     "SUSPENDED": "Suspended",
     "COMPLETED": "Completed",
     "NEW": "New",
-    "CONFIRMED": "Confirmed"
+    "CONFIRMED": "Confirmed",
+    "SIGNED_CONTRACT_PENDING": "Signed contract to return",
+    "FEE_PENDING": "Arrangement fee due"
   },
   "emails": {
     "welcomeSubject": "Welcome to BANCO UNITED",
@@ -558,7 +577,9 @@
     "methodNotVerified": "Add and verify a payment method before continuing.",
     "fileTooLarge": "File too large (8 MB maximum).",
     "aiMissingInfo": "Insufficient information: specify the amount and term.",
-    "insuranceNotConfirmed": "First confirm the pop-up to receive the insurance form."
+    "insuranceNotConfirmed": "First confirm the pop-up to receive the insurance form.",
+    "fileType": "Unsupported file type (PDF, JPG, PNG or WEBP).",
+    "feeDue": "The arrangement fee must be paid before requesting the disbursement."
   },
   "insurance": {
     "title": "Loan insurance",
@@ -628,7 +649,8 @@
     "FEE_DETAIL": "Fee breakdown",
     "REQUIREMENT_LIST": "Document checklist",
     "APPLICATION_SUMMARY": "Application summary",
-    "LOAN_INSURANCE": "Loan insurance certificate"
+    "LOAN_INSURANCE": "Loan insurance certificate",
+    "SIGNED_CONTRACT": "Signed contract (client copy)"
   },
   "confirm": {
     "deleteMethod": {
@@ -710,6 +732,14 @@
     "archiveDoc": {
       "title": "Archive this document?",
       "body": "The document will no longer be active or shown to the customer."
+    },
+    "payFee": {
+      "title": "Pay the arrangement fee?",
+      "body": "The amount will be charged to the selected payment method. Once confirmed, your loan moves to the disbursement stage."
     }
+  },
+  "fees": {
+    "applicationLabel": "Arrangement fee",
+    "applicationExplain": "One-off processing fee, payable after signing the agreement to trigger the disbursement."
   }
 }

@@ -131,6 +131,13 @@ export async function settingsAction(_prev: AdminState, formData: FormData): Pro
       const cents = Math.round(Number(raw) * 100);
       if (!Number.isFinite(cents) || cents < 0) continue;
       await prisma.feeDefinition.updateMany({ where: { key }, data: { amountCents: cents } });
+      const pctRaw = formData.get(`feePct_${key}`);
+      if (pctRaw !== null && pctRaw !== "") {
+        const pct = Number(String(pctRaw).replace(",", "."));
+        if (Number.isFinite(pct) && pct >= 0 && pct <= 50) {
+          await prisma.feeDefinition.updateMany({ where: { key }, data: { percentageBps: Math.round(pct * 100) } });
+        }
+      }
     }
     await audit({ actorType: "ADMIN", adminId: admin.id, actorId: admin.id, action: "settings.updated", entityType: "SystemSetting", entityId: "loan.settings", metadata: { annualRateBps: settings.annualRateBps } });
     revalidatePath("/admin/settings");

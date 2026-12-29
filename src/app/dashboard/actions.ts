@@ -7,7 +7,7 @@ import { destroySession, getCurrentUser, hashPassword, verifyPassword } from "@/
 import { audit } from "@/lib/audit";
 import { notify } from "@/lib/notify";
 import { issueVirtualCard } from "@/lib/providers";
-import { createLoanApplication, signContract, requestDisbursement, payInstalment, submitLoanApplication, submitKycDocument } from "@/lib/loans";
+import { createLoanApplication, signContract, requestDisbursement, payInstalment, submitLoanApplication, submitKycDocument, uploadSignedContract, payLoanFee } from "@/lib/loans";
 import { confirmInsuranceForm, submitInsuranceForm } from "@/lib/insurance";
 import { reference, last4Of } from "@/lib/utils";
 import { writeDocumentFile } from "@/lib/storage";
@@ -103,6 +103,47 @@ export async function signContractAction(_prev: State, formData: FormData): Prom
     return { ok: true, message: "dashboard.signed" };
   } catch (e) {
     if (e instanceof Error && e.message === "errors.nameMismatch") return { error: "errors.nameMismatch" };
+    return err(e);
+  }
+}
+
+export async function uploadSignedContractAction(_prev: State, formData: FormData): Promise<State> {
+  const user = await getCurrentUser();
+  if (!user) return { error: "errors.forbidden" };
+  const loanId = String(formData.get("loanId") ?? "");
+  const file = formData.get("file");
+  if (!(file instanceof File) || file.size === 0) return { error: "errors.required" };
+  if (file.size > 8 * 1024 * 1024) return { error: "errors.fileTooLarge" };
+  const allowed = ["application/pdf", "image/png", "image/jpeg", "image/webp"];
+  if (file.type && !allowed.includes(file.type)) return { error: "errors.fileType" };
+  try {
+    await uploadSignedContract(user, loanId, {
+      name: file.name || "contrat-signe.pdf",
+      mimeType: file.type || "application/pdf",
+      sizeBytes: file.size,
+      buffer: Buffer.from(await file.arrayBuffer())
+    });
+    revalidatePath(`/dashboard/loans/${loanId}`);
+    revalidatePath("/dashboard/loans");
+    return { ok: true, message: "dashboard.signedContractReceived" };
+  } catch (e) {
+    return err(e);
+  }
+}
+
+export async function payLoanFeeAction(_prev: State, formData: FormData): Promise<State> {
+  const user = await getCurrentUser();
+  if (!user) return { error: "errors.forbidden" };
+  const loanId = String(formData.get("loanId") ?? "");
+  const methodId = String(formData.get("methodId") ?? "") || undefined;
+  try {
+    const result = await payLoanFee(user, loanId, methodId);
+    revalidatePath(`/dashboard/loans/${loanId}`);
+    revalidatePath("/dashboard/loans");
+    revalidatePath("/dashboard/repayments");
+    if (!result.ok) return { error: "dashboard.paymentFailed" };
+    return { ok: true, message: "dashboard.feePaid" };
+  } catch (e) {
     return err(e);
   }
 }

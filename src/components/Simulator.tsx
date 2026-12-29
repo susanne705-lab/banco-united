@@ -46,9 +46,11 @@ export default function Simulator({
   initialAmount = 50000,
   initialMonths = 24,
   isLoggedIn = false,
-  compact = false
+  compact = false,
+  applicationFeeBps = 200
 }: {
   defaultRateBps: number;
+  applicationFeeBps?: number;
   minAmount?: number;
   maxAmount?: number;
   minMonths?: number;
@@ -67,8 +69,13 @@ export default function Simulator({
   // Taux fixe de la plateforme (2 %) : non modifiable par le client.
   const rate = defaultRateBps / 100;
   const [insurance, setInsurance] = useState(0);
-  const [fees, setFees] = useState(0);
+  const [fees, setFees] = useState(() => Number(((initialAmount * applicationFeeBps) / 10000).toFixed(2)));
   const [startDate, setStartDate] = useState(() => new Date().toISOString().slice(0, 10));
+
+  // Frais de dossier fixés par la plateforme : pourcentage du montant financé.
+  useEffect(() => {
+    setFees(Number(((amount * applicationFeeBps) / 10000).toFixed(2)));
+  }, [amount, applicationFeeBps]);
 
   const [quote, setQuote] = useState<Quote | null>(null);
   const [rows, setRows] = useState<Row[]>([]);
@@ -239,15 +246,22 @@ export default function Simulator({
             </div>
             <div>
               <label className="label" htmlFor="sim-fees">{t("simulator.fees")}</label>
-              <input
-                id="sim-fees"
-                type="number"
-                min={0}
-                step={10}
-                value={fees}
-                onChange={(e) => setFees(Number(e.target.value))}
-                className="input"
-              />
+              <div className="relative">
+                <input
+                  id="sim-fees"
+                  type="number"
+                  value={fees}
+                  readOnly
+                  disabled
+                  tabIndex={-1}
+                  aria-readonly="true"
+                  className="input cursor-not-allowed bg-soft pr-9 opacity-80"
+                />
+                <span className="pointer-events-none absolute right-3 top-1/2 flex -translate-y-1/2 items-center gap-1 text-sm muted">
+                  <Lock size={12} aria-hidden="true" /> €
+                </span>
+              </div>
+              <p className="mt-1 text-[11px] muted">{t("simulator.feesFixed").replace("{pct}", String(applicationFeeBps / 100))}</p>
             </div>
           </div>
         </div>

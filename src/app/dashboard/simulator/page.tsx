@@ -12,12 +12,13 @@ export default async function SimulatorPage() {
   const locale = await getLocale();
   const d = getDictionary(locale);
   const settings = await getLoanSettings();
+  const feeDef = await prisma.feeDefinition.findUnique({ where: { key: "APPLICATION_FEE" } });
   const history = await prisma.simulation.findMany({ where: { userId: user.id }, orderBy: { createdAt: "desc" }, take: 20 });
 
   return (
     <>
       <PageTitle title={tr(d, "simulator.title")} subtitle={tr(d, "landing.simulatorDesc")} />
-      <Simulator defaultRateBps={settings.annualRateBps} isLoggedIn />
+      <Simulator defaultRateBps={settings.annualRateBps} applicationFeeBps={feeDef?.percentageBps || 200} isLoggedIn />
 
       <div className="card mt-8 overflow-hidden">
         <div className="border-b border-default px-5 py-4 text-sm font-bold">{tr(d, "simulator.history")}</div>

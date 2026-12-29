@@ -66,7 +66,7 @@ async function main() {
   });
 
   const feeDefs = [
-    { key: "APPLICATION_FEE", label: "Frais de dossier", description: "Frais uniques de traitement du dossier de financement.", amountCents: 0 },
+    { key: "APPLICATION_FEE", label: "Frais de dossier", description: "Frais uniques de traitement du dossier de financement (2 % du montant financé, réglés après signature pour déclencher le décaissement).", amountCents: 0, percentageBps: 200 },
     { key: "ADMIN_FEE", label: "Frais administratifs", description: "Frais administratifs éventuels.", amountCents: 0 },
     { key: "SERVICE_FEE", label: "Frais de service", description: "Frais de service éventuels.", amountCents: 0 },
     { key: "CARD_PREMIUM", label: "Frais de création de carte Premium", description: "Frais unique de création de la carte virtuelle Premium.", amountCents: 5000 },

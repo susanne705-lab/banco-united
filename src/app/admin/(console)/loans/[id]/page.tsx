@@ -62,6 +62,12 @@ export default async function AdminLoanDetail({ params }: { params: Promise<{ id
                 [tr(d, "simulator.monthly"), loan.monthlyPaymentCents ? formatMoney(loan.monthlyPaymentCents, locale) : "—"],
                 [tr(d, "simulator.totalInterest"), loan.totalInterestCents ? formatMoney(loan.totalInterestCents, locale) : "—"],
                 [tr(d, "simulator.totalRepayable"), loan.totalRepayableCents ? formatMoney(loan.totalRepayableCents, locale) : "—"],
+                [
+                  tr(d, "dashboard.loanFees"),
+                  loan.fees.find((f) => f.definitionKey === "APPLICATION_FEE")
+                    ? `${formatMoney(loan.fees.find((f) => f.definitionKey === "APPLICATION_FEE")!.amountCents, locale)} · ${tr(d, `status.${loan.fees.find((f) => f.definitionKey === "APPLICATION_FEE")!.status}`)}`
+                    : "—"
+                ],
                 [tr(d, "dashboard.loanPurpose"), loan.purpose || "—"],
                 [tr(d, "common.date"), fmtDate(loan.createdAt, locale)],
                 [tr(d, "admin.decisionNote"), loan.decisionNote || "—"]

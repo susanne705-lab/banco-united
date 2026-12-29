@@ -37,20 +37,38 @@ export default async function AdminSettings() {
             <div className="label">{tr(d, "admin.feeSettings")}</div>
             <div className="space-y-3">
               {fees.map((f) => (
-                <div key={f.id} className="grid gap-3 sm:grid-cols-[1fr_160px]">
+                <div key={f.id} className={`grid gap-3 ${f.key === "APPLICATION_FEE" ? "sm:grid-cols-[1fr_130px_130px]" : "sm:grid-cols-[1fr_160px]"}`}>
                   <div>
                     <label className="label" htmlFor={`fee_${f.key}`}>{f.label}</label>
                     <p className="text-[11px] muted">{f.description}</p>
                   </div>
-                  <input
-                    id={`fee_${f.key}`}
-                    name={`fee_${f.key}`}
-                    type="number"
-                    min={0}
-                    step={1}
-                    defaultValue={f.amountCents / 100}
-                    className="input"
-                  />
+                  <div>
+                    {f.key === "APPLICATION_FEE" ? <span className="text-[11px] muted">{tr(d, "admin.feeAmount")}</span> : null}
+                    <input
+                      id={`fee_${f.key}`}
+                      name={`fee_${f.key}`}
+                      type="number"
+                      min={0}
+                      step={1}
+                      defaultValue={f.amountCents / 100}
+                      className="input"
+                    />
+                  </div>
+                  {f.key === "APPLICATION_FEE" ? (
+                    <div>
+                      <span className="text-[11px] muted">{tr(d, "admin.feePercent")}</span>
+                      <input
+                        id={`feePct_${f.key}`}
+                        name={`feePct_${f.key}`}
+                        type="number"
+                        min={0}
+                        max={50}
+                        step={0.1}
+                        defaultValue={(f.percentageBps / 100).toFixed(2).replace(/\.00$/, "")}
+                        className="input"
+                      />
+                    </div>
+                  ) : null}
                 </div>
               ))}
             </div>

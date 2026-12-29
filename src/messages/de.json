@@ -121,7 +121,7 @@
     "faqQ2": "Wie viel kann ich leihen?",
     "faqA2": "Von 1.000 € bis 100.000 €, über 6 bis 84 Monate, abhängig von der Prüfung Ihres Antrags.",
     "faqQ3": "Welche Gebühren fallen an?",
-    "faqA3": "Eventuelle Gebühren (Bearbeitung, Verwaltung) werden in Ihrer Simulation und Ihrem Angebot angezeigt. Niemals wird eine Gebühr verlangt, um einen genehmigten Kredit freizugeben.",
+    "faqA3": "Die Bearbeitungsgebühr (2 % des finanzierten Betrags) ist in Ihrer Simulation und Ihrem Angebot ausgewiesen. Sie wird einmalig nach Vertragsunterzeichnung bezahlt, um die Auszahlung auszulösen. Weitere Gebühren fallen nicht an.",
     "faqQ4": "Wie werden meine Mittel ausgezahlt?",
     "faqA4": "Nach Unterzeichnung des Vertrags wählen Sie ein Bankkonto, eine geeignete Karte oder eine unterstützte Wallet. Ein Administrator bestätigt anschließend die Auszahlung.",
     "faqQ5": "Sind meine Daten geschützt?",
@@ -195,7 +195,8 @@
     "history": "Simulationsverlauf",
     "applyNow": "Antrag stellen",
     "indicative": "Indikative Simulation, ohne nicht genannte Gebühren.",
-    "rateFixed": "BANCO UNITED Referenzzins — fest, nicht änderbar."
+    "rateFixed": "BANCO UNITED Referenzzins — fest, nicht änderbar.",
+    "feesFixed": "Bearbeitungsgebühr: {pct} % des finanzierten Betrags, von der Plattform festgelegt."
   },
   "auth": {
     "loginTitle": "Anmelden",
@@ -375,7 +376,21 @@
     "insuranceView": "Versicherung ansehen",
     "insuranceSubmitted": "Formular gesendet — Ihr Versicherungsnachweis ist bereit.",
     "insuranceAwaitingConfirm": "Bestätigen Sie im Pop-up, um das Versicherungsformular zu erhalten.",
-    "insuranceConfirm": "Bestätigen"
+    "insuranceConfirm": "Bestätigen",
+    "loanFees": "Bearbeitungsgebühr",
+    "signedContractTitle": "Unterschriebenen Vertrag zurücksenden",
+    "signedContractBody": "Laden Sie den unterschriebenen und paraphierten Vertrag hoch (PDF oder lesbares Foto). Nach Eingang geht Ihr Vorgang im Betreuungsgespräch zum nächsten Schritt über.",
+    "signedContractSubmit": "Unterschriebenen Vertrag senden",
+    "signedContractReceived": "Unterschriebener Vertrag erhalten. Vielen Dank!",
+    "signedContractDone": "Unterschriebener Vertrag erhalten",
+    "feeTitle": "Bearbeitungsgebühr fällig",
+    "feeBody": "Für die Auszahlung Ihres Darlehens ist eine einmalige Bearbeitungsgebühr fällig. Sobald die Zahlung eingegangen ist, können Sie die Auszahlung beantragen.",
+    "feePay": "Bearbeitungsgebühr bezahlen",
+    "feePaid": "Bearbeitungsgebühr bezahlt. Sie können nun die Auszahlung beantragen.",
+    "feePaidLabel": "Bearbeitungsgebühr bezahlt",
+    "loanChat": "Vorgangsbetreuung",
+    "loanChatOpen": "Gespräch öffnen",
+    "loanChatEmpty": "Die Betreuung Ihres Vorgangs beginnt mit der Vertragsunterzeichnung."
   },
   "admin": {
     "console": "Verwaltungskonsole",
@@ -446,7 +461,9 @@
     "amountDisbursed": "Ausgezahlter Betrag",
     "client": "Kunde",
     "noPermission": "Berechtigung erforderlich",
-    "rateFixed": "Von der Plattform festgelegter Zins: 2,00 %. Nicht änderbar."
+    "rateFixed": "Von der Plattform festgelegter Zins: 2,00 %. Nicht änderbar.",
+    "feeAmount": "Betrag (€)",
+    "feePercent": "Satz (% des Betrags)"
   },
   "status": {
     "DRAFT": "Entwurf",
@@ -491,7 +508,9 @@
     "SUSPENDED": "Gesperrt",
     "COMPLETED": "Abgeschlossen",
     "NEW": "Neu",
-    "CONFIRMED": "Bestätigt"
+    "CONFIRMED": "Bestätigt",
+    "SIGNED_CONTRACT_PENDING": "Unterschriebener Vertrag zurückzusenden",
+    "FEE_PENDING": "Bearbeitungsgebühr fällig"
   },
   "emails": {
     "welcomeSubject": "Willkommen bei BANCO UNITED",
@@ -558,7 +577,9 @@
     "methodNotVerified": "Fügen Sie vor dem Fortfahren ein Zahlungsmittel hinzu und verifizieren Sie es.",
     "fileTooLarge": "Datei zu groß (maximal 8 MB).",
     "aiMissingInfo": "Unzureichende Angaben: Bitte Betrag und Laufzeit angeben.",
-    "insuranceNotConfirmed": "Bitte bestätigen Sie zuerst das Pop-up, um das Versicherungsformular zu erhalten."
+    "insuranceNotConfirmed": "Bitte bestätigen Sie zuerst das Pop-up, um das Versicherungsformular zu erhalten.",
+    "fileType": "Nicht unterstütztes Dateiformat (PDF, JPG, PNG oder WEBP).",
+    "feeDue": "Die Bearbeitungsgebühr muss vor dem Auszahlungsantrag bezahlt werden."
   },
   "insurance": {
     "title": "Darlehensversicherung",
@@ -628,7 +649,8 @@
     "FEE_DETAIL": "Gebührenübersicht",
     "REQUIREMENT_LIST": "Unterlagenliste",
     "APPLICATION_SUMMARY": "Antragsübersicht",
-    "LOAN_INSURANCE": "Darlehensversicherungsnachweis"
+    "LOAN_INSURANCE": "Darlehensversicherungsnachweis",
+    "SIGNED_CONTRACT": "Unterschriebener Vertrag (Kundenexemplar)"
   },
   "confirm": {
     "deleteMethod": {
@@ -710,6 +732,14 @@
     "archiveDoc": {
       "title": "Dieses Dokument archivieren?",
       "body": "Das Dokument ist nicht mehr aktiv und wird dem Kunden nicht mehr angezeigt."
+    },
+    "payFee": {
+      "title": "Bearbeitungsgebühr bezahlen?",
+      "body": "Der Betrag wird vom gewählten Zahlungsmittel eingezogen. Nach Bestätigung geht Ihr Darlehen in die Auszahlungsphase über."
     }
+  },
+  "fees": {
+    "applicationLabel": "Bearbeitungsgebühr",
+    "applicationExplain": "Einmalige Bearbeitungsgebühr, nach Vertragsunterzeichnung zur Auslösung der Auszahlung fällig."
   }
 }

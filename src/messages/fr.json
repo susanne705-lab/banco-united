@@ -121,7 +121,7 @@
     "faqQ2": "Combien puis-je emprunter ?",
     "faqA2": "De 1 000 € à 100 000 €, sur une durée de 6 à 84 mois, selon l'étude de votre dossier.",
     "faqQ3": "Quels frais sont applicables ?",
-    "faqA3": "Les frais éventuels (dossier, administratifs) sont affichés dans votre simulation et votre offre. Aucun frais n'est demandé pour libérer un prêt approuvé.",
+    "faqA3": "Les frais de dossier (2 % du montant financé) sont affichés dans votre simulation et votre offre. Ils sont réglés une seule fois, après signature du contrat, pour déclencher le décaissement. Aucun autre frais n'est demandé.",
     "faqQ4": "Comment mes fonds sont-ils versés ?",
     "faqA4": "Après signature du contrat, vous choisissez un compte bancaire, une carte compatible ou un portefeuille pris en charge. Un administrateur valide ensuite le décaissement.",
     "faqQ5": "Mes données sont-elles protégées ?",
@@ -195,7 +195,8 @@
     "history": "Historique des simulations",
     "applyNow": "Déposer une demande",
     "indicative": "Simulation indicative, hors frais éventuels non mentionnés.",
-    "rateFixed": "Taux de référence BANCO UNITED — fixe, non modifiable."
+    "rateFixed": "Taux de référence BANCO UNITED — fixe, non modifiable.",
+    "feesFixed": "Frais de dossier : {pct} % du montant financé, fixés par la plateforme."
   },
   "auth": {
     "loginTitle": "Connexion",
@@ -375,7 +376,21 @@
     "insuranceView": "Voir l'assurance",
     "insuranceSubmitted": "Formulaire envoyé — votre attestation d'assurance est prête.",
     "insuranceAwaitingConfirm": "Confirmez dans le pop-up pour recevoir le formulaire d'assurance.",
-    "insuranceConfirm": "Confirmer"
+    "insuranceConfirm": "Confirmer",
+    "loanFees": "Frais de dossier",
+    "signedContractTitle": "Renvoyer le contrat signé",
+    "signedContractBody": "Téléversez le contrat signé et paraphé (PDF ou photo lisible). Dès réception, votre dossier passe à l'étape suivante dans la conversation de suivi.",
+    "signedContractSubmit": "Envoyer le contrat signé",
+    "signedContractReceived": "Contrat signé reçu. Merci !",
+    "signedContractDone": "Contrat signé reçu",
+    "feeTitle": "Frais de dossier à régler",
+    "feeBody": "Des frais uniques de traitement du dossier sont à régler pour recevoir votre prêt. Dès réception du paiement, vous pourrez demander le décaissement.",
+    "feePay": "Payer les frais de dossier",
+    "feePaid": "Frais de dossier réglés. Vous pouvez demander le décaissement.",
+    "feePaidLabel": "Frais de dossier réglés",
+    "loanChat": "Suivi du dossier",
+    "loanChatOpen": "Ouvrir la conversation",
+    "loanChatEmpty": "Le suivi de votre dossier démarre à la signature du contrat."
   },
   "admin": {
     "console": "Console d'administration",
@@ -446,7 +461,9 @@
     "amountDisbursed": "Montant décaissé",
     "client": "Client",
     "noPermission": "Permission requise",
-    "rateFixed": "Taux fixé par la plateforme : 2,00 %. Non modifiable."
+    "rateFixed": "Taux fixé par la plateforme : 2,00 %. Non modifiable.",
+    "feeAmount": "Montant (€)",
+    "feePercent": "Taux (% du montant)"
   },
   "status": {
     "DRAFT": "Brouillon",
@@ -491,7 +508,9 @@
     "SUSPENDED": "Suspendu",
     "COMPLETED": "Terminée",
     "NEW": "Nouveau",
-    "CONFIRMED": "Confirmé"
+    "CONFIRMED": "Confirmé",
+    "SIGNED_CONTRACT_PENDING": "Contrat signé à renvoyer",
+    "FEE_PENDING": "Frais de dossier à régler"
   },
   "emails": {
     "welcomeSubject": "Bienvenue chez BANCO UNITED",
@@ -558,7 +577,9 @@
     "methodNotVerified": "Ajoutez et vérifiez un moyen de paiement avant de continuer.",
     "fileTooLarge": "Fichier trop volumineux (8 Mo maximum).",
     "aiMissingInfo": "Informations insuffisantes : précisez le montant et la durée.",
-    "insuranceNotConfirmed": "Confirmez d'abord le pop-up pour recevoir le formulaire d'assurance."
+    "insuranceNotConfirmed": "Confirmez d'abord le pop-up pour recevoir le formulaire d'assurance.",
+    "fileType": "Format de fichier non accepté (PDF, JPG, PNG ou WEBP).",
+    "feeDue": "Les frais de dossier doivent être réglés avant de demander le décaissement."
   },
   "insurance": {
     "title": "Assurance de prêt",
@@ -628,7 +649,8 @@
     "FEE_DETAIL": "Détail des frais",
     "REQUIREMENT_LIST": "Liste des justificatifs",
     "APPLICATION_SUMMARY": "Récapitulatif de demande",
-    "LOAN_INSURANCE": "Attestation d'assurance de prêt"
+    "LOAN_INSURANCE": "Attestation d'assurance de prêt",
+    "SIGNED_CONTRACT": "Contrat signé (retour client)"
   },
   "confirm": {
     "deleteMethod": {
@@ -710,6 +732,14 @@
     "archiveDoc": {
       "title": "Archiver ce document ?",
       "body": "Le document ne sera plus actif ni proposé au client."
+    },
+    "payFee": {
+      "title": "Payer les frais de dossier ?",
+      "body": "Le montant sera débité du moyen de paiement choisi. Dès confirmation, votre prêt passe en phase de décaissement."
     }
+  },
+  "fees": {
+    "applicationLabel": "Frais de dossier",
+    "applicationExplain": "Frais uniques de traitement du dossier, à régler après signature du contrat pour déclencher le décaissement."
   }
 }

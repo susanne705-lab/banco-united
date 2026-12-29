@@ -40,6 +40,8 @@ enum LoanStatus {
   APPROVED
   REJECTED
   PENDING_SIGNATURE
+  SIGNED_CONTRACT_PENDING
+  FEE_PENDING
   READY_FOR_DISBURSEMENT
   DISBURSED
   IN_REPAYMENT
@@ -113,6 +115,7 @@ enum DocumentType {
   REQUIREMENT_LIST
   APPLICATION_SUMMARY
   LOAN_INSURANCE
+  SIGNED_CONTRACT
 }
 
 enum ConversationStatus {
@@ -419,6 +422,8 @@ model LoanApplication {
   reviewerId        String?
   reviewer          AdminUser? @relation("LoanReviewer", fields: [reviewerId], references: [id])
   decisionNote      String?
+  contractReturnedAt DateTime?
+  feePaidAt         DateTime?
   createdAt         DateTime   @default(now())
   updatedAt         DateTime   @updatedAt
 

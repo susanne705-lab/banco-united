@@ -17,6 +17,8 @@ import {
   requestDisbursement,
   reviewKyc,
   signContract,
+  uploadSignedContract,
+  payLoanFee,
   startReview,
   submitKycDocument,
   submitLoanApplication,
@@ -137,12 +139,13 @@ async function main() {
 
   // ---------------------------------------------------------- 4. signature
   await signContract(user, loan.id, "Test E2E");
-  const signed = await prisma.loanApplication.findUnique({ where: { id: loan.id }, include: { schedule: true, contract: true } });
-  assert(signed!.status === "READY_FOR_DISBURSEMENT", "contrat signé → prêt à décaisser");
+  const signed = await prisma.loanApplication.findUnique({ where: { id: loan.id }, include: { schedule: true, contract: true, fees: true } });
+  assert(signed!.status === "SIGNED_CONTRACT_PENDING", "contrat signé → contrat signé à renvoyer");
   assert(signed!.contract!.status === "SIGNED", "contrat marqué SIGNED");
   assert(signed!.schedule && (signed!.schedule.rows as unknown[]).length === 24, "échéancier de 24 lignes généré");
+  const feeRow = signed!.fees.find((f) => f.definitionKey === "APPLICATION_FEE");
+  assert(feeRow && feeRow.status === "DUE" && feeRow.amountCents === 100_000, "frais de dossier 2 % générés (1 000 € à régler)");
 
-  // ---------------------------------------------------------- 5. décaissement
   const method = await prisma.paymentMethod.create({
     data: {
       userId: user.id,
@@ -159,6 +162,34 @@ async function main() {
     }
   });
 
+  // ------------------------------------------- 4bis. contrat signé renvoyé + frais de dossier
+  const signedBuffer = Buffer.from("%PDF-1.4\n% contrat signé e2e\n");
+  const afterUpload = await uploadSignedContract(user, loan.id, {
+    name: "contrat-signe.pdf",
+    mimeType: "application/pdf",
+    sizeBytes: signedBuffer.length,
+    buffer: signedBuffer
+  });
+  assert(afterUpload.status === "FEE_PENDING", "contrat signé renvoyé → frais de dossier à régler");
+  const returnedDoc = await prisma.document.findFirst({ where: { loanId: loan.id, type: "SIGNED_CONTRACT" } });
+  assert(!!returnedDoc && returnedDoc.uploadedBy === "USER", "contrat signé enregistré (Document SIGNED_CONTRACT)");
+  const loanChat = await prisma.conversation.findFirst({ where: { loanId: loan.id }, include: { messages: true } });
+  assert(!!loanChat && loanChat.messages.length >= 2, "conversation de suivi du dossier ouverte avec le journal des étapes");
+  assert(loanChat!.messages.some((m) => m.senderType === "SYSTEM"), "messages système d'étape dans la conversation");
+
+  const blocked = await requestDisbursement(user, loan.id, method.id)
+    .then(() => false)
+    .catch(() => true);
+  assert(blocked, "décaissement refusé avant paiement des frais de dossier");
+
+  const feePayment = await payLoanFee(user, loan.id, method.id);
+  assert(feePayment.ok && feePayment.loan.status === "READY_FOR_DISBURSEMENT", "frais de dossier réglés → prêt à décaisser");
+  const feePaid = await prisma.fee.findFirst({ where: { loanId: loan.id, definitionKey: "APPLICATION_FEE" } });
+  assert(feePaid!.status === "PAID" && !!feePaid!.paidAt, "frais marqués PAID");
+  const chatAfterFee = await prisma.conversation.findFirst({ where: { loanId: loan.id }, include: { messages: true } });
+  assert(chatAfterFee!.messages.length > loanChat!.messages.length, "conversation mise à jour après paiement des frais");
+
+  // ---------------------------------------------------------- 5. décaissement
   const ds = await requestDisbursement(user, loan.id, method.id);
   assert(ds.status === "PENDING", "décaissement demandé (en attente)");
   await authorizeDisbursement(financeOfficer!.id, ds.id);

@@ -306,6 +306,13 @@ export async function submitInsuranceForm(user: User, loanId: string, input: Par
     metadata: { loanId: loan.id, form: form.reference }
   });
 
+  const { postLoanSystemMessage } = await import("@/lib/loans");
+  await postLoanSystemMessage(
+    loan,
+    `Attestation d'assurance de prêt ${loan.reference} générée (formulaire ${form.reference}). ` +
+      "Votre dossier est transmis à notre comité d'analyse. Étapes suivantes dans ce fil : approbation, signature du contrat, renvoi du contrat signé, règlement des frais de dossier puis décaissement."
+  );
+
   await notify({
     userId: user.id,
     type: "DOCUMENT",
