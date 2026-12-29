@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Download, FileText } from "lucide-react";
+import { CheckCircle2, Download, FileText } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { getDictionary, getLocale, tr } from "@/lib/i18n";
@@ -314,6 +314,24 @@ export default async function LoanDetailPage({ params }: { params: Promise<{ id:
                   </FormShell>
                 </div>
               )}
+            </div>
+          ) : null}
+
+          {fee && fee.status === "PAID" ? (
+            <div className="card p-5">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={18} className="text-emerald-500" />
+                <h2 className="text-sm font-bold">{tr(d, "dashboard.feePaidLabel")}</h2>
+              </div>
+              <p className="mt-2 text-xs muted">{tr(d, "dashboard.feePaid")}</p>
+              <div className="mt-3 flex items-baseline justify-between gap-3 text-sm">
+                <span className="font-semibold tabular-nums">{formatMoney(fee.amountCents, locale)}</span>
+                <StatusBadge status={fee.status} dict={d} />
+              </div>
+              <p className="mt-1 text-[11px] muted">
+                {fee.label} · {fee.reference}
+                {fee.paidAt ? ` · ${tr(d, "dashboard.feePaidOn")} ${fmtDate(fee.paidAt, locale)}` : ""}
+              </p>
             </div>
           ) : null}
 

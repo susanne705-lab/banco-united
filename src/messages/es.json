@@ -390,7 +390,8 @@
     "feePaidLabel": "Gastos de tramitación pagados",
     "loanChat": "Seguimiento del expediente",
     "loanChatOpen": "Abrir la conversación",
-    "loanChatEmpty": "El seguimiento de su expediente comienza al firmar el contrato."
+    "loanChatEmpty": "El seguimiento de su expediente comienza al firmar el contrato.",
+    "feePaidOn": "Pagados el"
   },
   "admin": {
     "console": "Consola de administración",
@@ -405,7 +406,7 @@
     "statOverdue": "Cuotas vencidas",
     "statCards": "Tarjetas creadas",
     "statTransactions": "Transacciones",
-    "statFees": "Comisiones facturadas",
+    "statFees": "Gastos cobrados",
     "clients": "Clientes",
     "kyc": "Expedientes KYC",
     "loans": "Préstamos",
@@ -463,7 +464,13 @@
     "noPermission": "Permiso requerido",
     "rateFixed": "Tipo fijado por la plataforma: 2,00 %. No modificable.",
     "feeAmount": "Importe (€)",
-    "feePercent": "Tipo (% del importe)"
+    "feePercent": "Tipo (% del importe)",
+    "feesCollected": "Gastos cobrados",
+    "feesPending": "Gastos pendientes",
+    "feeFile": "Expediente",
+    "feePaidAt": "Pagado el",
+    "feeDueDate": "Vencimiento",
+    "feesPaidCount": "gastos pagados"
   },
   "status": {
     "DRAFT": "Borrador",

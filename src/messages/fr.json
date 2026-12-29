@@ -390,7 +390,8 @@
     "feePaidLabel": "Frais de dossier réglés",
     "loanChat": "Suivi du dossier",
     "loanChatOpen": "Ouvrir la conversation",
-    "loanChatEmpty": "Le suivi de votre dossier démarre à la signature du contrat."
+    "loanChatEmpty": "Le suivi de votre dossier démarre à la signature du contrat.",
+    "feePaidOn": "Réglés le"
   },
   "admin": {
     "console": "Console d'administration",
@@ -405,7 +406,7 @@
     "statOverdue": "Échéances en retard",
     "statCards": "Cartes créées",
     "statTransactions": "Transactions",
-    "statFees": "Frais facturés",
+    "statFees": "Frais encaissés",
     "clients": "Clients",
     "kyc": "Dossiers KYC",
     "loans": "Prêts",
@@ -463,7 +464,13 @@
     "noPermission": "Permission requise",
     "rateFixed": "Taux fixé par la plateforme : 2,00 %. Non modifiable.",
     "feeAmount": "Montant (€)",
-    "feePercent": "Taux (% du montant)"
+    "feePercent": "Taux (% du montant)",
+    "feesCollected": "Frais encaissés",
+    "feesPending": "Frais en attente",
+    "feeFile": "Dossier",
+    "feePaidAt": "Payé le",
+    "feeDueDate": "Échéance",
+    "feesPaidCount": "frais payés"
   },
   "status": {
     "DRAFT": "Brouillon",

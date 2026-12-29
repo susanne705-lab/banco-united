@@ -390,7 +390,8 @@
     "feePaidLabel": "Arrangement fee paid",
     "loanChat": "File tracking",
     "loanChatOpen": "Open the conversation",
-    "loanChatEmpty": "Tracking of your file starts when the contract is signed."
+    "loanChatEmpty": "Tracking of your file starts when the contract is signed.",
+    "feePaidOn": "Paid on"
   },
   "admin": {
     "console": "Administration console",
@@ -405,7 +406,7 @@
     "statOverdue": "Overdue instalments",
     "statCards": "Cards created",
     "statTransactions": "Transactions",
-    "statFees": "Fees charged",
+    "statFees": "Fees collected",
     "clients": "Clients",
     "kyc": "KYC files",
     "loans": "Loans",
@@ -463,7 +464,13 @@
     "noPermission": "Permission required",
     "rateFixed": "Rate set by the platform: 2.00%. Not editable.",
     "feeAmount": "Amount (€)",
-    "feePercent": "Rate (% of amount)"
+    "feePercent": "Rate (% of amount)",
+    "feesCollected": "Fees collected",
+    "feesPending": "Fees outstanding",
+    "feeFile": "File",
+    "feePaidAt": "Paid on",
+    "feeDueDate": "Due date",
+    "feesPaidCount": "fees paid"
   },
   "status": {
     "DRAFT": "Draft",

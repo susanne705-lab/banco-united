@@ -44,7 +44,7 @@ export default async function AdminHome() {
     prisma.loanPayment.count({ where: { status: { in: ["PENDING", "FAILED"] }, dueDate: { lt: new Date() } } }),
     prisma.virtualCard.count(),
     prisma.cardTransaction.count(),
-    prisma.fee.aggregate({ _sum: { amountCents: true } }),
+    prisma.fee.aggregate({ where: { status: "PAID" }, _sum: { amountCents: true } }),
     prisma.loanApplication.findMany({ orderBy: { createdAt: "desc" }, take: 8, include: { user: true } }),
     prisma.auditLog.findMany({ orderBy: { createdAt: "desc" }, take: 10 })
   ]);

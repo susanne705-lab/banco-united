@@ -390,7 +390,8 @@
     "feePaidLabel": "Bearbeitungsgebühr bezahlt",
     "loanChat": "Vorgangsbetreuung",
     "loanChatOpen": "Gespräch öffnen",
-    "loanChatEmpty": "Die Betreuung Ihres Vorgangs beginnt mit der Vertragsunterzeichnung."
+    "loanChatEmpty": "Die Betreuung Ihres Vorgangs beginnt mit der Vertragsunterzeichnung.",
+    "feePaidOn": "Bezahlt am"
   },
   "admin": {
     "console": "Verwaltungskonsole",
@@ -405,7 +406,7 @@
     "statOverdue": "Überfällige Raten",
     "statCards": "Erstellte Karten",
     "statTransactions": "Transaktionen",
-    "statFees": "Berechnete Gebühren",
+    "statFees": "Eingezogene Gebühren",
     "clients": "Kunden",
     "kyc": "KYC-Vorgänge",
     "loans": "Kredite",
@@ -463,7 +464,13 @@
     "noPermission": "Berechtigung erforderlich",
     "rateFixed": "Von der Plattform festgelegter Zins: 2,00 %. Nicht änderbar.",
     "feeAmount": "Betrag (€)",
-    "feePercent": "Satz (% des Betrags)"
+    "feePercent": "Satz (% des Betrags)",
+    "feesCollected": "Eingezogene Gebühren",
+    "feesPending": "Offene Gebühren",
+    "feeFile": "Vorgang",
+    "feePaidAt": "Bezahlt am",
+    "feeDueDate": "Fällig am",
+    "feesPaidCount": "bezahlte Gebühren"
   },
   "status": {
     "DRAFT": "Entwurf",
