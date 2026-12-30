@@ -16,13 +16,15 @@ export function LogoMark({ size = 34 }: { size?: number }) {
   );
 }
 
-export default function Logo({ href = "/", dark = false }: { href?: string; dark?: boolean }) {
+export default function Logo({ href = "/", dark = false, compact = false }: { href?: string; dark?: boolean; compact?: boolean }) {
   return (
-    <Link href={href} className="group inline-flex items-center gap-2.5" aria-label="BANCO UNITED">
-      <LogoMark />
+    <Link href={href} className={"group inline-flex shrink-0 items-center " + (compact ? "gap-1.5" : "gap-2.5")} aria-label="BANCO UNITED">
+      <LogoMark size={compact ? 26 : 34} />
       <span
         className={
-          "whitespace-nowrap text-[16px] font-extrabold leading-none tracking-tight " + (dark ? "text-white" : "")
+          "whitespace-nowrap font-extrabold leading-none tracking-tight " +
+          (compact ? "text-[13px] " : "text-[16px] ") +
+          (dark ? "text-white" : "")
         }
       >
         BANCO UNITED

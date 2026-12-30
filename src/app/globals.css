@@ -149,6 +149,16 @@
   .badge {
     @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold;
   }
+  /* Un contenu large (tableau, référence) ne doit jamais élargir la page : on autorise
+     les enfants de grille à rétrécir et on rogne tout débordement horizontal résiduel. */
+  .grid > * {
+    min-width: 0;
+  }
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
   .table-wrap {
     @apply overflow-x-auto rounded-xl border;
     border-color: var(--border);

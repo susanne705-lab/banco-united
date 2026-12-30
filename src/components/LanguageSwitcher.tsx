@@ -21,14 +21,14 @@ export default function LanguageSwitcher() {
   };
 
   return (
-    <label className="inline-flex items-center gap-1.5 rounded-xl px-2 py-1.5 text-sm border border-default" title="Language">
-      <Globe size={15} className="text-muted" />
+    <label className="inline-flex min-w-0 items-center gap-1 rounded-xl border border-default px-1.5 py-1.5 text-sm sm:gap-1.5 sm:px-2" title="Language">
+      <Globe size={15} className="hidden shrink-0 text-muted sm:block" />
       <select
         aria-label="Language"
         value={locale}
         disabled={pending}
         onChange={(e) => change(e.target.value)}
-        className="bg-transparent text-sm font-medium outline-none cursor-pointer"
+        className="min-w-0 max-w-[74px] cursor-pointer bg-transparent text-xs font-medium outline-none sm:max-w-none sm:text-sm"
         style={{ color: "var(--text)" }}
       >
         {LOCALES.map((l) => (

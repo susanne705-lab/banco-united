@@ -62,15 +62,15 @@ export default async function DashboardShell({
           className="sticky top-0 z-30 border-b border-default px-4 py-3 backdrop-blur-xl sm:px-6"
           style={{ background: "color-mix(in srgb, var(--bg) 82%, transparent)" }}
         >
-          <div className="flex items-center justify-between gap-3">
-            <div className="lg:hidden">
-              <Logo href={homeHref} />
+          <div className="flex items-center justify-between gap-2 sm:gap-3">
+            <div className="min-w-0 lg:hidden">
+              <Logo href={homeHref} compact />
             </div>
             <div className="hidden items-center gap-2 text-sm font-semibold lg:flex">
               <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-electric to-violet" aria-hidden />
               {title ?? tr(d, "nav.dashboard")}
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               <Link
                 href={notificationsHref}
                 className="relative inline-flex h-9 w-9 items-center justify-center rounded-xl border border-default transition-colors hover:bg-soft"
