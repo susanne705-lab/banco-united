@@ -166,7 +166,15 @@
     "teamPoint3": "Support and advice in your four languages",
     "teamCaption1": "Credit team — reviewing a financing application",
     "teamCaption2": "Product workshop — continuous improvement of the platform",
-    "teamCaption3": "Working together across advice, risk and technology"
+    "teamCaption3": "Working together across advice, risk and technology",
+    "contactHeading": "Contact us",
+    "contactLocLabel": "Location",
+    "contactLocValue": "European Union — fully online service",
+    "contactEmailLabel": "Email",
+    "contactEmailValue": "support@banco-united.eu",
+    "contactPhoneLabel": "Phone",
+    "contactPhoneValue": "Callback on request from your client area",
+    "contactAsideNote": "Your message lands straight in your client area — you follow the reply there."
   },
   "simulator": {
     "title": "Loan simulator",

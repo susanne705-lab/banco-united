@@ -166,7 +166,15 @@
     "teamPoint3": "Soporte y asesoramiento en sus cuatro idiomas",
     "teamCaption1": "Equipo de crédito — revisión de un expediente de financiación",
     "teamCaption2": "Taller de producto — mejora continua de la plataforma",
-    "teamCaption3": "Trabajo conjunto entre asesoramiento, riesgo y tecnología"
+    "teamCaption3": "Trabajo conjunto entre asesoramiento, riesgo y tecnología",
+    "contactHeading": "Contáctenos",
+    "contactLocLabel": "Ubicación",
+    "contactLocValue": "Unión Europea — servicio 100 % en línea",
+    "contactEmailLabel": "Email",
+    "contactEmailValue": "support@banco-united.eu",
+    "contactPhoneLabel": "Teléfono",
+    "contactPhoneValue": "Llamada de vuelta bajo petición desde su área de cliente",
+    "contactAsideNote": "Su mensaje llega directamente a su área de cliente: allí sigue la respuesta."
   },
   "simulator": {
     "title": "Simulador de crédito",

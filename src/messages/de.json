@@ -166,7 +166,15 @@
     "teamPoint3": "Support und Beratung in Ihren vier Sprachen",
     "teamCaption1": "Kredit-Team — Prüfung einer Finanzierungsanfrage",
     "teamCaption2": "Produkt-Workshop — kontinuierliche Verbesserung der Plattform",
-    "teamCaption3": "Zusammenarbeit zwischen Beratung, Risiko und Technologie"
+    "teamCaption3": "Zusammenarbeit zwischen Beratung, Risiko und Technologie",
+    "contactHeading": "Kontaktieren Sie uns",
+    "contactLocLabel": "Standort",
+    "contactLocValue": "Europäische Union — vollständig online",
+    "contactEmailLabel": "E-Mail",
+    "contactEmailValue": "support@banco-united.eu",
+    "contactPhoneLabel": "Telefon",
+    "contactPhoneValue": "Rückruf auf Anfrage in Ihrem Kundenbereich",
+    "contactAsideNote": "Ihre Nachricht landet direkt in Ihrem Kundenbereich — dort verfolgen Sie die Antwort."
   },
   "simulator": {
     "title": "Kreditrechner",
