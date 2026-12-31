@@ -129,7 +129,7 @@
     "faqQ6": "La plateforme est-elle opérationnelle pour de vrais prêts ?",
     "faqA6": "Cet environnement est un environnement de test : aucun mouvement financier réel n'est exécuté. Les opérations réelles nécessitent les autorisations et partenariats appropriés.",
     "contactTitle": "Contact",
-    "contactDesc": "Une question sur nos solutions ou sur votre dossier ? Écrivez-nous, nous répondons dans votre espace.",
+    "contactDesc": "Une question sur nos solutions ou sur votre dossier ? Écrivez-nous — la réponse arrive dans votre espace client.",
     "contactName": "Nom complet",
     "contactEmail": "Email",
     "contactSubject": "Objet",
@@ -174,7 +174,8 @@
     "contactEmailValue": "support@banco-united.eu",
     "contactPhoneLabel": "Téléphone",
     "contactPhoneValue": "Rappel sur demande depuis votre espace client",
-    "contactAsideNote": "Votre message arrive directement dans votre espace client : vous suivez la réponse au même endroit."
+    "contactAsideNote": "Votre message arrive directement dans votre espace client : vous suivez la réponse au même endroit.",
+    "contactBadge": "Réponse dans votre espace client"
   },
   "simulator": {
     "title": "Simulateur de crédit",

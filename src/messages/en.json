@@ -129,7 +129,7 @@
     "faqQ6": "Is the platform live for real loans?",
     "faqA6": "This is a test environment: no real financial movement is executed. Real operations require the appropriate authorisations and partnerships.",
     "contactTitle": "Contact",
-    "contactDesc": "A question about our solutions or your application? Write to us — we reply in your space.",
+    "contactDesc": "A question about our solutions or your application? Write to us — the reply lands in your client area.",
     "contactName": "Full name",
     "contactEmail": "Email",
     "contactSubject": "Subject",
@@ -174,7 +174,8 @@
     "contactEmailValue": "support@banco-united.eu",
     "contactPhoneLabel": "Phone",
     "contactPhoneValue": "Callback on request from your client area",
-    "contactAsideNote": "Your message lands straight in your client area — you follow the reply there."
+    "contactAsideNote": "Your message lands straight in your client area — you follow the reply there.",
+    "contactBadge": "Reply in your client area"
   },
   "simulator": {
     "title": "Loan simulator",

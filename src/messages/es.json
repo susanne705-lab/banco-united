@@ -129,7 +129,7 @@
     "faqQ6": "¿Está la plataforma operativa para préstamos reales?",
     "faqA6": "Este es un entorno de prueba: no se ejecuta ningún movimiento financiero real. Las operaciones reales requieren las autorizaciones y los socios adecuados.",
     "contactTitle": "Contacto",
-    "contactDesc": "¿Una pregunta sobre nuestras soluciones o su solicitud? Escríbanos: respondemos en su espacio.",
+    "contactDesc": "¿Una pregunta sobre nuestras soluciones o su expediente? Escríbanos: la respuesta llega a su área de cliente.",
     "contactName": "Nombre completo",
     "contactEmail": "Email",
     "contactSubject": "Asunto",
@@ -174,7 +174,8 @@
     "contactEmailValue": "support@banco-united.eu",
     "contactPhoneLabel": "Teléfono",
     "contactPhoneValue": "Llamada de vuelta bajo petición desde su área de cliente",
-    "contactAsideNote": "Su mensaje llega directamente a su área de cliente: allí sigue la respuesta."
+    "contactAsideNote": "Su mensaje llega directamente a su área de cliente: allí sigue la respuesta.",
+    "contactBadge": "Respuesta en su área de cliente"
   },
   "simulator": {
     "title": "Simulador de crédito",

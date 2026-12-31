@@ -129,7 +129,7 @@
     "faqQ6": "Ist die Plattform für echte Kredite in Betrieb?",
     "faqA6": "Dies ist eine Testumgebung: Es wird keine echte Finanztransaktion ausgeführt. Echte Vorgänge erfordern die entsprechenden Genehmigungen und Partnerschaften.",
     "contactTitle": "Kontakt",
-    "contactDesc": "Eine Frage zu unseren Lösungen oder Ihrem Antrag? Schreiben Sie uns — wir antworten in Ihrem Bereich.",
+    "contactDesc": "Eine Frage zu unseren Lösungen oder Ihrem Vorgang? Schreiben Sie uns — die Antwort erhalten Sie in Ihrem Kundenbereich.",
     "contactName": "Vollständiger Name",
     "contactEmail": "E-Mail",
     "contactSubject": "Betreff",
@@ -174,7 +174,8 @@
     "contactEmailValue": "support@banco-united.eu",
     "contactPhoneLabel": "Telefon",
     "contactPhoneValue": "Rückruf auf Anfrage in Ihrem Kundenbereich",
-    "contactAsideNote": "Ihre Nachricht landet direkt in Ihrem Kundenbereich — dort verfolgen Sie die Antwort."
+    "contactAsideNote": "Ihre Nachricht landet direkt in Ihrem Kundenbereich — dort verfolgen Sie die Antwort.",
+    "contactBadge": "Antwort in Ihrem Kundenbereich"
   },
   "simulator": {
     "title": "Kreditrechner",
