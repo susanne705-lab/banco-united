@@ -229,6 +229,21 @@
     filter: blur(80px);
     opacity: 0.55;
   }
+  .shadow-soft {
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 22px 48px -28px rgba(16, 24, 40, 0.32), 0 10px 26px -22px rgba(53, 99, 245, 0.28);
+  }
+  .dark .shadow-soft {
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 28px 54px -32px rgba(0, 0, 0, 0.75);
+  }
+  .brand-gradient {
+    background-image: linear-gradient(135deg, #3563f5 0%, #5a5cf0 50%, #7c5cff 100%);
+  }
+  .radius-card {
+    border-radius: 22px;
+  }
+  .radius-panel {
+    border-radius: 18px;
+  }
   .shadow-premium {
     box-shadow: 0 40px 90px -50px rgba(16, 24, 40, 0.55), 0 12px 30px -20px rgba(53, 99, 245, 0.35);
   }

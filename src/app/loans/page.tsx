@@ -1,9 +1,9 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, Calculator, Check, Info } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { SectionTitle } from "@/components/ui";
+import PageHero from "@/components/PageHero";
+import MediaFrame from "@/components/MediaFrame";
 import Reveal from "@/components/Reveal";
 import { getDictionary, getLocale, tr } from "@/lib/i18n";
 import { getLoanSettings } from "@/lib/loans";
@@ -26,29 +26,21 @@ export default async function LoansPage() {
     <>
       <SiteHeader />
       <main id="main">
-        <section className="hero-glow border-b border-default">
-          <div className="container-page py-16">
-            <SectionTitle eyebrow={tr(d, "nav.loans")} title={tr(d, "landing.loansTitle")} subtitle={tr(d, "landing.loansDesc")} />
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/simulateur" className="btn-primary"><Calculator size={16} /> {tr(d, "landing.ctaSimulate")}</Link>
-              <Link href="/register" className="btn-secondary">{tr(d, "nav.openAccount")} <ArrowRight size={15} /></Link>
-            </div>
-          </div>
-        </section>
+        <PageHero eyebrow={tr(d, "nav.loans")} title={tr(d, "landing.loansTitle")} subtitle={tr(d, "landing.loansDesc")}>
+          <Link href="/simulateur" className="btn-primary"><Calculator size={16} /> {tr(d, "landing.ctaSimulate")}</Link>
+          <Link href="/register" className="btn-secondary">{tr(d, "nav.openAccount")} <ArrowRight size={15} /></Link>
+        </PageHero>
 
-        <section className="container-page pt-12">
-          <figure className="overflow-hidden rounded-3xl border border-default shadow-soft">
-            <Image
-              src="/media/apercu-simulateur.webp"
-              alt={tr(d, "landing.shotSimAlt")}
-              width={1600}
-              height={1000}
-              className="h-auto w-full"
-              sizes="(max-width: 1200px) 100vw, 1200px"
-              priority
-            />
-          </figure>
-          <figcaption className="mt-3 text-center text-xs muted">{tr(d, "landing.videoCaption")}</figcaption>
+        <section className="container-page pt-4 sm:pt-6">
+          <MediaFrame
+            src="/media/apercu-simulateur.webp"
+            alt={tr(d, "landing.shotSimAlt")}
+            width={1600}
+            height={1000}
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            caption={tr(d, "landing.videoCaption")}
+            priority
+          />
         </section>
 
         <section className="container-page grid gap-10 py-16 lg:grid-cols-2">

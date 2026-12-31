@@ -164,7 +164,7 @@ export default async function HomePage() {
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <Reveal className="sm:col-span-2">
-                <figure className="overflow-hidden rounded-3xl border border-default shadow-soft">
+                <figure className="overflow-hidden rounded-[22px] border border-default shadow-soft">
                   <Image
                     src="/media/equipe-reunion.webp"
                     alt={tr(d, "landing.teamCaption1")}
@@ -182,7 +182,7 @@ export default async function HomePage() {
                 { icon: <Fingerprint size={18} />, label: "KYC · 2FA", sub: tr(d, "landing.sec2") }
               ].map((c) => (
                 <div key={c.label} className="card p-5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-electric-50 text-electric dark:bg-electric/15">{c.icon}</div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl brand-gradient text-white shadow-[0_10px_22px_-12px_rgba(53,99,245,0.9)]">{c.icon}</div>
                   <div className="mt-3 text-lg font-bold">{c.label}</div>
                   <div className="mt-1 text-xs muted leading-relaxed">{c.sub}</div>
                 </div>
@@ -216,7 +216,7 @@ export default async function HomePage() {
               </Reveal>
               <div className="grid grid-cols-2 gap-4">
                 <Reveal className="col-span-2">
-                  <figure className="group relative overflow-hidden rounded-[26px] border border-default shadow-premium">
+                  <figure className="group relative overflow-hidden rounded-[22px] border border-default shadow-premium">
                     <Image
                       src="/media/equipe-atelier.webp"
                       alt={tr(d, "landing.teamCaption2")}
@@ -434,7 +434,7 @@ export default async function HomePage() {
             ].map((x, i) => (
               <Reveal key={x.t} delay={i * 80} className="h-full">
                 <div className="card lift h-full p-5">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 text-violet dark:bg-violet/20">{x.icon}</div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl brand-gradient text-white shadow-[0_10px_22px_-12px_rgba(53,99,245,0.9)]">{x.icon}</div>
                   <h3 className="mt-4 font-bold">{x.t}</h3>
                   <p className="mt-1.5 text-sm muted leading-relaxed">{x.s}</p>
                 </div>
@@ -458,7 +458,7 @@ export default async function HomePage() {
             </div>
             <div className="space-y-6">
               <Reveal>
-                <figure className="overflow-hidden rounded-3xl border border-default shadow-soft">
+                <figure className="overflow-hidden rounded-[22px] border border-default shadow-soft">
                   <Image
                     src="/media/illu-security.webp"
                     alt={tr(d, "landing.illuSecurityAlt")}

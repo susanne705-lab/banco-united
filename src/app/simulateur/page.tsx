@@ -1,7 +1,7 @@
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Simulator from "@/components/Simulator";
-import { SectionTitle } from "@/components/ui";
+import PageHero from "@/components/PageHero";
 import { getDictionary, getLocale, tr } from "@/lib/i18n";
 import { getLoanSettings } from "@/lib/loans";
 import { getCurrentUser } from "@/lib/auth";
@@ -23,9 +23,10 @@ export default async function SimulatorPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="container-page py-16">
-        <SectionTitle eyebrow={tr(d, "simulator.title")} title={tr(d, "landing.simulatorTitle")} subtitle={tr(d, "landing.simulatorDesc")} />
-        <div className="mt-10">
+      <main id="main">
+        <PageHero eyebrow={tr(d, "simulator.title")} title={tr(d, "landing.simulatorTitle")} subtitle={tr(d, "landing.simulatorDesc")} size="md" />
+        <div className="container-page pb-16">
+        <div>
           <Simulator defaultRateBps={settings.annualRateBps} applicationFeeCents={feeDef?.amountCents ?? 26500} isLoggedIn={!!user} />
         </div>
 
@@ -58,6 +59,7 @@ export default async function SimulatorPage() {
             </div>
           </div>
         ) : null}
+        </div>
       </main>
       <SiteFooter />
     </>

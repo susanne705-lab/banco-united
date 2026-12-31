@@ -1,9 +1,9 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, Check, CreditCard, Lock, ShieldCheck } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { SectionTitle } from "@/components/ui";
+import PageHero from "@/components/PageHero";
+import MediaFrame from "@/components/MediaFrame";
 import Reveal from "@/components/Reveal";
 import { getDictionary, getLocale, tr } from "@/lib/i18n";
 
@@ -32,11 +32,7 @@ export default async function CardsPage() {
     <>
       <SiteHeader />
       <main id="main">
-        <section className="hero-glow border-b border-default">
-          <div className="container-page py-16">
-            <SectionTitle eyebrow={tr(d, "nav.cards")} title={tr(d, "landing.cardsTitle")} subtitle={tr(d, "landing.cardsDesc")} />
-          </div>
-        </section>
+        <PageHero eyebrow={tr(d, "nav.cards")} title={tr(d, "landing.cardsTitle")} subtitle={tr(d, "landing.cardsDesc")} />
 
         <section className="container-page grid gap-6 py-16 md:grid-cols-2">
           {tiers.map((c, i) => (
@@ -70,18 +66,15 @@ export default async function CardsPage() {
           ))}
         </section>
 
-        <section className="container-page pb-4">
-          <figure className="overflow-hidden rounded-3xl border border-default shadow-soft">
-            <Image
-              src="/media/apercu-cartes.webp"
-              alt={tr(d, "landing.shotCardsAlt")}
-              width={1600}
-              height={1000}
-              className="h-auto w-full"
-              sizes="(max-width: 1200px) 100vw, 1200px"
-            />
-          </figure>
-          <figcaption className="mt-3 text-center text-xs muted">{tr(d, "landing.videoCaption")}</figcaption>
+        <section className="container-page pb-6">
+          <MediaFrame
+            src="/media/apercu-cartes.webp"
+            alt={tr(d, "landing.shotCardsAlt")}
+            width={1600}
+            height={1000}
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            caption={tr(d, "landing.videoCaption")}
+          />
         </section>
 
         <section className="container-page pb-16">

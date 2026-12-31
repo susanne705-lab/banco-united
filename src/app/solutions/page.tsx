@@ -1,9 +1,9 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, Banknote, Check, CreditCard, Wallet } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { SectionTitle } from "@/components/ui";
+import PageHero from "@/components/PageHero";
+import MediaFrame from "@/components/MediaFrame";
 import Reveal from "@/components/Reveal";
 import { getDictionary, getLocale, tr } from "@/lib/i18n";
 
@@ -20,19 +20,17 @@ export default async function SolutionsPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="container-page py-16">
-        <SectionTitle eyebrow={tr(d, "nav.solutions")} title={tr(d, "landing.solutionsTitle")} subtitle={tr(d, "landing.solutionsDesc")} />
-        <Reveal className="mt-10">
-          <figure className="overflow-hidden rounded-3xl border border-default shadow-soft">
-            <Image
-              src="/media/illu-app.webp"
-              alt={tr(d, "landing.illuAppAlt")}
-              width={1600}
-              height={900}
-              className="h-auto w-full"
-              priority
-            />
-          </figure>
+      <main id="main">
+        <PageHero eyebrow={tr(d, "nav.solutions")} title={tr(d, "landing.solutionsTitle")} subtitle={tr(d, "landing.solutionsDesc")} />
+        <div className="container-page pb-16">
+        <Reveal>
+          <MediaFrame
+            src="/media/illu-app.webp"
+            alt={tr(d, "landing.illuAppAlt")}
+            width={1600}
+            height={900}
+            priority
+          />
         </Reveal>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {items.map((s, i) => (
@@ -75,23 +73,20 @@ export default async function SolutionsPage() {
           </div>
         </div>
 
-        <Reveal className="mt-12">
-          <figure className="overflow-hidden rounded-3xl border border-default shadow-soft">
-            <Image
-              src="/media/apercu-admin.webp"
-              alt={tr(d, "landing.shotAdminAlt")}
-              width={1440}
-              height={900}
-              className="h-auto w-full"
-              loading="lazy"
-            />
-          </figure>
+        <Reveal className="mt-14">
+          <MediaFrame
+            src="/media/apercu-admin.webp"
+            alt={tr(d, "landing.shotAdminAlt")}
+            width={1440}
+            height={900}
+          />
         </Reveal>
 
-        <div className="mt-12 text-center">
+        <div className="mt-14 text-center">
           <Link href="/simulateur" className="btn-primary">
             {tr(d, "landing.ctaSimulate")} <ArrowRight size={16} />
           </Link>
+        </div>
         </div>
       </main>
       <SiteFooter />
